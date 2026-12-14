@@ -163,6 +163,12 @@ function getIconUrl(iconPath) {
 	return `${CDN_URL}/data/icons/${iconPath}`;
 }
 
+function renderCost(cost) {
+	if (!cost) return "";
+	const empty = /^[-–—]$/.test(String(cost).trim());
+	return `<td class="cost${empty ? " cost-empty" : ""}">${cost}</td>`;
+}
+
 function renderSkill(skill) {
 	const iconPath = getIconUrl(skill.skill_icon);
 	let html = `
@@ -196,7 +202,7 @@ function renderSkill(skill) {
 	if (skill.classification) html += `<td class="classification">${skill.classification}</td>`;
 	if (skill.cast) html += `<td class="cast">${skill.cast}</td>`;
 	if (skill.recast) html += `<td class="recast">${skill.recast}</td>`;
-	if (skill.cost) html += `<td class="cost">${skill.cost}</td>`;
+	html += renderCost(skill.cost);
 
 	if (skill.range || skill.radius || skill.radius_img) {
 		html += `<td class="distant_range">
@@ -231,7 +237,7 @@ function renderSkillCraft(skill) {
 	const eorzeadbLink = eorzeadb ? `<br/><a class="eorzeadb_link class_quest" href="${eorzeadb}">Задание на получение</a>` : "";
 	const classification = skill.classification ? `<td class="classification">${skill.classification}</td>` : "";
 	const recast = skill.recast ? `<td class="recast">${skill.recast}</td>` : "";
-	const cost = skill.cost ? `<td class="cost">${skill.cost}</td>` : "";
+	const cost = renderCost(skill.cost);
 
 	let html = `
         <td class="skill">

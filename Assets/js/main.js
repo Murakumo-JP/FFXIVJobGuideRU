@@ -52,6 +52,47 @@ document.addEventListener("DOMContentLoaded", () => {
 	initGSMenu();
 	// Snowfall();
 });
+// Mobile navigation shares the desktop lists, including dynamically loaded skills.
+function initMobileMenu(menu, skills) {
+	const mobile = window.matchMedia("(max-width: 1023px)");
+	const bar = document.createElement("div");
+	bar.className = "mobile-menu";
+	const panels = new Map();
+	function addPanel(label, panel) {
+		const button = document.createElement("button");
+		button.type = "button";
+		button.textContent = label;
+		button.setAttribute("aria-expanded", "false");
+		button.addEventListener("click", () => toggle(panel.classList.contains("mobile-open") ? null : panel));
+		bar.append(button);
+		panels.set(panel, button);
+	}
+	function toggle(active) {
+		for (const [panel, button] of panels) {
+			panel.classList.toggle("mobile-open", panel === active);
+			button.setAttribute("aria-expanded", String(panel === active));
+		}
+	}
+	addPanel("Профессии", menu);
+	if (skills) addPanel("Умения", skills);
+	function sync() {
+		toggle(null);
+		if (mobile.matches) menu.prepend(bar);
+		else bar.remove();
+	}
+	sync();
+	mobile.addEventListener("change", sync);
+	document.addEventListener("click", (event) => {
+		if (!mobile.matches || bar.contains(event.target)) return;
+		if (event.target.closest("a") || (!menu.contains(event.target) && !skills?.contains(event.target))) toggle(null);
+	});
+	document.addEventListener("keydown", (event) => {
+		if (event.key !== "Escape" || !mobile.matches) return;
+		bar.querySelector('[aria-expanded="true"]')?.focus();
+		toggle(null);
+	});
+}
+
 // Global
 function initGlobal() {
 	const jsFadeToggle = (el, duration = 300) => {
@@ -161,6 +202,7 @@ function initGlobal() {
 	const menuContainer = document.querySelector("[data-menu-type]");
 
 	if (menuContainer) {
+		initMobileMenu(menuContainer, navFloatingList);
 		const menuType = menuContainer.dataset.menuType;
 		if (menuType === "MenuDoWDoM" || menuType === "MenuDoHDoL") {
 			fetch(JSON_URLS.MENU)
@@ -306,7 +348,7 @@ function initMenuSearch() {
 		const popupHTML = `
          <div id="searchPopup" class="search-popup-overlay" style="display: none;">
 				<div class="search-popup-container">
-						<button class="search-popup-close" id="closeSearchPopup">&times;</button>
+						<button class="search-popup-close" id="closeSearchPopup" aria-label="Закрыть поиск">&times;</button>
 						<div class="search-container">
                      <h2><img src="/Assets/images/main/Search.png">Поиск по умениям</h2>
                      <div class="search_block">
@@ -333,7 +375,6 @@ function initMenuSearch() {
 
 		floatingSearchBtn.addEventListener("click", (e) => {
 			e.preventDefault();
-			e.stopPropagation();
 			lockScroll();
 			popup.style.display = "flex";
 			input.focus();

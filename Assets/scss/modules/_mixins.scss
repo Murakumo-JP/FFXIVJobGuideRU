@@ -1,5 +1,10 @@
 $images-path: "/Assets/images/";
 
+@mixin fluid-image {
+	max-width: 100%;
+	height: auto;
+}
+
 @mixin job-color-class($type, $color, $alt-color) {
 	.job_#{$type} {
 		.jobguide_menu_list > li > span,

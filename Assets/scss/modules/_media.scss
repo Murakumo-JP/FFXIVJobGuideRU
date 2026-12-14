@@ -1,80 +1,754 @@
-@media (max-width: 768px) {
-	html {
-		overflow-x: hidden;
+@use "variables" as *;
+@use "mixins" as *;
+
+$menu-height: 48px;
+$menu-width: 540px;
+$two-columns: repeat(2, minmax(0, 1fr));
+
+// Подключается после базовых стилей, чтобы не повышать специфичность селекторов.
+@mixin responsive {
+	@media (max-width: 768px), (min-width: 992px) {
+		.warning_info {
+			display: none;
+		}
 	}
-	.main_header {
-		height: auto;
-		background-size: cover;
 
-		&_inner {
-			width: 100%;
-			height: auto;
+	@media (max-width: $mobile-max) {
+		html {
+			text-size-adjust: 100%;
+			-webkit-text-size-adjust: 100%;
 		}
-
-		&_alignment {
-			width: 100%;
-			height: auto;
-			grid-template-rows: auto auto auto;
-			gap: 20px;
+		body {
+			margin: 0;
 		}
+		:focus-visible {
+			outline: 3px solid #b58027;
+			outline-offset: 2px;
+		}
+		.main_app, .jobguide, .footer_info {
+			min-width: 0;
+			overflow-wrap: anywhere;
+		}
+		.footer_info {
+			text-align: center;
+			line-height: 1.6;
+		}
+		.nome_app_top {
+			right: 10px;
+		}
+		.app_top {
+			width: 24px;
 
-		&_img {
 			img {
-				transform: scale(1.1);
 				max-width: 100%;
 			}
 		}
 
-		&_text {
-			width: 95%;
-			p {
-				font-size: 13px;
-			}
-		}
+		@include directories;
+		@include navigation;
+		@include search;
+		@include profession;
+		@include skill-cards;
+		@include diagrams;
 	}
 
-	.app_page {
-		a {
-			width: 90%;
+	@media (max-width: 768px) {
+		.app_page a {
 			padding: 5px;
 
 			img {
 				border-radius: 8px;
 			}
 		}
+		#newsPopup {
+			padding: 15px;
+		}
+		#newsContent {
+			font-size: 13px;
+		}
 	}
 
-	.link_info {
-		grid-auto-flow: row;
-		gap: 5px;
-		width: 95%;
-		margin-bottom: 10px;
-	}
-
-	.link_btn {
-		margin-left: 0;
-		width: 100%;
-	}
-
-	#newsPopup {
-		width: 95%;
-		max-height: 80vh;
-		padding: 15px;
-	}
-
-	#newsContent {
-		font-size: 13px;
-	}
-	.footer_info {
-		text-align: center;
-	}
-	.warning_info {
-		display: none;
+	@media (max-width: $small-screen) {
+		.link_info, .jobguide_header_inner .link_info {
+			grid-template-columns: 1fr;
+		}
+		.job_header_quest, .job_db {
+			width: 100%;
+			margin-left: 0;
+		}
+		.job_skill_db-pve, .job_skill_db-pvp {
+			padding-inline: 8px;
+		}
+		.content_title {
+			font-size: 18px;
+		}
+		.crafting_gathering_guide > .content {
+			padding-inline: 8px;
+		}
 	}
 }
 
-@media (min-width: 992px) {
-	.warning_info {
-		display: none;
+@mixin directories {
+	.main_header, .jobguide_header, .job_header {
+		height: auto;
+		background-attachment: scroll;
+		background-size: cover;
+	}
+	.main_header_alignment, .jobguide_header .jobguide_header_inner {
+		box-sizing: border-box;
+		width: 100%;
+		height: auto;
+		grid-template: auto auto auto / minmax(0, 1fr);
+		gap: 14px;
+		padding: 12px;
+	}
+	.main_header_img, .jobguide_header .jobguide_header_inner h1 {
+		width: 100%;
+		height: auto;
+		text-align: center;
+	}
+	.main_header_img img, .jobguide_header_inner h1 img {
+		@include fluid-image;
+		max-height: 210px;
+		transform: none;
+	}
+	.main_header_text {
+		max-width: 620px;
+		line-height: 1.5;
+
+		p {
+			font-size: 14px;
+		}
+	}
+	.link_info {
+		width: 100%;
+		max-width: 720px;
+		margin: auto;
+		grid-auto-flow: row;
+		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		gap: 6px;
+	}
+	.link_btn {
+		margin: 0;
+		height: auto;
+		min-height: 44px;
+
+		&:has(.link_update) {
+			grid-column: 1 / -1;
+		}
+	}
+	.link_update {
+		width: auto;
+		text-align: center;
+	}
+	.app_page a {
+		box-sizing: border-box;
+		width: min(100%, 460px);
+	}
+	#newsPopup {
+		box-sizing: border-box;
+		width: 94%;
+		max-height: 85vh;
+		overflow-y: auto;
+	}
+
+	.jobguide {
+		display: block;
+		--role: var(--tank-color);
+
+		&_catch p {
+			width: 95%;
+			font-size: 16px;
+		}
+		&_content {
+			width: min(94%, 800px);
+		}
+		&_flex {
+			gap: 16px;
+			flex-wrap: wrap;
+			margin-bottom: 16px;
+		}
+		&_tank, &_healer {
+			flex: 1 1 310px;
+		}
+		&_tank, &_healer, &__dps, &_dps {
+			width: 100%;
+			margin-right: 0;
+		}
+		&_dps {
+			float: none;
+		}
+		&_tank_list, &_healer_list, &_dps_list {
+			ul {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+
+				li a {
+					display: flex;
+					align-items: center;
+					line-height: 1.35;
+					padding: 5px 10px;
+				}
+			}
+		}
+	}
+
+	.job_list {
+		width: 100%;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+		gap: 10px;
+
+		&_wrapper {
+			padding: 14px 8px;
+		}
+		li, li a > img {
+			width: 100%;
+			height: auto;
+			margin: 0;
+		}
+		li a p {
+			padding: 4px;
+			font-size: clamp(12px, 2vw, 16px);
+
+			i {
+				width: 28px;
+				height: 28px;
+				margin-right: 3px;
+				flex-shrink: 0;
+			}
+		}
+	}
+}
+
+@mixin navigation {
+	.mobile-menu {
+		display: flex;
+		padding-right: 52px;
+		max-width: $menu-width;
+		margin: auto;
+
+		button {
+			flex: 1;
+			height: $menu-height;
+			background: transparent;
+			color: var(--role);
+			font: 700 15px "Noto Sans", sans-serif;
+			cursor: pointer;
+
+			&::after {
+				content: " ▾";
+			}
+			&[aria-expanded="true"] {
+				background: var(--role);
+				color: white;
+
+				&::after {
+					content: " ▴";
+				}
+			}
+		}
+	}
+	.jobguide_menu_wrapper > ul, .nav_floating_list.fixed {
+		position: fixed;
+		inset: $menu-height 0 auto;
+		box-sizing: border-box;
+		width: min(100%, $menu-width);
+		max-width: 100%;
+		margin: auto;
+		height: auto;
+		max-height: calc(100vh - 60px);
+		max-height: calc(100dvh - 60px);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		background: #f4f5f2;
+		padding: 12px;
+		border-radius: 0 0 14px 14px;
+		box-shadow: 0 12px 22px #15152444;
+		z-index: 105;
+	}
+
+	.jobguide_menu {
+		&_wrapper {
+			height: $menu-height;
+			z-index: 110;
+
+			> ul {
+				display: none;
+			}
+			&.mobile-open > ul {
+				display: grid;
+				gap: 12px;
+			}
+		}
+
+		&_list > li {
+			> span {
+				width: auto;
+				line-height: 32px;
+				color: var(--role);
+				border-radius: 6px;
+			}
+			&.jobguide_menu_list {
+				width: 100%;
+				height: auto;
+
+				> .jobguide_sub_menu {
+					display: grid;
+					grid-template-columns: $two-columns;
+					position: static;
+					opacity: 1;
+					visibility: visible;
+					width: auto;
+					padding: 0;
+				}
+			}
+		}
+	}
+	.jobguide_sub_menu li a p {
+		padding: 0 4px;
+		min-height: 44px;
+		display: grid;
+		place-items: center;
+		font-size: 14px;
+	}
+
+	.nav_floating {
+		&_icon.fixed {
+			display: none;
+		}
+
+		&_list {
+			// При повороте экрана перекрываем анимацию десктопного меню.
+			&.fixed {
+				display: none !important;
+
+				&.mobile-open {
+					display: block !important;
+					opacity: 1 !important;
+				}
+			}
+			&_wrapper {
+				height: auto;
+				max-height: none;
+				padding: 0;
+				overflow: visible;
+			}
+			ul {
+				width: 100%;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 4px;
+			}
+		}
+	}
+	.job_nav_title a {
+		display: block;
+		padding: 8px 0;
+	}
+}
+
+@mixin search {
+	#floatingSearchBtn {
+		&, &.move-up {
+			top: 2px;
+			right: 6px;
+			bottom: auto;
+			padding: 10px;
+			width: 24px;
+			height: 24px;
+			z-index: 120;
+			background: var(--tank-color);
+			box-shadow: none;
+		}
+		.icon {
+			width: 24px;
+		}
+	}
+	.search-container .search-input, .search #searchInput {
+		width: 100%;
+		box-sizing: border-box;
+		min-height: 46px;
+		font-size: 16px;
+	}
+	.search-container .search-results {
+		position: static;
+		max-height: 55vh;
+
+		li a {
+			min-width: 0;
+			overflow-wrap: anywhere;
+		}
+		.copy-link {
+			flex: none;
+		}
+	}
+	.search-popup {
+		&-overlay {
+			align-items: flex-start;
+			padding: 56px 10px 12px;
+			background: #181922;
+			overflow-y: auto;
+			overscroll-behavior: contain;
+
+			.search-results {
+				max-height: none;
+			}
+		}
+		&-container {
+			width: min(100%, 680px);
+			min-width: 0;
+		}
+	}
+}
+
+@mixin profession {
+	.job {
+		&_healer {
+			--role: var(--healer-color);
+		}
+		&_dps {
+			--role: var(--dps-color);
+		}
+		&_craft {
+			--role: var(--craft-color);
+		}
+		&_gathering {
+			--role: #715920;
+		}
+		&_bst_color {
+			--role: #006971;
+		}
+
+		&_header {
+			background-position: 64% top;
+			padding-bottom: 14px;
+
+			&_inner {
+				width: min(94%, 920px);
+			}
+			&_nome, &_text {
+				width: min(100%, 480px);
+			}
+			&_nome > img {
+				@include fluid-image;
+			}
+			&_role {
+				margin: 6px 0;
+				max-width: 95%;
+			}
+			&_text {
+				height: auto;
+				background: #101520cc;
+
+				p {
+					height: auto;
+					overflow: visible;
+					line-height: 1.5;
+				}
+			}
+			&_quest {
+				display: flex;
+				gap: 6px;
+				flex-wrap: wrap;
+				margin-left: 0;
+			}
+		}
+
+		&_db {
+			margin-right: 0;
+
+			span {
+				height: auto;
+				padding-block: 10px;
+			}
+		}
+
+		&_skill_list {
+			width: min(100%, 960px);
+			height: auto;
+			padding: 12px 0;
+
+			[id] {
+				scroll-margin-top: 54px;
+			}
+			.job_tab li.js-tab-trigger {
+				display: flex;
+				flex: 1;
+				align-items: center;
+				justify-content: center;
+				min-width: 0;
+				min-height: $menu-height;
+				height: auto;
+				font-size: 14px;
+				line-height: 1.3;
+				margin: 0;
+				padding: 4px;
+			}
+		}
+
+		&_tab {
+			display: flex;
+			gap: 4px;
+
+			&::after {
+				display: none;
+			}
+			li img {
+				@include fluid-image;
+			}
+			li.active {
+				box-shadow: inset 0 3px var(--role);
+			}
+			&.tab_craft, &.tab_gatherer {
+				width: 100%;
+				margin: 12px auto;
+			}
+		}
+		&_content_wrapper {
+			margin-bottom: 28px;
+		}
+	}
+	.job_title, .guide-title, .guide-about_subtitle, .guide-about_title {
+		height: auto;
+		min-height: 32px;
+		line-height: 1.4;
+		padding-block: 6px;
+	}
+}
+
+@mixin skill-cards {
+	:is(.job_table, .guide-table) {
+		.jobguide .job_skill_list & {
+			width: 100%;
+			display: block;
+		}
+		> colgroup {
+			display: none;
+		}
+		> thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+	}
+
+	.job_tbody, .guide-tbody {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 12px;
+		align-items: stretch;
+
+		@media (min-width: $cards-two-columns) {
+			grid-template-columns: $two-columns;
+		}
+
+		> tr {
+			display: grid;
+			grid-template-columns: $two-columns;
+			grid-auto-rows: max-content;
+			align-content: start;
+			background: #fffef9;
+			border-radius: 8px;
+			box-shadow: 0 1px 3px #312c2033;
+			overflow: hidden;
+
+			&:empty {
+				display: none;
+			}
+		}
+	}
+
+	.job_skill_list {
+		:is(.job_tbody, .guide-tbody) tr > td {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 6px 12px;
+			border: 0;
+			font-size: 14px;
+			line-height: 1.5;
+			text-align: left;
+			color: #383836;
+			min-width: 0;
+			overflow-wrap: anywhere;
+
+			&.skill {
+				background: var(--role);
+				color: #fff;
+				font-size: 16px;
+				padding: 6px 10px;
+			}
+			&.classification, &.jobclass {
+				background-color: #f1efe6;
+				font-size: 13px;
+				font-weight: 700;
+				color: #504c42;
+				border-bottom: 1px solid #73614033;
+				display: flex;
+				align-items: center;
+			}
+			&.jobclass:not(:has(~ .classification)) {
+				grid-column: 1 / -1;
+			}
+			&.cost {
+				grid-column: 1 / -1;
+				padding-block: 4px;
+
+				&::before {
+					display: inline;
+					margin-right: 8px;
+				}
+				&-empty {
+					display: none;
+				}
+			}
+			&.content {
+				padding: 12px;
+				border-top: 1px solid #73614033;
+				font-size: 14px;
+				line-height: 1.55;
+			}
+		}
+
+		.job_tbody[data-type="PvPRoleActions"] tr > td.jobclass {
+			display: none;
+		}
+		tr:not(:has(> .jobclass)) > td.classification,
+		.job_tbody[data-type="PvPRoleActions"] tr > td.classification {
+			grid-column: 1 / -1;
+		}
+
+		td.skill .skill_wrapper p {
+			strong {
+				font-size: inherit;
+			}
+			.class_quest {
+				font-size: 13px;
+				color: $link;
+				text-decoration: underline;
+			}
+		}
+		td.content img {
+			@include fluid-image;
+		}
+
+		tr > td {
+			&:is(.skill, .content, .distant_range, .requires) {
+				grid-column: 1 / -1;
+			}
+
+			&.jobclass .jobclass_wrapper {
+				display: flex;
+				align-items: center;
+				gap: 4px;
+				flex-wrap: wrap;
+
+				&_icon {
+					display: flex;
+					width: auto;
+
+					img {
+						width: 24px;
+						height: 24px;
+					}
+				}
+			}
+
+			@each $field, $label in (requires: "Требуется", cast: "Применение", recast: "Перезарядка", cost: "Стоимость") {
+				&.#{$field}::before {
+					content: $label;
+				}
+			}
+
+			&::before, &.distant_range > div::before {
+				display: block;
+				font-size: 12px;
+				font-weight: 400;
+				color: #665e50;
+			}
+
+			&.distant_range {
+				display: grid;
+				grid-template-columns: $two-columns;
+				gap: 24px;
+
+				.range::before {
+					content: "Дальность";
+				}
+				.radius::before {
+					content: "Радиус";
+				}
+				> div {
+					text-align: left;
+				}
+				img {
+					margin: 0 4px 0 0;
+					vertical-align: middle;
+				}
+			}
+		}
+	}
+}
+
+@mixin diagrams {
+	// Схемы с ветвлениями прокручиваются отдельно от страницы.
+	.job_combo, .job_monkcombo {
+		display: block;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		margin-inline: 0;
+		padding-bottom: 10px;
+	}
+	.job_combo {
+		> .job_combo_title, > .job_combo_detail {
+			min-width: 920px;
+		}
+		&_text::after {
+			content: "Проведите влево, чтобы увидеть всю схему →";
+			display: block;
+			margin-top: 8px;
+			font-size: 13px;
+			color: var(--role);
+		}
+	}
+	.job_monkcombo_action {
+		min-width: 280px;
+	}
+
+	.job_hud_layout--pve, .job_hud_layout--pvp {
+		width: 100%;
+		table-layout: fixed;
+	}
+	.job_skill_list :is(.job_hud_layout--pve, .job_hud_layout--pvp) :is(td, th) {
+		padding-inline: 3px;
+	}
+	.job_skill_list :is(.job_hud_layout--pve_simple, .job_hud_layout--pvp_simple, .guide-about_map, .guide-about_box, .guide-about_column, .bluemage-content, .beastmaster-content) img {
+		@include fluid-image;
+	}
+	.job_hud_image, .job_skill_list :is(.job_hud_layout--pve, .job_hud_layout--pvp) img {
+		@include fluid-image;
+		float: none;
+		margin-inline: auto;
+	}
+	.job_hud_layout--mb16, .job_hud_layout--mb32, .guide-about_map, .guide-about_box, .guide-about_column, .bluemage-quest, .beastmaster-quest {
+		flex-wrap: wrap;
+		gap: 12px;
+		height: auto;
+	}
+	.guide-about_map_text, .guide-about_box_text, .guide-about_box, .guide-about_text, .guide-about_lead, .guide-about_box_image, .guide-about_column li, .bluemage-quest_map, .beastmaster-quest_map, .bluemage-quest_detail, .beastmaster-quest_detail {
+		box-sizing: border-box;
+		max-width: 100%;
+		width: auto;
+		margin-inline: 0;
+	}
+	.guide-about_map img, .guide-about_box_image img {
+		margin-inline: auto;
+	}
+	.bluemage-quest_title, .beastmaster-quest_title {
+		height: auto;
+		min-height: 32px;
+		padding-bottom: 6px;
 	}
 }

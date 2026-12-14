@@ -24,6 +24,11 @@ $link: #fffed1;
 $text-color: white;
 $block-width: 472px;
 
+// Синхронизировать $mobile-max с initMobileMenu в main.js.
+$mobile-max: 1023px;
+$cards-two-columns: 740px;
+$small-screen: 480px;
+
 $accent: #fffae6;
 $bg: #1b1b1b;
 

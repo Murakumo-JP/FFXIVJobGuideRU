@@ -7,7 +7,7 @@
 @use "modules/search" as *;
 @use "modules/combo" as *;
 @use "modules/menu" as *;
-@use "modules/media" as *;
+@use "modules/media";
 @use "modules/limited" as *;
 
 #job_none {
@@ -1759,10 +1759,12 @@ table {
 	display: none;
 }
 
-.classification,
-.cost,
-.recast {
-	text-align: center !important;
+@media (width > $mobile-max) {
+	.classification,
+	.cost,
+	.recast {
+		text-align: center !important;
+	}
 }
 
 .fade-element {
@@ -1776,3 +1778,5 @@ table {
 		visibility: visible;
 	}
 }
+
+@include media.responsive;

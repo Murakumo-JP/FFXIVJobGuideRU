@@ -1,3 +1,4 @@
+@charset "UTF-8";
 @import url(https://fonts.googleapis.com/css?family=Noto+Sans:400,700,900&display=swap);
 @import url(https://fonts.googleapis.com/css?family=Noto+Sans+JP:400,700,900&display=swap&subset=japanese);
 :root {
@@ -1422,72 +1423,6 @@
   text-align: center;
 }
 
-@media (max-width: 768px) {
-  html {
-    overflow-x: hidden;
-  }
-  .main_header {
-    height: auto;
-    background-size: cover;
-  }
-  .main_header_inner {
-    width: 100%;
-    height: auto;
-  }
-  .main_header_alignment {
-    width: 100%;
-    height: auto;
-    grid-template-rows: auto auto auto;
-    gap: 20px;
-  }
-  .main_header_img img {
-    -webkit-transform: scale(1.1);
-            transform: scale(1.1);
-    max-width: 100%;
-  }
-  .main_header_text {
-    width: 95%;
-  }
-  .main_header_text p {
-    font-size: 13px;
-  }
-  .app_page a {
-    width: 90%;
-    padding: 5px;
-  }
-  .app_page a img {
-    border-radius: 8px;
-  }
-  .link_info {
-    grid-auto-flow: row;
-    gap: 5px;
-    width: 95%;
-    margin-bottom: 10px;
-  }
-  .link_btn {
-    margin-left: 0;
-    width: 100%;
-  }
-  #newsPopup {
-    width: 95%;
-    max-height: 80vh;
-    padding: 15px;
-  }
-  #newsContent {
-    font-size: 13px;
-  }
-  .footer_info {
-    text-align: center;
-  }
-  .warning_info {
-    display: none;
-  }
-}
-@media (min-width: 992px) {
-  .warning_info {
-    display: none;
-  }
-}
 .bluemage_content,
 .beastmaster_content {
   padding: 16px 5px 5px !important;
@@ -3640,12 +3575,13 @@ table {
   display: none;
 }
 
-.classification,
-.cost,
-.recast {
-  text-align: center !important;
+@media (width > 1023px) {
+  .classification,
+  .cost,
+  .recast {
+    text-align: center !important;
+  }
 }
-
 .fade-element {
   opacity: 0;
   visibility: hidden;
@@ -3655,4 +3591,725 @@ table {
 .fade-element.visible {
   opacity: 1;
   visibility: visible;
+}
+
+@media (max-width: 768px), (min-width: 992px) {
+  .warning_info {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  html {
+    -moz-text-size-adjust: 100%;
+     -ms-text-size-adjust: 100%;
+         text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+  }
+  :focus-visible {
+    outline: 3px solid #b58027;
+    outline-offset: 2px;
+  }
+  .main_app, .jobguide, .footer_info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .footer_info {
+    text-align: center;
+    line-height: 1.6;
+  }
+  .nome_app_top {
+    right: 10px;
+  }
+  .app_top {
+    width: 24px;
+  }
+  .app_top img {
+    max-width: 100%;
+  }
+  .main_header, .jobguide_header, .job_header {
+    height: auto;
+    background-attachment: scroll;
+    background-size: cover;
+  }
+  .main_header_alignment, .jobguide_header .jobguide_header_inner {
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    grid-template: auto auto auto/minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px;
+  }
+  .main_header_img, .jobguide_header .jobguide_header_inner h1 {
+    width: 100%;
+    height: auto;
+    text-align: center;
+  }
+  .main_header_img img, .jobguide_header_inner h1 img {
+    max-width: 100%;
+    height: auto;
+    max-height: 210px;
+    -webkit-transform: none;
+            transform: none;
+  }
+  .main_header_text {
+    max-width: 620px;
+    line-height: 1.5;
+  }
+  .main_header_text p {
+    font-size: 14px;
+  }
+  .link_info {
+    width: 100%;
+    max-width: 720px;
+    margin: auto;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 6px;
+  }
+  .link_btn {
+    margin: 0;
+    height: auto;
+    min-height: 44px;
+  }
+  .link_btn:has(.link_update) {
+    grid-column: 1/-1;
+  }
+  .link_update {
+    width: auto;
+    text-align: center;
+  }
+  .app_page a {
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    width: min(100%, 460px);
+  }
+  #newsPopup {
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    width: 94%;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+  .jobguide {
+    display: block;
+    --role: var(--tank-color);
+  }
+  .jobguide_catch p {
+    width: 95%;
+    font-size: 16px;
+  }
+  .jobguide_content {
+    width: min(94%, 800px);
+  }
+  .jobguide_flex {
+    gap: 16px;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .jobguide_tank, .jobguide_healer {
+    -webkit-box-flex: 1;
+        -ms-flex: 1 1 310px;
+            flex: 1 1 310px;
+  }
+  .jobguide_tank, .jobguide_healer, .jobguide__dps, .jobguide_dps {
+    width: 100%;
+    margin-right: 0;
+  }
+  .jobguide_dps {
+    float: none;
+  }
+  .jobguide_tank_list ul, .jobguide_healer_list ul, .jobguide_dps_list ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+  .jobguide_tank_list ul li a, .jobguide_healer_list ul li a, .jobguide_dps_list ul li a {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    line-height: 1.35;
+    padding: 5px 10px;
+  }
+  .job_list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .job_list_wrapper {
+    padding: 14px 8px;
+  }
+  .job_list li, .job_list li a > img {
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+  .job_list li a p {
+    padding: 4px;
+    font-size: clamp(12px, 2vw, 16px);
+  }
+  .job_list li a p i {
+    width: 28px;
+    height: 28px;
+    margin-right: 3px;
+    -ms-flex-negative: 0;
+        flex-shrink: 0;
+  }
+  .mobile-menu {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    padding-right: 52px;
+    max-width: 540px;
+    margin: auto;
+  }
+  .mobile-menu button {
+    -webkit-box-flex: 1;
+        -ms-flex: 1;
+            flex: 1;
+    height: 48px;
+    background: transparent;
+    color: var(--role);
+    font: 700 15px "Noto Sans", sans-serif;
+    cursor: pointer;
+  }
+  .mobile-menu button::after {
+    content: " ▾";
+  }
+  .mobile-menu button[aria-expanded=true] {
+    background: var(--role);
+    color: white;
+  }
+  .mobile-menu button[aria-expanded=true]::after {
+    content: " ▴";
+  }
+  .jobguide_menu_wrapper > ul, .nav_floating_list.fixed {
+    position: fixed;
+    inset: 48px 0 auto;
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    width: min(100%, 540px);
+    max-width: 100%;
+    margin: auto;
+    height: auto;
+    max-height: calc(100vh - 60px);
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+    -ms-scroll-chaining: none;
+        overscroll-behavior: contain;
+    background: #f4f5f2;
+    padding: 12px;
+    border-radius: 0 0 14px 14px;
+    -webkit-box-shadow: 0 12px 22px rgba(21, 21, 36, 0.2666666667);
+            box-shadow: 0 12px 22px rgba(21, 21, 36, 0.2666666667);
+    z-index: 105;
+  }
+  .jobguide_menu_wrapper {
+    height: 48px;
+    z-index: 110;
+  }
+  .jobguide_menu_wrapper > ul {
+    display: none;
+  }
+  .jobguide_menu_wrapper.mobile-open > ul {
+    display: grid;
+    gap: 12px;
+  }
+  .jobguide_menu_list > li > span {
+    width: auto;
+    line-height: 32px;
+    color: var(--role);
+    border-radius: 6px;
+  }
+  .jobguide_menu_list > li.jobguide_menu_list {
+    width: 100%;
+    height: auto;
+  }
+  .jobguide_menu_list > li.jobguide_menu_list > .jobguide_sub_menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    width: auto;
+    padding: 0;
+  }
+  .jobguide_sub_menu li a p {
+    padding: 0 4px;
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+  }
+  .nav_floating_icon.fixed {
+    display: none;
+  }
+  .nav_floating_list.fixed {
+    display: none !important;
+  }
+  .nav_floating_list.fixed.mobile-open {
+    display: block !important;
+    opacity: 1 !important;
+  }
+  .nav_floating_list_wrapper {
+    height: auto;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+  }
+  .nav_floating_list ul {
+    width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    gap: 4px;
+  }
+  .job_nav_title a {
+    display: block;
+    padding: 8px 0;
+  }
+  #floatingSearchBtn, #floatingSearchBtn.move-up {
+    top: 2px;
+    right: 6px;
+    bottom: auto;
+    padding: 10px;
+    width: 24px;
+    height: 24px;
+    z-index: 120;
+    background: var(--tank-color);
+    -webkit-box-shadow: none;
+            box-shadow: none;
+  }
+  #floatingSearchBtn .icon {
+    width: 24px;
+  }
+  .search-container .search-input, .search #searchInput {
+    width: 100%;
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    min-height: 46px;
+    font-size: 16px;
+  }
+  .search-container .search-results {
+    position: static;
+    max-height: 55vh;
+  }
+  .search-container .search-results li a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .search-container .search-results .copy-link {
+    -webkit-box-flex: 0;
+        -ms-flex: none;
+            flex: none;
+  }
+  .search-popup-overlay {
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+    padding: 56px 10px 12px;
+    background: #181922;
+    overflow-y: auto;
+    -ms-scroll-chaining: none;
+        overscroll-behavior: contain;
+  }
+  .search-popup-overlay .search-results {
+    max-height: none;
+  }
+  .search-popup-container {
+    width: min(100%, 680px);
+    min-width: 0;
+  }
+  .job_healer {
+    --role: var(--healer-color);
+  }
+  .job_dps {
+    --role: var(--dps-color);
+  }
+  .job_craft {
+    --role: var(--craft-color);
+  }
+  .job_gathering {
+    --role: #715920;
+  }
+  .job_bst_color {
+    --role: #006971;
+  }
+  .job_header {
+    background-position: 64% top;
+    padding-bottom: 14px;
+  }
+  .job_header_inner {
+    width: min(94%, 920px);
+  }
+  .job_header_nome, .job_header_text {
+    width: min(100%, 480px);
+  }
+  .job_header_nome > img {
+    max-width: 100%;
+    height: auto;
+  }
+  .job_header_role {
+    margin: 6px 0;
+    max-width: 95%;
+  }
+  .job_header_text {
+    height: auto;
+    background: rgba(16, 21, 32, 0.8);
+  }
+  .job_header_text p {
+    height: auto;
+    overflow: visible;
+    line-height: 1.5;
+  }
+  .job_header_quest {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    gap: 6px;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    margin-left: 0;
+  }
+  .job_db {
+    margin-right: 0;
+  }
+  .job_db span {
+    height: auto;
+    padding-block: 10px;
+  }
+  .job_skill_list {
+    width: min(100%, 960px);
+    height: auto;
+    padding: 12px 0;
+  }
+  .job_skill_list [id] {
+    scroll-margin-top: 54px;
+  }
+  .job_skill_list .job_tab li.js-tab-trigger {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-flex: 1;
+        -ms-flex: 1;
+            flex: 1;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    min-width: 0;
+    min-height: 48px;
+    height: auto;
+    font-size: 14px;
+    line-height: 1.3;
+    margin: 0;
+    padding: 4px;
+  }
+  .job_tab {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    gap: 4px;
+  }
+  .job_tab::after {
+    display: none;
+  }
+  .job_tab li img {
+    max-width: 100%;
+    height: auto;
+  }
+  .job_tab li.active {
+    -webkit-box-shadow: inset 0 3px var(--role);
+            box-shadow: inset 0 3px var(--role);
+  }
+  .job_tab.tab_craft, .job_tab.tab_gatherer {
+    width: 100%;
+    margin: 12px auto;
+  }
+  .job_content_wrapper {
+    margin-bottom: 28px;
+  }
+  .job_title, .guide-title, .guide-about_subtitle, .guide-about_title {
+    height: auto;
+    min-height: 32px;
+    line-height: 1.4;
+    padding-block: 6px;
+  }
+  .jobguide .job_skill_list :is(.job_table, .guide-table) {
+    width: 100%;
+    display: block;
+  }
+  :is(.job_table, .guide-table) > colgroup {
+    display: none;
+  }
+  :is(.job_table, .guide-table) > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .job_tbody, .guide-tbody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    -webkit-box-align: stretch;
+        -ms-flex-align: stretch;
+            align-items: stretch;
+  }
+}
+@media (max-width: 1023px) and (min-width: 740px) {
+  .job_tbody, .guide-tbody {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1023px) {
+  .job_tbody > tr, .guide-tbody > tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: -webkit-max-content;
+    grid-auto-rows: max-content;
+    -ms-flex-line-pack: start;
+        align-content: start;
+    background: #fffef9;
+    border-radius: 8px;
+    -webkit-box-shadow: 0 1px 3px rgba(49, 44, 32, 0.2);
+            box-shadow: 0 1px 3px rgba(49, 44, 32, 0.2);
+    overflow: hidden;
+  }
+  .job_tbody > tr:empty, .guide-tbody > tr:empty {
+    display: none;
+  }
+  .job_skill_list :is(.job_tbody, .guide-tbody) tr > td {
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    margin: 0;
+    padding: 6px 12px;
+    border: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+    color: #383836;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.skill {
+    background: var(--role);
+    color: #fff;
+    font-size: 16px;
+    padding: 6px 10px;
+  }
+  .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.classification, .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.jobclass {
+    background-color: #f1efe6;
+    font-size: 13px;
+    font-weight: 700;
+    color: #504c42;
+    border-bottom: 1px solid rgba(115, 97, 64, 0.2);
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+  .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.jobclass:not(:has(~ .classification)) {
+    grid-column: 1/-1;
+  }
+  .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.cost {
+    grid-column: 1/-1;
+    padding-block: 4px;
+  }
+  .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.cost::before {
+    display: inline;
+    margin-right: 8px;
+  }
+  .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.cost-empty {
+    display: none;
+  }
+  .job_skill_list :is(.job_tbody, .guide-tbody) tr > td.content {
+    padding: 12px;
+    border-top: 1px solid rgba(115, 97, 64, 0.2);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .job_skill_list .job_tbody[data-type=PvPRoleActions] tr > td.jobclass {
+    display: none;
+  }
+  .job_skill_list tr:not(:has(> .jobclass)) > td.classification,
+  .job_skill_list .job_tbody[data-type=PvPRoleActions] tr > td.classification {
+    grid-column: 1/-1;
+  }
+  .job_skill_list td.skill .skill_wrapper p strong {
+    font-size: inherit;
+  }
+  .job_skill_list td.skill .skill_wrapper p .class_quest {
+    font-size: 13px;
+    color: #fffed1;
+    text-decoration: underline;
+  }
+  .job_skill_list td.content img {
+    max-width: 100%;
+    height: auto;
+  }
+  .job_skill_list tr > td:is(.skill, .content, .distant_range, .requires) {
+    grid-column: 1/-1;
+  }
+  .job_skill_list tr > td.jobclass .jobclass_wrapper {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    gap: 4px;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+  }
+  .job_skill_list tr > td.jobclass .jobclass_wrapper_icon {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    width: auto;
+  }
+  .job_skill_list tr > td.jobclass .jobclass_wrapper_icon img {
+    width: 24px;
+    height: 24px;
+  }
+  .job_skill_list tr > td.requires::before {
+    content: "Требуется";
+  }
+  .job_skill_list tr > td.cast::before {
+    content: "Применение";
+  }
+  .job_skill_list tr > td.recast::before {
+    content: "Перезарядка";
+  }
+  .job_skill_list tr > td.cost::before {
+    content: "Стоимость";
+  }
+  .job_skill_list tr > td::before, .job_skill_list tr > td.distant_range > div::before {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: #665e50;
+  }
+  .job_skill_list tr > td.distant_range {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .job_skill_list tr > td.distant_range .range::before {
+    content: "Дальность";
+  }
+  .job_skill_list tr > td.distant_range .radius::before {
+    content: "Радиус";
+  }
+  .job_skill_list tr > td.distant_range > div {
+    text-align: left;
+  }
+  .job_skill_list tr > td.distant_range img {
+    margin: 0 4px 0 0;
+    vertical-align: middle;
+  }
+  .job_combo, .job_monkcombo {
+    display: block;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    margin-inline: 0;
+    padding-bottom: 10px;
+  }
+  .job_combo > .job_combo_title, .job_combo > .job_combo_detail {
+    min-width: 920px;
+  }
+  .job_combo_text::after {
+    content: "Проведите влево, чтобы увидеть всю схему →";
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--role);
+  }
+  .job_monkcombo_action {
+    min-width: 280px;
+  }
+  .job_hud_layout--pve, .job_hud_layout--pvp {
+    width: 100%;
+    table-layout: fixed;
+  }
+  .job_skill_list :is(.job_hud_layout--pve, .job_hud_layout--pvp) :is(td, th) {
+    padding-inline: 3px;
+  }
+  .job_skill_list :is(.job_hud_layout--pve_simple, .job_hud_layout--pvp_simple, .guide-about_map, .guide-about_box, .guide-about_column, .bluemage-content, .beastmaster-content) img {
+    max-width: 100%;
+    height: auto;
+  }
+  .job_hud_image, .job_skill_list :is(.job_hud_layout--pve, .job_hud_layout--pvp) img {
+    max-width: 100%;
+    height: auto;
+    float: none;
+    margin-inline: auto;
+  }
+  .job_hud_layout--mb16, .job_hud_layout--mb32, .guide-about_map, .guide-about_box, .guide-about_column, .bluemage-quest, .beastmaster-quest {
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    gap: 12px;
+    height: auto;
+  }
+  .guide-about_map_text, .guide-about_box_text, .guide-about_box, .guide-about_text, .guide-about_lead, .guide-about_box_image, .guide-about_column li, .bluemage-quest_map, .beastmaster-quest_map, .bluemage-quest_detail, .beastmaster-quest_detail {
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    max-width: 100%;
+    width: auto;
+    margin-inline: 0;
+  }
+  .guide-about_map img, .guide-about_box_image img {
+    margin-inline: auto;
+  }
+  .bluemage-quest_title, .beastmaster-quest_title {
+    height: auto;
+    min-height: 32px;
+    padding-bottom: 6px;
+  }
+}
+@media (max-width: 768px) {
+  .app_page a {
+    padding: 5px;
+  }
+  .app_page a img {
+    border-radius: 8px;
+  }
+  #newsPopup {
+    padding: 15px;
+  }
+  #newsContent {
+    font-size: 13px;
+  }
+}
+@media (max-width: 480px) {
+  .link_info, .jobguide_header_inner .link_info {
+    grid-template-columns: 1fr;
+  }
+  .job_header_quest, .job_db {
+    width: 100%;
+    margin-left: 0;
+  }
+  .job_skill_db-pve, .job_skill_db-pvp {
+    padding-inline: 8px;
+  }
+  .content_title {
+    font-size: 18px;
+  }
+  .crafting_gathering_guide > .content {
+    padding-inline: 8px;
+  }
 }/*# sourceMappingURL=style.css.map */

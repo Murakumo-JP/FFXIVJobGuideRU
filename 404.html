@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
 	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta charset="UTF-8" />
 		<title>Job Guide: 404 | FFXIV RU</title>
 		<link rel="shortcut icon" type="image/png" sizes="16x16" href="/Assets/images/icon/icon-32x32.png" />
@@ -62,6 +63,21 @@
 			}
 			.ErrorInfo a:hover {
 				background: #525252;
+			}
+			@media (max-width: 600px) {
+				.ErrorInfo {
+					box-sizing: border-box;
+					padding: 16px;
+					height: auto;
+					min-height: 100%;
+					text-align: center;
+				}
+				.ErrorInfo span {
+					font-size: min(32vw, 150px);
+				}
+				.ErrorInfo p {
+					font-size: 22px;
+				}
 			}
 		</style>
 	</head>
