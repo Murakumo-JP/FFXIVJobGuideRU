@@ -1,0 +1,34 @@
+{
+	"title": "Комбо",
+	"description": "Использование умений в определенной последовательности увеличивает наносимый урон и дает различные комбо бонусы.",
+	"sequenceLabel": "Последовательность комбо",
+	"effectLabel": "Эффект",
+	"combos": [
+		{
+			"layout": "ninja_01",
+			"steps": [
+				{"skill": "PVE Skill 01"},
+				{"skill": "PVE Skill 03"},
+				{"skill": "PVE Skill 08"}
+			],
+			"effect": "Наносит большой урон и восполняет шкалу Ninki Gauge."
+		},
+		{
+			"layout": "ninja_02",
+			"steps": [
+				null,
+				null,
+				{"skill": "PVE Skill 18"}
+			],
+			"effect": "Восполняет шкалу Ninki Gauge и дает стаки Kazematoi."
+		},
+		{
+			"layout": "ninja_04",
+			"steps": [
+				{"skill": "PVE Skill 12"},
+				{"skill": "PVE Skill 17"}
+			],
+			"effect": "Наносит урон по нескольким противникам, восполняя шкалу Ninki Gauge."
+		}
+	]
+}

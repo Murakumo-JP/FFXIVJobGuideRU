@@ -1,0 +1,25 @@
+{
+	"title": "Комбо",
+	"description": "Использование умений в определенной последовательности увеличивает наносимый урон и дает различные комбо бонусы.",
+	"sequenceLabel": "Последовательность комбо",
+	"effectLabel": "Эффект",
+	"combos": [
+		{
+			"layout": "reaper_01",
+			"steps": [
+				{"skill": "PVE Skill 01"},
+				{"skill": "PVE Skill 02"},
+				{"skill": "PVE Skill 08"}
+			],
+			"effect": "Восполняет шкалу Soul Gauge."
+		},
+		{
+			"layout": "reaper_02",
+			"steps": [
+				{"skill": "PVE Skill 07"},
+				{"skill": "PVE Skill 11"}
+			],
+			"effect": "Атакует нескольких противников, накапливая при этом шкалу Soul Gauge."
+		}
+	]
+}

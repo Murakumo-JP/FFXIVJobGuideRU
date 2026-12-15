@@ -1,4 +1,4 @@
-const DB_VERSION = "28.08.2026";
+const DB_VERSION = "14.12.2026";
 const CDN_URL = "https://cdn.ff14jobguide.ru";
 
 const ROLE_ACTIONS = "/DB/RoleActions.json";
@@ -50,110 +50,114 @@ const JOB_DB_FILES = {
 	FSH: ["/DB/Fisher.json"],
 };
 
-document.addEventListener("DOMContentLoaded", () => {
-	const files = JOB_DB_FILES[document.body.id];
-	if (files) CORE_DB_LOAD(files, DB_VERSION);
-});
+const SKILL_RENDERERS = {
+	"db-skill": renderSkill,
+	"db-skill-passive": renderSkill,
+	"db-skill-pvp": renderSkill,
+	"db-role-action": renderSkill,
+	"db-role-traits": renderSkill,
+	"db-pvp-actions": renderSkill,
+	"db-skill-limited": renderSkill,
+	"db-skill-craft": renderSkillCraft,
+	"db-craft-passive": renderSkillCraft,
+	"db-skill-gathering": renderSkillCraft,
+	"db-gathering-passive": renderSkillCraft,
+};
 
-async function loadUpdateFlags() {
+async function loadJSON(path) {
+	const response = await fetch(path);
+	if (!response.ok) throw new Error(`HTTP ${response.status}: ${path}`);
+	return response.json();
+}
+
+async function loadDatabase(files, version) {
+	const sources = await Promise.all(
+		files.map(async (file) => {
+			try {
+				return await loadJSON(`${file}?v=${version}`);
+			} catch (error) {
+				console.error(`Не удалось загрузить файл: ${file}`, error);
+				return {};
+			}
+		})
+	);
+	return Object.assign({}, ...sources);
+}
+
+async function loadUpdateFlags(job) {
 	try {
-		const url = `${CDN_URL}/data/UpdateFlags.json`;
-		const response = await fetch(`${url}?v=${Date.now()}`);
-		const data = await response.json();
-		return data.flags || {};
+		const data = await loadJSON(`${CDN_URL}/data/UpdateFlags.json?v=${Date.now()}`);
+		return data.flags?.[job] ?? {};
 	} catch (error) {
-		console.debug("Не удалось загрузить флаги обновлений");
+		console.debug("Не удалось загрузить флаги обновлений", error);
 		return {};
 	}
 }
 
-async function CORE_DB_LOAD(fileNames, version = Date.now()) {
-	const renderers = {
-		"db-skill": renderSkill,
-		"db-skill-passive": renderSkill,
-		"db-skill-pvp": renderSkill,
-		"db-role-action": renderSkill,
-		"db-role-traits": renderSkill,
-		"db-pvp-actions": renderSkill,
-		"db-skill-limited": renderSkill,
-		"db-skill-craft": renderSkillCraft,
-		"db-craft-passive": renderSkillCraft,
-		"db-skill-gathering": renderSkillCraft,
-		"db-gathering-passive": renderSkillCraft,
-		"db-value": renderValue,
-	};
-
-	const DB = {};
-	const updateFlagsPromise = loadUpdateFlags();
-
-	await Promise.all(
-		fileNames.map(async (file) => {
-			const path = `${file}?v=${version}`;
-			try {
-				const res = await fetch(path);
-				const data = await res.json();
-				Object.assign(DB, data);
-			} catch (e) {
-				console.error(`Не удалось загрузить файл: ${path}`, e);
-			}
-		})
-	);
-
-	const updateFlags = await updateFlagsPromise;
-	const currentJobCode = document.body.id;
-	const jobData = updateFlags[currentJobCode] || {};
-
-	const jobSkills = {};
-	const jobUpdates = {};
-
-	Object.entries(jobData).forEach(([key, value]) => {
-		if (key.includes("Skill") || key.includes("Trait")) {
-			jobSkills[key] = value;
-		} else if (key.includes("Update")) {
-			jobUpdates[key] = value;
+function renderRows(db) {
+	const registry = new Map();
+	const attributes = Object.keys(SKILL_RENDERERS);
+	const selector = attributes.map((attr) => `tr[${attr}]`).join(",");
+	for (const row of document.querySelectorAll(selector)) {
+		const attr = attributes.find((name) => row.hasAttribute(name));
+		const key = row.getAttribute(attr);
+		const skill = getDatabaseValue(key, db);
+		if (!skill) {
+			console.warn(`${attr} "${key}" не найден в базе`);
+			continue;
 		}
-	});
 
-	renderJobMenu(DB, jobSkills);
-
-	Object.keys(renderers).forEach((attr) => {
-		document.querySelectorAll(`[${attr}]`).forEach((el) => {
-			const key = el.getAttribute(attr);
-
-			if (attr === "db-value") {
-				if (jobUpdates[key]) {
-					el.textContent = jobUpdates[key];
-					return;
-				}
-
-				const value = getValueRecursive(key, DB);
-				if (typeof value === "undefined") {
-					console.error(`db-value "${key}" не найден в базе`);
-					return;
-				}
-
-				el.textContent = renderValue(value);
-				return;
-			}
-
-			const value = getValueRecursive(key, DB);
-			if (typeof value === "undefined") {
-				console.error(`${attr} "${key}" не найден`);
-				return;
-			}
-
-			const isMainTable = el.closest("tbody.job_tbody");
-			const prefix = isMainTable ? "skill" : "menu";
-
-			if (jobSkills[key]) {
-				el.classList.add(`${prefix}_update`);
-			}
-
-			el.innerHTML = renderers[attr](value);
-		});
-	});
-	handleUrlScroll();
+		row.innerHTML = SKILL_RENDERERS[attr](skill);
+		if (registry.has(key)) console.warn(`Повторный ключ умения: ${key}`);
+		registry.set(key, {row, skill});
+	}
+	return registry;
 }
+
+function applyUpdates(registry, flags) {
+	for (const [key, {row}] of registry) {
+		if (flags[key] === true) row.classList.add("skill_update");
+	}
+	for (const el of document.querySelectorAll("[db-value]")) {
+		const value = flags[el.getAttribute("db-value")];
+		if (typeof value === "string" && value) el.textContent = value;
+	}
+}
+
+async function initJobPage(files, job) {
+	const flags = loadUpdateFlags(job);
+	const menu = document.querySelector(".nav_floating_list_wrapper");
+	const config = menu && loadJSON(`/DB/SkillMenu.json?v=${DB_VERSION}`).catch((error) => {
+		console.error("Не удалось загрузить меню умений", error);
+		menu.textContent = "Меню умений недоступно. Умения можно посмотреть в таблице.";
+	});
+	const db = await loadDatabase(files, DB_VERSION);
+	const registry = renderRows(db);
+	const combo = document.querySelector("[data-combo]");
+	if (combo && typeof loadCombos === "function") loadCombos(combo, registry);
+
+	for (const el of document.querySelectorAll("[db-value]")) {
+		const value = getDatabaseValue(el.getAttribute("db-value"), db);
+		if (value != null) el.textContent = value;
+	}
+	handleUrlScroll(registry);
+	const updates = flags.then((data) => {
+		applyUpdates(registry, data);
+		return data;
+	});
+	const tabs = await config;
+	if (!tabs) return updates;
+	renderJobMenu(menu, tabs, registry);
+	const data = await updates;
+	for (const link of menu.querySelectorAll("[db-skill-menu]")) {
+		if (data[link.getAttribute("db-skill-menu")] === true) link.classList.add("menu_update");
+	}
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+	const job = document.body.id;
+	if (JOB_DB_FILES[job]) initJobPage(JOB_DB_FILES[job], job);
+});
 
 function getIconUrl(iconPath) {
 	if (!iconPath) return "";
@@ -274,136 +278,63 @@ function renderSkillMenu(skill) {
 	return `<p title="${skill.name ?? ""}"></p><img src="${getIconUrl(skill.skill_icon)}">`;
 }
 
-function renderValue(value) {
-	return value;
+function getDatabaseValue(key, db) {
+	return key.split(".").reduce((value, part) => value?.[part], db);
 }
 
-function getValueRecursive(key, obj) {
-	return key.split(".").reduce((acc, part) => acc?.[part], obj);
-}
+function handleUrlScroll(registry) {
+	const encoded = new URLSearchParams(window.location.search).get("skill");
+	if (!encoded) return;
 
-function handleUrlScroll() {
-	const urlParams = new URLSearchParams(window.location.search);
-	const encodedSkill = urlParams.get("skill");
-
-	if (!encodedSkill) return;
-
+	let key;
 	try {
-		const decodedSkill = decodeURIComponent(atob(encodedSkill));
-		const target = document.querySelector(`[db-skill='${decodedSkill}']`);
-
-		if (!target) {
-			console.warn("Скилл не найден на странице:", decodedSkill);
-			return;
-		}
-
-		const tabElement = target.closest(".js-tab-content");
-		if (tabElement && tabElement.dataset.tab) {
-			if (typeof window.activateTab === "function") {
-				window.activateTab(tabElement.dataset.tab);
-			} else {
-				const tabTrigger = document.querySelector(`.js-tab-trigger[data-tab="${tabElement.dataset.tab}"]`);
-				if (tabTrigger) tabTrigger.click();
-			}
-		}
-
-		setTimeout(() => {
-			const offset = 48;
-			const targetPosition = target.getBoundingClientRect().top + window.pageYOffset;
-
-			window.scrollTo({
-				top: targetPosition - offset,
-				behavior: "smooth",
-			});
-		}, 50);
+		const bytes = Uint8Array.from(atob(encoded.replaceAll(" ", "+")), (char) => char.charCodeAt(0));
+		key = new TextDecoder().decode(bytes);
 	} catch (error) {
-		console.error("Ошибка декодирования skill:", error);
+		console.warn("Ошибка декодирования skill", error);
+		return;
 	}
-}
 
-function buildMenuItem(prefix, num, key, DB, jobSkills) {
-	const skill = getValueRecursive(key, DB);
-	const inner = skill ? renderSkillMenu(skill) : "";
-	const updateClass = jobSkills[key] ? " menu_update" : "";
-	return `<li><a href="#${prefix}_${num}" class="job_skill_icon${updateClass}" db-skill-menu="${key}">${inner}</a></li>`;
-}
+	const entry = registry.get(key);
+	if (!entry) {
+		console.warn("Умение не найдено на странице:", key);
+		return;
+	}
 
-function countMatchingKeys(DB, name) {
-	const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-	const re = new RegExp(`^${escaped} (\\d+)$`);
-	let max = 0;
-	Object.keys(DB).forEach((key) => {
-		const match = key.match(re);
-		if (match) max = Math.max(max, parseInt(match[1], 10));
+	const tab = entry.row.closest(".js-tab-content")?.dataset.tab;
+	if (tab) window.activateTab?.(tab);
+	requestAnimationFrame(() => {
+		const top = entry.row.getBoundingClientRect().top + window.scrollY - 48;
+		window.scrollTo({top, behavior: "smooth"});
 	});
-	return max;
 }
 
-function keysForRole(DB, name, role) {
-	const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-	const re = new RegExp(`^${escaped} (\\d+)$`);
+function renderJobMenu(wrapper, config, registry) {
+	const groups = new Map();
+	for (const [key, {row, skill}] of registry) {
+		const group = key.match(/^(.+) \d+$/)?.[1];
+		if (!group || !row.id) continue;
+		if (!groups.has(group)) groups.set(group, []);
+		groups.get(group).push(`<li><a href="#${row.id}" class="job_skill_icon" db-skill-menu="${key}">${renderSkillMenu(skill)}</a></li>`);
+	}
 
-	return Object.keys(DB)
-		.filter((key) => {
-			const match = key.match(re);
-			if (!match) return false;
-			const entry = DB[key];
-			return entry.job_class_01 === role || entry.job_class_02 === role || entry.job_class_03 === role;
-		})
-		.sort((a, b) => parseInt(a.match(re)[1], 10) - parseInt(b.match(re)[1], 10));
-}
-
-function renderJobMenu(DB, jobSkills) {
-	document.querySelectorAll(".clearfix_dynamic").forEach((ul) => {
-		const prefix = ul.dataset.prefix;
-		const name = ul.dataset.name;
-		const count = parseInt(ul.dataset.count, 10);
-
-		if (!prefix || !name || !count) return;
-
-		let listHtml = "";
-		for (let i = 1; i <= count; i++) {
-			const num = i.toString().padStart(2, "0");
-			listHtml += buildMenuItem(prefix, num, `${name} ${num}`, DB, jobSkills);
+	const job = document.body.id;
+	let html = "";
+	for (const trigger of document.querySelectorAll(".job_tab .js-tab-trigger[data-tab]")) {
+		const tab = trigger.dataset.tab;
+		const sections = config[tab];
+		if (!Array.isArray(sections)) continue;
+		const active = trigger.classList.contains("active") ? " active" : "";
+		html += `<div class="js-tab-content${active}" data-tab="${tab}">`;
+		for (const section of sections) {
+			if (section.job && section.job !== job) continue;
+			if (!document.getElementById(section.anchor)) continue;
+			const label = section.labels?.[job] ?? section.label;
+			html += `<h2 class="job_nav_title"><a href="#${section.anchor}">${label}</a></h2>`;
+			const links = groups.get(section.skills);
+			if (links) html += `<ul class="clearfix">${links.join("")}</ul>`;
 		}
-
-		ul.innerHTML = listHtml;
-	});
-
-	const menuConfig = DB._menu;
-	if (!menuConfig) return;
-
-	const buildList = (list) => {
-		if (!list) return "";
-
-		if (list.role) {
-			const keys = keysForRole(DB, list.name, list.role);
-			let html = `<ul class="clearfix">`;
-			keys.forEach((key, i) => {
-				const num = (i + 1).toString().padStart(2, "0");
-				html += buildMenuItem(list.prefix, num, key, DB, jobSkills);
-			});
-			html += `</ul>`;
-			return html;
-		}
-
-		const start = list.start ?? 1;
-		const count = list.count ?? countMatchingKeys(DB, list.name);
-
-		let html = `<ul class="clearfix">`;
-		for (let i = 0; i < count; i++) {
-			const num = (start + i).toString().padStart(2, "0");
-			html += buildMenuItem(list.prefix, num, `${list.name} ${num}`, DB, jobSkills);
-		}
-		html += `</ul>`;
-		return html;
-	};
-
-	const buildSection = (items) => items.map((item) => `<h2 class="job_nav_title"><a href="#${item.anchor}">${item.label}</a></h2>${buildList(item.list)}`).join("");
-
-	const pveEl = document.querySelector('.nav_floating_list_wrapper [data-tab="pve"]');
-	const pvpEl = document.querySelector('.nav_floating_list_wrapper [data-tab="pvp"]');
-
-	if (pveEl && menuConfig.pve) pveEl.innerHTML = buildSection(menuConfig.pve);
-	if (pvpEl && menuConfig.pvp) pvpEl.innerHTML = buildSection(menuConfig.pvp);
+		html += "</div>";
+	}
+	wrapper.innerHTML = html;
 }

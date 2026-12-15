@@ -1,0 +1,215 @@
+{
+	"title": "Шкала профессии",
+	"sections": [
+		{
+			"title": "Aetherflow Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "ehaBoG3n-NogfWkhsbscDC-AZ4.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения умения [Energy Drain], на экране появится [Aetherflow Gauge], показывающая стаки [Aetherflow].\nМаксимальные стаки Aetherflow можно накопить с помощью Energy Drain и Energy Siphon, а затем использовать для выполнения некоторых умений, таких как Fester и Painflare (изучаются на 40 уровне).",
+					"spacing": 32
+				}
+			]
+		},
+		{
+			"title": "Trance Gauge",
+			"blocks": [
+				{
+					"type": "image",
+					"src": "Ui5eNVVV9i0JqAd7-BhhavKSto.png",
+					"width": 590,
+					"height": 200
+				},
+				{
+					"type": "text",
+					"content": "После изучения умения [Aethercharge], на экране появится шкала [Trance Gauge], показывающая количество времени, оставшегося до конца Aethercharge.\nAethercharge дает [Ruby Arcanum], [Topaz Arcanum] и [Emerald Arcanum]. Используя их, можно призвать трех питомцев, используя [Summon Ifrit], [Summon Topaz] или [Summon Emerald]."
+				},
+				{
+					"type": "imageText",
+					"src": "7tjpQn-CAGS3VUwI8uCoIDWCxE.png",
+					"width": 290,
+					"height": 200,
+					"content": "После призыва питомца, персонаж получает стаки в соответствии с текущей активной стихией (attunement stacks).\nСтаки текущей активной стихии и их продолжительность будут отображаться на Trance Gauge. Они изменяют свойства Gemshine и Precious Brilliance (изучаются на 26 уровне).",
+					"spacing": 16
+				},
+				{
+					"type": "divider"
+				},
+				{
+					"type": "image",
+					"src": "RQMU_MezuqQwopegB5utV9TQXU.png",
+					"width": 590,
+					"height": 200
+				},
+				{
+					"type": "text",
+					"content": "После изучения пассивного умения [Aethercharge Mastery], на экране появится шкала [Trance Gauge], показывающая количество времени, оставшееся до завершения Dreadwyrm Trance.\n[Dreadwyrm Trance] дает [Ruby Arcanum], [Topaz Arcanum] и [Emerald Arcanum]. Пока Dreadwyrm Trance активен, [Ruin III] становится [Astral Impulse] и [Outburst] становится [Astral Flare]."
+				},
+				{
+					"type": "imageText",
+					"src": "fyHMyrcoegyoIPzCTorrhQJ5Eo.png",
+					"width": 290,
+					"height": 200,
+					"content": "После призыва питомца, персонаж получает связанный с ним эфир ( [aether] ).\nСтаки эфира и их продолжительность будут отображаться на шкале Trance Gauge. Они будут изменять свойства [Gemshine] и [Precious Brilliance] (изучается на 26 уровне).",
+					"spacing": 32
+				},
+				{
+					"type": "divider"
+				},
+				{
+					"type": "image",
+					"src": "Jx1V4GKed6G97aTgEos_tO2I-o.png",
+					"width": 590,
+					"height": 200
+				},
+				{
+					"type": "text",
+					"content": "После изучения пассивного умения [Enhanced Dreadwyrm Trance], становится возможным использовать использовать [Summon Bahamut] и вызывать [Demi-Bahamut].\nВремя, оставшееся до конца вызова [Demi-Bahamut], будет отображаться на шкале Trance Gauge. Summon Bahamut даст [Ruby Arcanum], [Topaz Arcanum] и [Emerald Arcanum]. [Ruin III] станет [Astral Impulse], [Outburst] станет [Astral Flare] и Astral Flow will станет Deathflare."
+				},
+				{
+					"type": "imageText",
+					"src": "hcno8vopMMgLhKLNav9GWC0gc0.png",
+					"width": 290,
+					"height": 200,
+					"content": "После призыва питомца, персонаж получает связанный с ним эфир ( [aether] ).\nСтаки эфира и их продолжительность будут отображаться на шкале Trance Gauge. Они будут изменять свойства [Gemshine] и [Precious Brilliance] (изучается на 26 уровне).",
+					"spacing": 32
+				},
+				{
+					"type": "divider"
+				},
+				{
+					"type": "image",
+					"src": "PAwlX1mzeDUiiOM1pu3PG8ahtU.png",
+					"width": 590,
+					"height": 200
+				},
+				{
+					"type": "text",
+					"content": "После изучения умения [Enhanced Summon Bahamut], становится возможным использовать [Summon Phoenix] и призвать [Demi-Phoenix].\nВремя, оставшееся до конца призыва [Demi-Phoenix], будет отображаться на шкале Trance Gauge. Summon Phoenix даст [Ruby Arcanum], [Topaz Arcanum] и [Emerald Arcanum]. [Ruin III] станет [Fountain of Fire], [Tri-disaster] станет [Brand of Purgatory] и Astral Flow станет Rekindle."
+				},
+				{
+					"type": "imageText",
+					"src": "6k81p57hMtbK964aPLVGJP4k_I.png",
+					"width": 290,
+					"height": 200,
+					"content": "После призыва питомца, персонаж получает связанный с ним эфир ( [aether] ).\nСтаки эфира и их продолжительность будут отображаться на шкале Trance Gauge. Они будут изменять свойства [Gemshine] и [Precious Brilliance] (изучается на 26 уровне). После получения пассивного умения [Elemental Mastery] (изучается на 86 уровне), Astral Flow будет меняться в соотвествии с выбранной стихией.",
+					"spacing": 32
+				},
+				{
+					"type": "divider"
+				},
+				{
+					"type": "image",
+					"src": "DUmdzAXO1gpzTH6XaN3I4XrCJI.png",
+					"width": 590,
+					"height": 200
+				},
+				{
+					"type": "text",
+					"content": "После изучения умения [Enhanced Summon Bahamut II], становится возможным использовать [Solar Bahamut] для сражения на стороне персонажа. Время, оставшееся до конца вызова [Solar Bahamut] будет отображаться на шкале [Trance Gauge]. Solar Bahamut даст [Ruby Arcanum], [Topaz Arcanum] и [Emerald Arcanum]. [Ruin III] станет [Umbral Impulse], [Tri-disaster] станет [Umbral Flare] и [Astral Flow] станет [Sunflare]."
+				},
+				{
+					"type": "imageText",
+					"src": "pdJ0IrP2SpywJ_i7c3U0E6-KAQ.png",
+					"width": 290,
+					"height": 200,
+					"content": "\n\nПосле призыва питомца, персонаж получает связанный с ним [эфир] ( [aether] ).\nСтаки эфира и их продолжительность будут отображаться на шкале Trance Gauge. Они будут изменять свойства [Gemshine] и [Precious Brilliance] (изучается на 26 уровне). После получения пассивного умения [Elemental Mastery] (изучается на 86 уровне), Astral Flow будет меняться в соотвествии с выбранной стихией.",
+					"spacing": 32
+				}
+			]
+		},
+		{
+			"title": "Simple Mode",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "gallery",
+					"layout": "column03",
+					"rows": [
+						[
+							{
+								"header": true,
+								"span": 2,
+								"title": "Aetherflow Gauge"
+							}
+						],
+						[
+							{
+								"src": "qqlNHsTJb5P6rU50n2QEIaWwUw.png",
+								"width": 290,
+								"height": 100
+							},
+							null
+						],
+						[
+							{
+								"header": true,
+								"span": 2,
+								"title": "Trance Gauge"
+							}
+						],
+						[
+							{
+								"src": "1AoIp95eq1ig_hMpUyW4rbNYWo.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Dreadwyrm Trance"
+							},
+							{
+								"src": "aMUEAYvsL55UF-An46fxLWITd4.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Aether"
+							}
+						],
+						[
+							{
+								"src": "OSi6LNZc9c7UNDTKOH-iNBpDYo.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Summon Bahamut"
+							},
+							{
+								"src": "lCXntxryJgaToW3p81IOnJTJ_U.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Aether"
+							}
+						],
+						[
+							{
+								"src": "WpnqdM3ovXf2R7nMJviRv9RzCA.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Summon Phoenix"
+							},
+							{
+								"src": "35fTAvRf1103OVjLLU5xzRe6X0.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Aether"
+							}
+						],
+						[
+							{
+								"src": "ZA9rsYQaW8AM1XA3iBeLl9dWyk.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Summon Solar Bahamut"
+							},
+							{
+								"src": "2-OhVK4tGy4qXReYEqNre0mBlk.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Aether"
+							}
+						]
+					]
+				}
+			]
+		}
+	]
+}

@@ -46,12 +46,7 @@
 				<div class="job_menu">
 					<div class="nav_floating_icon fixed"></div>
 					<div class="nav_floating_list fixed">
-						<div class="nav_floating_list_wrapper">
-							<!-- PVE -->
-							<div class="job_menu_dps js-tab-content active" data-tab="pve"></div>
-							<!-- PVP -->
-							<div class="job_menu_dps js-tab-content" data-tab="pvp"></div>
-						</div>
+						<div class="nav_floating_list_wrapper"></div>
 					</div>
 				</div>
 				<div class="job_header_inner">
@@ -311,120 +306,9 @@
 						</table>
 					</div>
 					<!-- Content Wrapper -->
-					<div class="job_content_wrapper">
-						<h2 class="job_title" id="anchor_pve_combo">Комбо</h2>
-						<p class="job_combo_text">Использование умений в определенной последовательности увеличивает наносимый урон и дает различные комбо бонусы.</p>
-						<div class="job_combo">
-							<div class="job_combo_title clearfix">
-								<h3 class="job_combo_title_sequence">Последовательность комбо</h3>
-								<h3 class="job_combo_title_effect">Эффект</h3>
-							</div>
-							<div class="job_combo_detail">
-								<div class="job_combo_root job_combo_machinist_01">
-									<div class="job_combo_root_skill">
-										<div class="job_combo_skill_icon"><img src="https://cdn.ff14jobguide.ru/data/icons/c7fb786ed29dd5618309e36b58105dd329f255fa.png" width="76" height="76" alt="" /></div>
-										<p>
-											Heated Split Shot
-											<br />
-											(Split Shot)
-										</p>
-									</div>
-									<div class="job_combo_root_skill">
-										<div class="job_combo_skill_icon"><img src="https://cdn.ff14jobguide.ru/data/icons/7f91784177366a8b4dd069a15915b41601231f83.png" width="76" height="76" alt="" /></div>
-										<p>
-											Heated Slug Shot
-											<br />
-											(Slug Shot)
-										</p>
-									</div>
-									<div class="job_combo_root_skill_last">
-										<div class="job_combo_skill_icon"><img src="https://cdn.ff14jobguide.ru/data/icons/3c8cababe00b6d512baada3b68a32cb866758a17.png" width="76" height="76" alt="" /></div>
-										<p>
-											Heated Clean Shot
-											<br />
-											(Clean Shot)
-										</p>
-									</div>
-									<div class="job_combo_root_effect">
-										<p>Восполняет шкалу Heat Gauge и Battery Gauge.</p>
-									</div>
-								</div>
-							</div>
-							<p class="job_notes">* Умения, указанные в скобках, используются перед изучением определенных пассивных умений.</p>
-						</div>
-					</div>
+					<div class="job_content_wrapper" id="anchor_pve_combo" data-combo="/DB/Combo/Machinist.json"></div>
 					<!-- Content Wrapper -->
-					<div class="job_content_wrapper">
-						<h2 class="job_title" id="anchor_hud">Шкала профессии</h2>
-						<h3 class="job_hud_title">Heat Gauge</h3>
-						<div class="job_hud_layout--mb32 clearfix">
-							<img src="/Assets/images/promo/B4A-X0YSgIRWihWVXad4NyG5bc.png" width="290" height="200" alt="" class="job_hud_image" />
-							<p class="job_hud_text">
-								После изучения умения
-								<span class="txt_red">Hypercharge</span>
-								, шкала
-								<span class="txt_red">Heat Gauge</span>
-								появится на экране.
-								<br />
-								<br />
-								Использование определенных боевых навыков будет генерировать тепло. Когда персонаж накопит достаточно тепла, можно будет использовать Hypercharge, перегревая огнестрел. Это позволит использовать боевые навыки, такие как
-								<span class="txt_red">Heat Blast</span>
-								(изучается на 35 уровне) и
-								<span class="txt_red">Auto Crossbow</span>
-								(изучается на 52 уровне).
-							</p>
-						</div>
-						<p class="job_hud_text">
-							После изучения умения
-							<span class="txt_red">Rook Autoturret</span>
-							, шкала
-							<span class="txt_red">Battery Gauge</span>
-							появится на экране.
-							<br />
-							<br />
-							Шкала Battery Gauge наполняется при использовании определенных умений и позволяет размещать
-							<span class="txt_red">Rook Autoturret</span>
-							, которая будет атаковать выбранную цель. Также это позволит вызвать
-							<span class="txt_red">Automaton Queen</span>
-							(изучается на 80 уровне) для сражения на стороне персонажа.
-						</p>
-						<table class="job_hud_layout--pve">
-							<tbody>
-								<tr>
-									<td>
-										<img src="/Assets/images/promo/5GX8Xg6XXo8SUM4UAEAJ71p06E.png" width="590" height="200" />
-									</td>
-								</tr>
-							</tbody>
-						</table>
-						<div class="job_hud_layout--pve_simple">
-							<h3 class="job_hud_title">Упрощенный режим</h3>
-							<table class="job_hud_layout--pve">
-								<tbody>
-									<tr>
-										<td>
-											<img src="/Assets/images/promo/AGuBbV-4m_DHBea6i-tX0Y2qjE.png" width="290" height="100" />
-											<p class="job_hud_layout--pve_simple_caption">Heat Gauge</p>
-										</td>
-										<td>
-											<img src="/Assets/images/promo/CywmPRbCiJMjYNjdBlu1e-1FXA.png" width="290" height="100" />
-											<p class="job_hud_layout--pve_simple_caption">Battery Gauge</p>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<img src="/Assets/images/promo/SSYB8YzSAd0VfUMwSZqbNGGRWY.png" width="290" height="100" />
-											<p class="job_hud_layout--pve_simple_caption">Overheated</p>
-										</td>
-										<td>
-											<img src="/Assets/images/promo/jX-6pBLvkFZaJgnGcte1HBe8jM.png" width="290" height="100" />
-											<p class="job_hud_layout--pve_simple_caption">Automaton Queen</p>
-										</td>
-									</tr>
-								</tbody>
-							</table>
-						</div>
-					</div>
+					<div class="job_content_wrapper" id="anchor_hud" data-hud="/DB/HUD/Machinist.json"></div>
 					<!-- END -->
 				</div>
 				<!-- PVP -->
@@ -645,7 +529,9 @@
 		</div>
 		<!--- Script --->
 		<script type="text/javascript" src="/Assets/js/main.js"></script>
-		<script type="text/javascript" src="/Assets/js/CoreDB.js?v3"></script>
+		<script type="text/javascript" src="/Assets/js/CoreDB.js?v6"></script>
+		<script type="text/javascript" src="/Assets/js/CoreCombo.js?v3"></script>
+		<script type="text/javascript" src="/Assets/js/CoreHUD.js?v2"></script>
 		<script src="https://lds-img.finalfantasyxiv.com/pc/global/js/eorzeadb/loader.js?v3"></script>
 	</body>
 </html>

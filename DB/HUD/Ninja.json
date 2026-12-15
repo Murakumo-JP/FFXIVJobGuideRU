@@ -1,0 +1,78 @@
+{
+	"title": "Шкала профессии",
+	"sections": [
+		{
+			"title": "Kazematoi Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "4N08Eemw-qqy87gkDKHtHfULpg.png",
+					"width": 290,
+					"height": 200,
+					"content": "Использование умения [Armor Crush] в составе комбо дает стаки [Kazematoi], представленные шкалой. Можно хранить до пяти стаков, которые используются для увеличения силы атаки [Aeolian Edge].",
+					"spacing": 32
+				}
+			]
+		},
+		{
+			"title": "Ninki Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "Q5_ZGRTO-GiH1dsmD5mybDBUcQ.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения пассивного умения Shukiho, шкала [Ninki Gauge] появится на экране, показывая полученные Ninki.\n\nNinki накапливается после применения боевых навыков и может использоваться для использования специальных ниндзюцу, таких как [Hellfrog Medium] (изучается на 62 уровне) или [Bhavacakra] (изучается на 68 уровне).",
+					"spacing": 32
+				}
+			]
+		},
+		{
+			"title": "Упрощенный режим",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "gallery",
+					"rows": [
+						[
+							{
+								"header": true,
+								"span": 2,
+								"title": "Kazematoi Gauge"
+							}
+						],
+						[
+							{
+								"src": "emASenGYJ0jpAJHMx2azByaMvw.png",
+								"width": 290,
+								"height": 100
+							},
+							null
+						],
+						[
+							{
+								"header": true,
+								"span": 2,
+								"title": "Ninki Gauge"
+							}
+						],
+						[
+							{
+								"src": "HRNFrbzcRdNFgfM-bmoV4mEr70.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Normal"
+							},
+							{
+								"src": "PRin7Ow5zLAAQqoxOSDW6hqj2E.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Ninki Gauge Actions Available"
+							}
+						]
+					]
+				}
+			]
+		}
+	]
+}

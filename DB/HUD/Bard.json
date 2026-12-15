@@ -1,0 +1,117 @@
+{
+	"title": "Шкала профессии",
+	"sections": [
+		{
+			"title": "Song Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "6UAuuGF_bnfRwSST-dCBUBh2Zw.png",
+					"width": 290,
+					"height": 200,
+					"content": "При исполнении [Mage's Ballad] на экране появится соответствующая [Song Gauge], показывающая время до окончания эффекта песни.\nВо время исполнения песни есть шанс получить [Repertoire], сокращающий время восстановления [Bloodletter] (изучается на уровне 12) и [Rain of Death] (изучается на уровне 45).",
+					"spacing": 16
+				},
+				{
+					"type": "imageText",
+					"src": "QnR7fHYkAr_3AQFpbtW0dwhsJk.png",
+					"width": 290,
+					"height": 200,
+					"content": "При использовании [Army's Paeon] на экране появится соответствующая [Song Gauge], показывающая время до окончания эффекта песни.\nВо время исполнения песни есть шанс получить [Repertoire], который сокращает время применения и восстановления боевых навыков и заклинаний, а также задержку между авто-атаками. Эффект повышается при накоплении стаков, вплоть до 4.",
+					"spacing": 16
+				},
+				{
+					"type": "imageText",
+					"src": "zIhfAHktEHJDMVyF6loNl0p7Kw.png",
+					"width": 290,
+					"height": 200,
+					"content": "При использовании [The Wanderer's Minuet] на экране появится соответствующая [Song Gauge], показывающая время до окончания эффекта песни.\nВо время исполнения песни есть шанс получить [Repertoire], который позволит применить умение [Pitch Perfect]. Эффект Repertoire можно накопить до трех раз.",
+					"spacing": 32
+				}
+			]
+		},
+		{
+			"title": "Soul Voice Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "GtH6guRBbIwI7w_2QuSO-gsEXs.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения пассивного умения [Soul Voice], шкала [Soul Voice Gauge] будет отображена на экране. Она заполняется при получении стаков Repertoire и используется для применения умения [Apex Arrow] (изучается на 80 уровне).",
+					"spacing": 32
+				}
+			]
+		},
+		{
+			"title": "Coda",
+			"blocks": [
+				{
+					"type": "text",
+					"content": "После изучения пассивного умения Minstrel's Coda на шкале Song Gauge добавится Coda.\nЕсть три типа Coda: [Mage's Coda], [Army's Coda] и [Wanderer's Coda]. Каждую из них можно получить, исполнив умение [Mage's Ballad], [Army's Paeon] и [The Wanderer's Minuet]. Умение [Radiant Finale] можно исполнить, если есть хотя бы одна Coda."
+				},
+				{
+					"type": "image",
+					"src": "u6DYtRwjQaqIXibHeCBkqir5o0.png",
+					"width": 400,
+					"height": 200
+				}
+			]
+		},
+		{
+			"title": "Упрощенный режим",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "gallery",
+					"layout": "column03",
+					"rows": [
+						[
+							{
+								"header": true,
+								"span": 3,
+								"title": "Song Gauge"
+							}
+						],
+						[
+							{
+								"src": "yJP1VzDXI5EHsC3u_z6PDeBxvk.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Mage's Ballad"
+							},
+							{
+								"src": "N6xiUu_sM0buay4CIOLe_1NhkI.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Army's Paeon"
+							},
+							{
+								"src": "lg3gqIHbIPmaBukFXl_0yk5Ru4.png",
+								"width": 290,
+								"height": 100,
+								"caption": "The Wanderer's Minuet"
+							}
+						],
+						[
+							{
+								"header": true,
+								"span": 3,
+								"title": "Soul Voice Gauge и Coda"
+							}
+						],
+						[
+							{
+								"src": "KrC5hrQ2S6dmIcrDVWL6E67wnw.png",
+								"width": 290,
+								"height": 100
+							},
+							null,
+							null
+						]
+					]
+				}
+			]
+		}
+	]
+}

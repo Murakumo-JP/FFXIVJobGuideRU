@@ -46,12 +46,7 @@
 				<div class="job_menu">
 					<div class="nav_floating_icon fixed"></div>
 					<div class="nav_floating_list fixed">
-						<div class="nav_floating_list_wrapper">
-							<!-- PVE -->
-							<div class="job_menu_tank js-tab-content active" data-tab="pve"></div>
-							<!-- PVP -->
-							<div class="job_menu_tank js-tab-content" data-tab="pvp"></div>
-						</div>
+						<div class="nav_floating_list_wrapper"></div>
 					</div>
 				</div>
 				<div class="job_header_inner">
@@ -323,138 +318,9 @@
 						</table>
 					</div>
 					<!-- Content Wrapper -->
-					<div class="job_content_wrapper">
-						<h2 class="job_title" id="anchor_pve_combo">Комбо</h2>
-						<p class="job_combo_text">Использование умений в определенной последовательности увеличивает наносимый урон и дает различные комбо бонусы.</p>
-						<div class="job_combo">
-							<div class="job_combo_title clearfix">
-								<h3 class="job_combo_title_sequence">Последовательность комбо</h3>
-								<h3 class="job_combo_title_effect">Эффект</h3>
-							</div>
-							<div class="job_combo_detail">
-								<div class="job_combo_root job_combo_paladin_01">
-									<div class="job_combo_root_skill">
-										<div class="job_combo_skill_icon"><img src="https://cdn.ff14jobguide.ru/data/icons/8325a7bb54f039c5bd3cd2af4430dccfd525e0b9.png" width="76" height="76" alt="" /></div>
-										<p>Fast Blade</p>
-									</div>
-									<div class="job_combo_root_skill">
-										<div class="job_combo_skill_icon"><img src="https://cdn.ff14jobguide.ru/data/icons/bdda04f3b284e3cbf7d07e50d9bffb21b74ce869.png" width="76" height="76" alt="" /></div>
-										<p>Riot Blade</p>
-									</div>
-									<div class="job_combo_root_skill_last">
-										<div class="job_combo_skill_icon"><img src="https://cdn.ff14jobguide.ru/data/icons/3fe523f08ebd0b93125ae42d5bcf8e18dce08a02.png" width="76" height="76" alt="" /></div>
-										<p>
-											Royal Authority
-											<br />
-											(Rage of Halone)
-										</p>
-									</div>
-									<div class="job_combo_root_effect">
-										<p>
-											Комбо с высоким уроном, восстанавливающее MP. По достижении 60-го уровня умение Rage of Halone улучшается до Royal Authority, что еще больше увеличивает урон от комбо. По достижении 64-го уровня и изучении пассивного умения
-											Divine Magic Mastery, Holy Spirit и Holy Circle также будут наносить увеличенный урон. Достигнув 76-го уровня и изучив пассивное умение Sword Oath, Royal Authority также накладывает эффект Atonement Ready.
-										</p>
-									</div>
-								</div>
-								<div class="job_combo_root job_combo_paladin_02">
-									<div class="job_combo_root_skill">
-										<div class="job_combo_skill_icon"><img src="https://cdn.ff14jobguide.ru/data/icons/07c42572697cdcf5381955b09ed7c3028be8a0bb.png" width="76" height="76" alt="" /></div>
-										<p>Total Eclipse</p>
-									</div>
-									<div class="job_combo_root_skill">
-										<div class="job_combo_skill_icon"><img src="https://cdn.ff14jobguide.ru/data/icons/c0f8a1aa0ba0a20c0d8580e63932678c5c4a8b9b.png" width="76" height="76" alt="" /></div>
-										<p>Prominence</p>
-									</div>
-									<div class="job_combo_root_skill_last"></div>
-									<div class="job_combo_root_effect">
-										<p>Базовое комбо, наносящее урон по нескольким противникам. По достижении 72-го уровня и изучении пассивного умения Enhanced Prominence, Holy Spirit и Holy Circle также будут наносить увеличенный урон.</p>
-									</div>
-								</div>
-								<div class="job_combo_root job_combo_paladin_03">
-									<div class="job_combo_root_skill_first">
-										<div class="job_combo_skill_icon"><img src="https://cdn.ff14jobguide.ru/data/icons/362579dcb6dc2b7c9ea6eac6917c7b9c61f7ce1b.png" width="76" height="76" alt="" /></div>
-										<p>Confiteor</p>
-									</div>
-									<div class="job_combo_root_skill">
-										<div class="job_combo_skill_icon"><img src="https://cdn.ff14jobguide.ru/data/icons/004ab8b8fc5c3fe5b362bf7f0e35f9ab9a91918a.png" width="76" height="76" alt="" /></div>
-										<p>Blade of Faith</p>
-									</div>
-									<div class="job_combo_root_skill">
-										<div class="job_combo_skill_icon"><img src="https://cdn.ff14jobguide.ru/data/icons/31fd8e8a1827a2f830335a67cf52abb191d62485.png" width="76" height="76" alt="" /></div>
-										<p>Blade of Truth</p>
-									</div>
-									<div class="job_combo_root_skill_last">
-										<div class="job_combo_skill_icon"><img src="https://cdn.ff14jobguide.ru/data/icons/289629a47afee95a9d05e38bcc68a2b7fdd1cacd.png" width="76" height="76" alt="" /></div>
-										<p>Blade of Valor</p>
-									</div>
-									<div class="job_combo_root_effect">
-										<p>Наносит большой урон по нескольким противникам, а также восстанавливает HP.</p>
-									</div>
-								</div>
-							</div>
-							<p class="job_notes">*В скобках указано умение до приобретения соответствующего пассивного умения.</p>
-						</div>
-					</div>
+					<div class="job_content_wrapper" id="anchor_pve_combo" data-combo="/DB/Combo/Paladin.json"></div>
 					<!-- Content Wrapper -->
-					<div class="job_content_wrapper">
-						<h2 class="job_title" id="anchor_hud">Шкала профессии</h2>
-						<h3 class="job_hud_title">Oath Gauge</h3>
-						<p class="job_hud_text">
-							После изучения умения
-							<span class="txt_red">Iron Will</span>
-							, на экране появится символ указывающий на то, что персонаж находится под его эффектом. Iron Will увеличивает уровень угрозы персонажа, полученный с помощью других умений.
-						</p>
-						<table class="job_hud_layout--pve">
-							<tbody>
-								<tr>
-									<th><img src="/Assets/images/promo/7CubTw07gyzi5TXmVHjzejYGmw.png" width="590" height="128" /></th>
-								</tr>
-							</tbody>
-						</table>
-						<p class="job_hud_text">
-							После изучения пассивного умения
-							<span class="txt_red">Oath Mastery</span>
-							, символ использования Iron Will изменится, чтобы отображать на экране
-							<span class="txt_red">Oath Gauge</span>
-							.
-							<br />
-							<br />
-							Шкала будет заполняться посредством применения авто атак и может использоваться для нескольких умений:
-							<span class="txt_red">Sheltron</span>
-							(изучается на 35 уровне),
-							<span class="txt_red">Cover</span>
-							(изучается на 45 уровне) и
-							<span class="txt_red">Intervention</span>
-							(изучается на 62 уровне).
-						</p>
-						<table class="job_hud_layout--pve">
-							<tbody>
-								<tr>
-									<th>
-										<img src="/Assets/images/promo/W9JnpVtHtXJtcYOmFSMqiUA-d0.png" width="290" height="200" />
-									</th>
-								</tr>
-							</tbody>
-						</table>
-						<div class="job_hud_layout--pve_simple">
-							<h3 class="job_hud_title">Упрощенный режим</h3>
-							<table class="job_hud_layout--pve">
-								<tbody>
-									<tr>
-										<th>
-											<img src="/Assets/images/promo/hL5wqhPwALYOoBR_wDEf5wu1vY.png" width="290" height="100" />
-											<p class="job_hud_layout--pve_simple_caption">Iron Will (активно)</p>
-										</th>
-									</tr>
-								</tbody>
-							</table>
-							<p class="job_hud_text">
-								Упрощенный режим не работает до получения пассивного умения
-								<span class="txt_red">Oath Mastery</span>
-								на 35 уровне.
-							</p>
-						</div>
-					</div>
+					<div class="job_content_wrapper" id="anchor_hud" data-hud="/DB/HUD/Paladin.json"></div>
 					<!-- END -->
 				</div>
 				<!-- PVP -->
@@ -681,7 +547,9 @@
 		</div>
 		<!--- Script --->
 		<script type="text/javascript" src="/Assets/js/main.js"></script>
-		<script type="text/javascript" src="/Assets/js/CoreDB.js?v3"></script>
+		<script type="text/javascript" src="/Assets/js/CoreDB.js?v6"></script>
+		<script type="text/javascript" src="/Assets/js/CoreCombo.js?v3"></script>
+		<script type="text/javascript" src="/Assets/js/CoreHUD.js?v2"></script>
 		<script src="https://lds-img.finalfantasyxiv.com/pc/global/js/eorzeadb/loader.js?v3"></script>
 	</body>
 </html>

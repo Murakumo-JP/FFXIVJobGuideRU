@@ -1,0 +1,18 @@
+{
+	"title": "Комбо",
+	"description": "Использование умений в определенной последовательности увеличивает наносимый урон и дает различные комбо бонусы.",
+	"sequenceLabel": "Последовательность комбо",
+	"effectLabel": "Эффект",
+	"combos": [
+		{
+			"layout": "machinist_01",
+			"steps": [
+				{"skill": "PVE Skill 17", "previous": "PVE Skill 01"},
+				{"skill": "PVE Skill 20", "previous": "PVE Skill 02"},
+				{"skill": "PVE Skill 22", "previous": "PVE Skill 07"}
+			],
+			"effect": "Восполняет шкалу Heat Gauge и Battery Gauge."
+		}
+	],
+	"note": "* Умения, указанные в скобках, используются перед изучением определенных пассивных умений."
+}

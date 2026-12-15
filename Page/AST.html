@@ -46,12 +46,7 @@
 				<div class="job_menu">
 					<div class="nav_floating_icon fixed"></div>
 					<div class="nav_floating_list fixed">
-						<div class="nav_floating_list_wrapper">
-							<!-- PVE -->
-							<div class="job_menu_healer js-tab-content active" data-tab="pve"></div>
-							<!-- PVP -->
-							<div class="job_menu_healer js-tab-content" data-tab="pvp"></div>
-						</div>
+						<div class="nav_floating_list_wrapper"></div>
 					</div>
 				</div>
 				<div class="job_header_inner">
@@ -374,84 +369,7 @@
 						</table>
 					</div>
 					<!-- Content Wrapper -->
-					<div class="job_content_wrapper">
-						<h2 class="job_title" id="anchor_hud">Шкала профессии</h2>
-						<h3 class="job_hud_title">Arcana Gauge</h3>
-						<table class="job_hud_layout--pve">
-							<tbody>
-								<tr>
-									<th>
-										<img src="/Assets/images/promo/3z8WY3AOZfrbOQZKGvgl3nidgI.png" width="590" height="128" />
-									</th>
-								</tr>
-							</tbody>
-						</table>
-						<p class="job_hud_text">
-							При использовании умений
-							<span class="txt_red">Astral Draw</span>
-							или
-							<span class="txt_red">Umbral Draw</span>
-							персонаж заменяет умения
-							<span class="txt_red">Play I</span>
-							,
-							<span class="txt_red">Play II</span>
-							и
-							<span class="txt_red">Play III</span>
-							на соответствующий арканум, который будет показываться на шкале
-							<span class="txt_red">Arcana Gauge</span>
-							.
-						</p>
-						<table class="job_hud_layout--pve">
-							<tbody>
-								<tr>
-									<th>
-										<img src="/Assets/images/promo/dmSiiTz9fm7BUXYfL7ZKLRmckU.png" width="590" height="128" />
-									</th>
-								</tr>
-							</tbody>
-						</table>
-						<p class="job_hud_text">
-							После изучения умения
-							<span class="txt_red">Minor Arcana</span>
-							, при использовании
-							<span class="txt_red">Astral Draw</span>
-							или
-							<span class="txt_red">Umbral Draw</span>
-							на шкале
-							<span class="txt_red">Arcana Gauge</span>
-							появится новая карта. При использовании умения
-							<span class="txt_red">Astral Draw</span>
-							Minor Arcana будет заменен на
-							<span class="txt_red">Lord of Crowns</span>
-							, а
-							<span class="txt_red">Umbral Draw</span>
-							на
-							<span class="txt_red">Lady of Crowns</span>
-							.
-						</p>
-						<div class="job_hud_layout--pve_simple">
-							<h3 class="job_hud_title">Упрощенный режим</h3>
-							<table class="job_hud_layout--pve astrologian">
-								<tbody>
-									<tr>
-										<th colspan="2">
-											<p class="job_hud_layout--pve_simple_title">Arcana Gauge</p>
-										</th>
-									</tr>
-									<tr>
-										<td>
-											<img src="/Assets/images/promo/92-aRKuilav6nsKXjKhfV7oPro.png" width="290" height="100" />
-											<p class="job_hud_layout--pve_simple_caption">Astral Draw</p>
-										</td>
-										<td>
-											<img src="/Assets/images/promo/_QqSRtr2-53c4k1LfXaEZNEM7M.png" width="290" height="100" />
-											<p class="job_hud_layout--pve_simple_caption">Umbral Draw</p>
-										</td>
-									</tr>
-								</tbody>
-							</table>
-						</div>
-					</div>
+					<div class="job_content_wrapper" id="anchor_hud" data-hud="/DB/HUD/Astrologian.json"></div>
 					<!-- END -->
 				</div>
 				<!-- PVP -->
@@ -676,7 +594,8 @@
 		</div>
 		<!--- Script --->
 		<script type="text/javascript" src="/Assets/js/main.js"></script>
-		<script type="text/javascript" src="/Assets/js/CoreDB.js?v3"></script>
+		<script type="text/javascript" src="/Assets/js/CoreDB.js?v6"></script>
+		<script type="text/javascript" src="/Assets/js/CoreHUD.js?v2"></script>
 		<script src="https://lds-img.finalfantasyxiv.com/pc/global/js/eorzeadb/loader.js?v3"></script>
 	</body>
 </html>

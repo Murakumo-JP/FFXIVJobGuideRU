@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Конструктор комбо | FFXIV RU</title>
+		<link rel="icon" href="/Assets/images/icon/icon-32x32.png" />
+		<link rel="stylesheet" href="/Assets/css/style.min.css" />
+		<link rel="stylesheet" href="ComboEditor.css" />
+		<script defer src="/Assets/js/CoreDB.js?v6"></script>
+		<script defer src="/Assets/js/CoreCombo.js?v3"></script>
+		<script defer src="ComboEditor.js"></script>
+	</head>
+	<body>
+		<main>
+			<header>
+				<div>
+					<a href="DEVPage.html">← DEVTools</a>
+					<h1>Конструктор комбо</h1>
+				</div>
+				<div class="actions">
+					<select id="job" aria-label="Профессия"></select>
+					<button id="undo" disabled>Отменить</button>
+					<button id="redo" disabled>Повторить</button>
+					<button id="copy" disabled>Копировать JSON</button>
+					<button id="download" class="primary" disabled>Скачать JSON</button>
+				</div>
+			</header>
+			<p id="status" role="status">Загрузка базы умений…</p>
+			<noscript>Для работы конструктора включите JavaScript.</noscript>
+			<div id="workspace" hidden>
+				<div class="columns">
+					<aside class="card">
+						<div class="bar"><h2>Блоки</h2><button id="new">С нуля</button></div>
+						<nav id="blocks" aria-label="Блоки комбо"></nav>
+						<label>Шаблон нового блока<select id="template"></select></label>
+						<button id="add">＋ Добавить блок</button>
+						<details>
+							<summary>Заголовки и примечание</summary>
+							<div id="fields"></div>
+						</details>
+						<div class="actions">
+							<button id="import">Открыть JSON</button>
+							<input type="file" accept=".json,application/json" id="file" hidden />
+							<button id="reset">Из базы</button>
+						</div>
+					</aside>
+					<section class="card">
+						<div class="bar">
+							<h2 id="heading"></h2>
+							<div class="actions">
+								<button id="up" aria-label="Блок выше">↑</button>
+								<button id="down" aria-label="Блок ниже">↓</button>
+								<button id="duplicate">Дублировать</button>
+								<button id="remove" class="danger">Удалить</button>
+							</div>
+						</div>
+						<p class="hint">Нажми на умение для замены. Перетаскивай шаги внутри цепочки или меняй их стрелками.</p>
+						<div id="editor"></div>
+					</section>
+				</div>
+				<section class="card output">
+					<div class="bar">
+						<div class="actions">
+							<button id="visual" aria-pressed="true">Предпросмотр</button>
+							<button id="source" aria-pressed="false">JSON</button>
+						</div>
+						<code id="filename"></code>
+					</div>
+					<div id="scroll"><div id="preview"></div></div>
+					<textarea id="json" aria-label="Готовый JSON" readonly hidden></textarea>
+				</section>
+				<p class="hint">Черновики хранятся до закрытия страницы. Для обновления сайта замени соответствующий файл в DB/Combo скачанным JSON.</p>
+			</div>
+		</main>
+		<dialog id="picker" aria-labelledby="pickerTitle">
+			<div class="bar"><h2 id="pickerTitle">Выбрать умение</h2><button id="close">Закрыть</button></div>
+			<input id="filter" type="search" placeholder="Название или PVE Skill XX" aria-label="Поиск умения" />
+			<div id="choices"></div>
+		</dialog>
+	</body>
+</html>

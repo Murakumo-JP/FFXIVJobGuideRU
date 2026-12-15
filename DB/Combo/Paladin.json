@@ -1,0 +1,36 @@
+{
+	"title": "Комбо",
+	"description": "Использование умений в определенной последовательности увеличивает наносимый урон и дает различные комбо бонусы.",
+	"sequenceLabel": "Последовательность комбо",
+	"effectLabel": "Эффект",
+	"combos": [
+		{
+			"layout": "paladin_01",
+			"steps": [
+				{"skill": "PVE Skill 01"},
+				{"skill": "PVE Skill 03"},
+				{"skill": "PVE Skill 21", "previous": "PVE Skill 09"}
+			],
+			"effect": "Комбо с высоким уроном, восстанавливающее MP. По достижении 60-го уровня умение Rage of Halone улучшается до Royal Authority, что еще больше увеличивает урон от комбо. По достижении 64-го уровня и изучении пассивного умения Divine Magic Mastery, Holy Spirit и Holy Circle также будут наносить увеличенный урон. Достигнув 76-го уровня и изучив пассивное умение Sword Oath, Royal Authority также накладывает эффект Atonement Ready."
+		},
+		{
+			"layout": "paladin_02",
+			"steps": [
+				{"skill": "PVE Skill 04"},
+				{"skill": "PVE Skill 13"}
+			],
+			"effect": "Базовое комбо, наносящее урон по нескольким противникам. По достижении 72-го уровня и изучении пассивного умения Enhanced Prominence, Holy Spirit и Holy Circle также будут наносить увеличенный урон."
+		},
+		{
+			"layout": "paladin_03",
+			"steps": [
+				{"skill": "PVE Skill 31"},
+				{"skill": "PVE Skill 34"},
+				{"skill": "PVE Skill 35"},
+				{"skill": "PVE Skill 36"}
+			],
+			"effect": "Наносит большой урон по нескольким противникам, а также восстанавливает HP."
+		}
+	],
+	"note": "*В скобках указано умение до приобретения соответствующего пассивного умения."
+}

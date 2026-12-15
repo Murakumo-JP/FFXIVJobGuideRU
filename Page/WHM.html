@@ -46,12 +46,7 @@
 				<div class="job_menu">
 					<div class="nav_floating_icon fixed"></div>
 					<div class="nav_floating_list fixed">
-						<div class="nav_floating_list_wrapper">
-							<!-- PVE -->
-							<div class="job_menu_healer js-tab-content active" data-tab="pve"></div>
-							<!-- PVP -->
-							<div class="job_menu_healer js-tab-content" data-tab="pvp"></div>
-						</div>
+						<div class="nav_floating_list_wrapper"></div>
 					</div>
 				</div>
 				<div class="job_header_inner">
@@ -326,53 +321,7 @@
 						</table>
 					</div>
 					<!-- Content Wrapper -->
-					<div class="job_content_wrapper">
-						<h2 class="job_title" id="anchor_hud">Шкала профессии</h2>
-						<h3 class="job_hud_title">Healing Gauge</h3>
-						<div class="job_hud_layout job_hud_layout--mb32 clearfix">
-							<img src="/Assets/images/promo/jwptpuW59YM3f5xFHPYR08qMCg.png" width="290" height="200" alt="" class="job_hud_image" />
-							<p class="job_hud_text">
-								После изучения пассивного умения
-								<span class="txt_red">Secret of the Lily</span>
-								, шкала лечения будет отображена на экране чтобы показать сколько
-								<span class="txt_red">Lilies</span>
-								накопил персонаж. Lilies появляются после определенного времени проведенного в бою. Затем они могут быть использованы на выполнения умений таких как
-								<span class="txt_red">Afflatus Solace</span>
-								(изучается на 52 уровне) и
-								<span class="txt_red">Afflatus Rapture</span>
-								(изучается на 76 уровне).
-							</p>
-						</div>
-						<div class="job_hud_layout job_hud_layout--mb32 clearfix">
-							<img src="/Assets/images/promo/XGVUBM4Mjd3eJ5fNjiPfrBw60g.png" width="290" height="200" alt="" class="job_hud_image" />
-							<p class="job_hud_text">
-								После изучения пассивного умения
-								<span class="txt_red">Transcendent Afflatus</span>
-								, потребление Lilies также будет напитывать
-								<span class="txt_red">Blood Lily</span>
-								. Blood Lily полностью расцветет после использования трех обычных Lilies, что позволит использовать
-								<span class="txt_red">Afflatus Misery</span>
-								.
-							</p>
-						</div>
-						<div class="job_hud_layout--pve_simple">
-							<h3 class="job_hud_title">Упрощенный режим</h3>
-							<table class="job_hud_layout--pve">
-								<tbody>
-									<tr>
-										<th>
-											<img src="/Assets/images/promo/hy1QFG6dHUKdL1IYJWzaHa8Gmg.png" width="290" height="100" />
-											<p class="job_hud_layout--pve_simple_caption">Lilies</p>
-										</th>
-										<th>
-											<img src="/Assets/images/promo/k2Ag8uoD-I5rtzbhx3YVpWcv_A.png" width="290" height="100" />
-											<p class="job_hud_layout--pve_simple_caption">Blood Lily</p>
-										</th>
-									</tr>
-								</tbody>
-							</table>
-						</div>
-					</div>
+					<div class="job_content_wrapper" id="anchor_hud" data-hud="/DB/HUD/WhiteMage.json"></div>
 					<!-- END -->
 				</div>
 				<!-- PVP -->
@@ -593,7 +542,8 @@
 		</div>
 		<!--- Script --->
 		<script type="text/javascript" src="/Assets/js/main.js"></script>
-		<script type="text/javascript" src="/Assets/js/CoreDB.js?v3"></script>
+		<script type="text/javascript" src="/Assets/js/CoreDB.js?v6"></script>
+		<script type="text/javascript" src="/Assets/js/CoreHUD.js?v2"></script>
 		<script src="https://lds-img.finalfantasyxiv.com/pc/global/js/eorzeadb/loader.js?v3"></script>
 	</body>
 </html>

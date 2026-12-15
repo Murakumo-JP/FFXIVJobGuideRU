@@ -46,12 +46,7 @@
 				<div class="job_menu">
 					<div class="nav_floating_icon fixed"></div>
 					<div class="nav_floating_list fixed">
-						<div class="nav_floating_list_wrapper">
-							<!-- PVE -->
-							<div class="job_menu_healer js-tab-content active" data-tab="pve"></div>
-							<!-- PVP -->
-							<div class="job_menu_healer js-tab-content" data-tab="pvp"></div>
-						</div>
+						<div class="nav_floating_list_wrapper"></div>
 					</div>
 				</div>
 				<div class="job_header_inner">
@@ -322,83 +317,7 @@
 						</table>
 					</div>
 					<!-- Content Wrapper -->
-					<div class="job_content_wrapper">
-						<h2 class="job_title" id="anchor_hud">Job Gauge</h2>
-						<h3 class="job_hud_title">Eukrasia Gauge</h3>
-						<div class="job_hud_layout--mb32 clearfix">
-							<img src="/Assets/images/promo/cwDLGuV2OTu9fWFWOsR_peQPrA.png" width="290" height="200" alt="" class="job_hud_image" />
-							<p class="job_hud_text">
-								После изучения умения
-								<span class="txt_red">Eukrasia</span>
-								на экране появится шкала
-								<span class="txt_red">Eukrasia Gauge</span>
-								. Eukrasia усиливает
-								<span class="txt_red">Dosis</span>
-								,
-								<span class="txt_red">Diagnosis</span>
-								и
-								<span class="txt_red">Prognosis</span>
-								, изменяя эффекты умений.
-							</p>
-						</div>
-						<h3 class="job_hud_title">Addersgall Gauge</h3>
-						<div class="job_hud_layout--mb32 clearfix">
-							<img src="/Assets/images/promo/fJs27-b_PnSTdVzTLh7qS0zvfA.png" width="290" height="200" alt="" class="job_hud_image" />
-							<p class="job_hud_text">
-								Изучив пассивное умение Addersgall, можно увидеть Addersgall Gauge, которая отображает количество зарядов Addersgall, которое было накоплено.
-								<br />
-								Addersgall накапливаются со временем. Накопленные заряды можно использовать для выполнения нескольких умений, например
-								<span class="txt_red">Druochole</span>
-								и
-								<span class="txt_red">Kerachole</span>
-								(изучается на 50 уровне).
-							</p>
-						</div>
-						<div class="job_hud_layout--mb32 clearfix">
-							<img src="/Assets/images/promo/Dj5guxNBiGuHgfgp0kX69Oxkng.png" width="290" height="200" alt="" class="job_hud_image" />
-							<p class="job_hud_text">
-								После изучения пассивного умения Addersting, оно станет отображаться на шкале Addersgall Gauge.
-								<br />
-								Addersting накапливается, когда магический барьер, наложенный на любого сопартийца с помощью
-								<span class="txt_red">Eukrasian Diagnosis</span>
-								или магический барьер, наложенный на персонажа с помощью
-								<span class="txt_red">Eukrasian Prognosis</span>
-								, исчезает после нанесения урона.
-								<br />
-								Накопленное количество можно использовать для выполнения нескольких умений, таких как
-								<span class="txt_red">Toxikon</span>
-								и
-								<span class="txt_red">Toxikon II</span>
-								(изучается на 82 уровне).
-								<span class="txt_red"></span>
-							</p>
-						</div>
-
-						<div class="job_hud_layout--pve_simple">
-							<h3 class="job_hud_title">Упрощенный режим</h3>
-							<table class="job_hud_layout--pve sage">
-								<tbody>
-									<tr>
-										<th>
-											<p class="job_hud_layout--pve_simple_title">Eukrasia Gauge</p>
-										</th>
-										<th>
-											<p class="job_hud_layout--pve_simple_title">Addersgall Gauge</p>
-										</th>
-									</tr>
-									<tr>
-										<td>
-											<img src="/Assets/images/promo/-2KIQ-gbsrO0JGJsOX8eC062Qo.png" width="290" height="100" />
-										</td>
-										<td>
-											<img src="/Assets/images/promo/8bh_auJPB8txbwwwN-8FnTHreg.png" width="290" height="100" />
-											<p class="job_hud_layout--pve_simple_caption">Addersgall and Addersting</p>
-										</td>
-									</tr>
-								</tbody>
-							</table>
-						</div>
-					</div>
+					<div class="job_content_wrapper" id="anchor_hud" data-hud="/DB/HUD/Sage.json"></div>
 					<!-- END -->
 				</div>
 				<!-- PVP -->
@@ -620,7 +539,8 @@
 		</div>
 		<!--- Script --->
 		<script type="text/javascript" src="/Assets/js/main.js"></script>
-		<script type="text/javascript" src="/Assets/js/CoreDB.js?v3"></script>
+		<script type="text/javascript" src="/Assets/js/CoreDB.js?v6"></script>
+		<script type="text/javascript" src="/Assets/js/CoreHUD.js?v2"></script>
 		<script src="https://lds-img.finalfantasyxiv.com/pc/global/js/eorzeadb/loader.js?v3"></script>
 	</body>
 </html>

@@ -1,0 +1,116 @@
+{
+	"title": "Job Gauge",
+	"sections": [
+		{
+			"title": "Vipersight",
+			"blocks": [
+				{
+					"type": "image",
+					"src": "G22uSFZcTh5fVpuIdm8c92Ou8o.png",
+					"width": 400,
+					"height": 200
+				},
+				{
+					"type": "text",
+					"content": "Вайпер поражает противников в основном с помощью трехступенчатых комбо, их основные комбо начинаются со [Steel Fangs] или [Reaving Fangs.]. Третий шаг может заканчиваться одним из нескольких боевых навыков, каждое из которых дает эффект, усиливающий то или иное умение в конце комбо. Чтобы достичь этих умений, необходимо использовать определенные комбо пути.\nСвечение клинков [Vipersight] соответствует очертаниям иконок на хотбаре, указывающих на следующий шаг в комбо. Например, при выполнении [Steel Fangs] светится левое лезвие [Vipersight]. При выполнении [Reaving Fangs] светится правое лезвие [Vipersight]. Кроме того, цвет индикатора будет указывать на то, какая ступень комбо достигнута. Следование этим индикаторам поможет использовать комбо, завершающееся усиленной атакой."
+				},
+				{
+					"type": "imageText",
+					"src": "FJbikj-7YbIXL8OnIBV-MaVhZk.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения пассивного умения [Viper's Rattle], использование определенных боевых навыков дает [Rattling Coil], максимум 2 стака, отображенные в [Vipersight]. [Rattling Coils] можно потратить на использование [Uncoiled Fury].",
+					"spacing": 32
+				},
+				{
+					"type": "imageText",
+					"src": "itotI6ZbqGe7TmMQXoIgDt6OJo.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения пассивного умения [Enhanced Viper's Rattle], можно накопить третью [Rattling Coil]. [Rattling Coils] накапливаются при использовании определенных умений и могут быть потрачены на выполнение [Uncoiled Fury].",
+					"spacing": 32
+				}
+			]
+		},
+		{
+			"title": "Serpent Offerings Gauge",
+			"blocks": [
+				{
+					"type": "image",
+					"src": "VclkHU7jT40MouLAejjB0I_i4o.png",
+					"width": 590,
+					"height": 200
+				},
+				{
+					"type": "text",
+					"content": "Использование определенных боевых навыков при выполнении комбо будет увеличивать шкалу [Serpent Offerings Gauge]. Когда энергии накопится достаточно, можно активировать [Reawaken], что откроет [Anguine Tributes] на шкале. Эту дань (tributes) можно использовать для выполнения нескольких специальных боевых навыков, уникальных для пробужденного состояния.",
+					"style": "job_hud_layout--mb32"
+				},
+				{
+					"type": "image",
+					"src": "MVtt6dbYH04CR6ziMIf6_O-PzY.png",
+					"width": 590,
+					"height": 200
+				},
+				{
+					"type": "text",
+					"content": "При изучении пассивного умения [Enhanced Serpent's Lineage], на шкалу будет добавлен пятый [Anguine Tribute].",
+					"style": "job_hud_layout--mb32"
+				}
+			]
+		},
+		{
+			"title": "Упрощенный режим",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "gallery",
+					"rows": [
+						[
+							{
+								"header": true,
+								"span": 2,
+								"title": "Vipersight"
+							}
+						],
+						[
+							{
+								"src": "0JmVot_twAiT5SRFTo2DQokGRs.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Vipersight Indicator"
+							},
+							{
+								"src": "Ah71mlnDubOTcu5YWkcDXfRvVo.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Rattling Coil"
+							}
+						],
+						[
+							{
+								"header": true,
+								"span": 2,
+								"title": "Serpent Offerings Gauge"
+							}
+						],
+						[
+							{
+								"src": "8BELXKcihCR4GnJDU987mowoYM.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Normal"
+							},
+							{
+								"src": "C0FqrLuPrCVLAoJyhd7YlgU0xc.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Reawaken"
+							}
+						]
+					]
+				}
+			]
+		}
+	]
+}

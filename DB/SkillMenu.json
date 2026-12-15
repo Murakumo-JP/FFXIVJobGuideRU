@@ -1,0 +1,42 @@
+{
+	"pve": [
+		{"anchor": "anchor_onlyaction", "label": "Активные умения", "skills": "PVE Skill"},
+		{"anchor": "anchor_pet_eos", "label": "Умения феи"},
+		{"anchor": "anchor_pet", "label": "Умения питомца"},
+		{"anchor": "anchor_pet_instruction", "label": "Умения питомца", "labels": {"SMN": "Умения питомца (команды)"}},
+		{"anchor": "anchor_card_action", "label": "Арканы", "skills": "Arcana"},
+		{"anchor": "anchor_ninja_onlyaction", "label": "Ninjutsu", "skills": "Ninjutsu"},
+		{"anchor": "anchor_samurai_onlyaction", "label": "Iaijutsu", "skills": "Jyutsu"},
+		{"anchor": "anchor_dancer_onlyaction", "label": "Step умения", "skills": "Step Actions"},
+		{"anchor": "anchor_rollcommonaction", "label": "Ролевые умения", "skills": "Role Action"},
+		{"anchor": "anchor_onlytrait", "label": "Пассивные умения"},
+		{"anchor": "anchor_rollcommontrait", "label": "Ролевые пассивные умения"},
+		{"anchor": "anchor_pve_combo", "label": "Комбо", "labels": {"MNK": "Формы"}},
+		{"anchor": "anchor_hud", "label": "Шкала профессии"}
+	],
+	"pvp": [
+		{"anchor": "anchor_pvp_onlyaction", "label": "Активные умения", "skills": "PVP Skill"},
+		{"anchor": "anchor_pvp_limitbreak", "label": "Limit Break", "skills": "PVP Skill LB"},
+		{"anchor": "anchor_pvp_commononlyaction", "label": "Общие умения", "skills": "PVP Actions"},
+		{"anchor": "anchor_pvp_roleaction", "label": "PvP Ролевые умения", "skills": "PVP Role Action"}
+	],
+	"guide": [
+		{"anchor": "anchor_start", "label": "Как открыть?"},
+		{"anchor": "anchor_limited", "label": "Лимитная профессия"},
+		{"anchor": "anchor_learning", "label": "Изучение заклинаний"},
+		{"anchor": "anchor_book", "label": "Blue Magic Spellbook"},
+		{"anchor": "anchor_action", "label": "Активные умения"},
+		{"anchor": "anchor_carnival", "label": "Masked Carnivale"},
+		{"anchor": "anchor_report", "label": "Blue Mage Log"},
+		{"anchor": "beastmaster_capture", "label": "Befriending Beasts"},
+		{"anchor": "beastmaster_book", "label": "Master's Bestiary"},
+		{"anchor": "beastmaster_fight", "label": "Basic Combat"},
+		{"anchor": "beastmaster_training", "label": "Crucible of the Unbroken"}
+	],
+	"skill": [
+		{"anchor": "anchor_pvp_onlyaction", "label": "Активные умения", "skills": "Action"},
+		{"anchor": "anchor_rollcommonaction", "label": "Ролевые умения", "skills": "Role Action", "job": "BLU"},
+		{"anchor": "anchor_rollcommonaction", "label": "Tempered Release", "skills": "TemperedRelease", "job": "BST"},
+		{"anchor": "anchor_onlytrait", "label": "Пассивные умения"}
+	]
+}

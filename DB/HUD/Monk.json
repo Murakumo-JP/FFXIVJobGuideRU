@@ -1,0 +1,103 @@
+{
+	"title": "Шкала профессии",
+	"sections": [
+		{
+			"title": "Chakra Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "wLOymzMUQpKJMnNAM9WF3SF21M.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения умения [Meditation], на экране отобразится шкала [Chakra Gauge].\nНакопив максимальное количество Chakra, персонаж сможете использовать несколько умений, таких как [Steel Peak], [Howling Fist] (изучается на 40 уровне), [The Forbidden Chakra] (изучается на 54 уровне) и [Enlightenment] (изучается на 74 уровне).",
+					"spacing": 32
+				},
+				{
+					"type": "image",
+					"src": "IpshxgdetMHlYocNwqH3Ecw9Ro.png",
+					"width": 590,
+					"height": 200
+				},
+				{
+					"type": "text",
+					"content": "Умение [Brotherhood] накладывает на персонажа и ближайших сопартийцев эффект [Meditative Brotherhood], увеличивающий периодичность открытия чакры. Более того, можно открыть до десяти чакр, пока персонаж находитесь под этим эффектом."
+				}
+			]
+		},
+		{
+			"title": "Beast Chakra Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "qmlyJdSzJGbzjAthwERvxkLMNU.png",
+					"width": 290,
+					"height": 200,
+					"content": "Умения [Twin Snakes], [Demolish] (изучается на 30 уровне) и [Dragon Kick] (изучается на 50 уровне) дают стаки [Opo-opo Fury], [Raptor Fury] или [Coeurl Fury]. Ярость, получаемая при этом, соответствует форме, требуемой для их использования. Другие боевые навыки, требующие этих форм, будут расходовать стаки ярости для нанесения повышенного урона.",
+					"spacing": 32
+				},
+				{
+					"type": "imageText",
+					"src": "9IVEhDXNCHE4c2Qu597uMPR2Xg.png",
+					"width": 290,
+					"height": 200,
+					"content": "При использовании определенных боевых навыков открывается шкала [Beast Chakra] ─ [Opo-opo Chakra], [Coeurl Chakra] или [Raptor Chakra] ─ в соответствии с формой, которая обычно требуется для их использования. Открыв три, можно использовать одно из нескольких мощных умений. Три отдельные [Beast Chakra] позволяют использовать [Flint Strike], три такие же - [Elixir Field], а две отдельные чакры с третьей повторяющейся - [Celestial Revolution].\n\nТакже можно открыть [Lunar Nadi] и [Solar Nadi], использовав [Elixir Field] и [Flint Strike] соответственно. Открытие трех [Beast Chakra] и обеих Nadi позволяет использовать [Tornado Kick].",
+					"spacing": 32,
+					"style": "text_right"
+				}
+			]
+		},
+		{
+			"title": "Simple Mode",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "gallery",
+					"rows": [
+						[
+							{
+								"header": true,
+								"span": 2,
+								"title": "Chakra Gauge"
+							}
+						],
+						[
+							{
+								"src": "SehS4i68qgEsB0f7KuQWyFLXmg.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Meditation"
+							},
+							{
+								"src": "pd7OXWddvRCSSoxHCUsn9yXtto.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Meditative Brotherhood"
+							}
+						],
+						[
+							{
+								"header": true,
+								"span": 2,
+								"title": "Beast Chakra Gauge"
+							}
+						],
+						[
+							{
+								"src": "EfDdDnsLVPh1OXbXB7afMM_RZI.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Disciplined Fist"
+							},
+							{
+								"src": "YqHaU4s50GVrJ_fg6RLWTswzpc.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Chakras and Nadi"
+							}
+						]
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,46 @@
+{
+	"title": "Формы",
+	"description": "В отличие от других специализаций, доступные умения определяются формой монаха. Использование определенных дает Disciplined Fist, который увеличивает сила атаки и другие дополнительные эффекты.",
+	"subtitle": "Changing Form",
+	"arrow": {
+		"src": "UD-2sylVH9j2PUaFHnwde7nKoM.png",
+		"width": 40,
+		"height": 48
+	},
+	"forms": [
+		{
+			"title": "Opo-opo Form",
+			"steps": [
+				{"skill": "PVE Skill 01"},
+				{"skill": "PVE Skill 15"},
+				{"skill": "PVE Skill 33", "previous": "PVE Skill 07", "caption": "<AoE>", "breakBeforeCaption": true},
+				{"skill": "PVE Skill 36"}
+			],
+			"effectLabel": "Дополнительные эффекты",
+			"effect": "Все указанные умения меняют форму персонажа на форму raptor.\n\nОни также получают следующие бонусы при использовании в форме opo-opo:\n\nBootshine гарантирует критическое (critical) попадание.\nLeaping Opo гарантирует критическое (critical) попадание.\nDragon Kick дает стак Opo-opo's Fury, который увеличивает силу атаки Leaping Opo."
+		},
+		{
+			"title": "Raptor Form",
+			"steps": [
+				{"skill": "PVE Skill 02"},
+				{"skill": "PVE Skill 06"},
+				{"skill": "PVE Skill 14", "caption": "<AoE>"},
+				{"skill": "PVE Skill 37"}
+			],
+			"effectLabel": "Дополнительные эффекты",
+			"effect": "Все указанные умения меняют форму персонажа на форму coeurl.\n\nTwin Snakes также дает стаки Raptor's Fury, которые увеличивают силу атаки Rising Raptor."
+		},
+		{
+			"title": "Coeurl Form",
+			"steps": [
+				{"skill": "PVE Skill 03", "caption": "<Flank>"},
+				{"skill": "PVE Skill 08", "caption": "<Rear>"},
+				{"skill": "PVE Skill 09", "caption": "<AoE>"},
+				{"skill": "PVE Skill 38", "caption": "<Flank>"}
+			],
+			"effectLabel": "Дополнительные эффекты",
+			"effect": "Все указанные умения меняют форму персонажа на форму opo-opo.\n\nDemolish также дает стаки Coeurl's Fury, которые увеличивают силу атаки Pouncing Coeurl."
+		}
+	],
+	"note": "* В скобках указано умение до изучения соответствующего пассивного умения."
+}

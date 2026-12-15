@@ -46,12 +46,7 @@
 				<div class="job_menu">
 					<div class="nav_floating_icon fixed"></div>
 					<div class="nav_floating_list fixed">
-						<div class="nav_floating_list_wrapper">
-							<!-- PVE -->
-							<div class="job_menu_dps js-tab-content active" data-tab="pve"></div>
-							<!-- PVP -->
-							<div class="job_menu_dps js-tab-content" data-tab="pvp"></div>
-						</div>
+						<div class="nav_floating_list_wrapper"></div>
 					</div>
 				</div>
 				<div class="job_header_inner">
@@ -308,172 +303,9 @@
 						</table>
 					</div>
 					<!-- Content Wrapper -->
-					<div class="job_content_wrapper">
-						<h2 class="job_title" id="anchor_pve_combo">Комбо</h2>
-						<p class="job_combo_text">Использование умений в определенной последовательности увеличивает наносимый урон и дает различные комбо бонусы.</p>
-						<div class="job_combo">
-							<div class="job_combo_title clearfix">
-								<h3 class="job_combo_title_sequence">Последовательность комбо</h3>
-								<h3 class="job_combo_title_effect">Эффект</h3>
-							</div>
-							<div class="job_combo_detail">
-								<div class="job_combo_root job_combo_reaper_01">
-									<div class="job_combo_root_skill">
-										<div class="job_combo_skill_icon"><img src="https://cdn.ff14jobguide.ru/data/icons/26fda59956454f1dbca5f260b2763321a2bb761a.png" width="76" height="76" alt="" /></div>
-										<p>Slice</p>
-									</div>
-									<div class="job_combo_root_skill">
-										<div class="job_combo_skill_icon"><img src="https://cdn.ff14jobguide.ru/data/icons/4bab01eb43df9752e98deef097e9251647ad96df.png" width="76" height="76" alt="" /></div>
-										<p>Waxing Slice</p>
-									</div>
-									<div class="job_combo_root_skill_last">
-										<div class="job_combo_skill_icon"><img src="https://cdn.ff14jobguide.ru/data/icons/aa7a7dd464459f24aa2209cddcbf8a3ebb167f0b.png" width="76" height="76" alt="" /></div>
-										<p>Infernal Slice</p>
-									</div>
-									<div class="job_combo_root_effect">
-										<p>Восполняет шкалу Soul Gauge.</p>
-									</div>
-								</div>
-								<div class="job_combo_root job_combo_reaper_02">
-									<div class="job_combo_root_skill">
-										<div class="job_combo_skill_icon"><img src="https://cdn.ff14jobguide.ru/data/icons/dac9dba46aa8ff673cd2e365c9468525db0ba1a2.png" width="76" height="76" alt="" /></div>
-										<p>Spinning Scythe</p>
-									</div>
-									<div class="job_combo_root_skill">
-										<div class="job_combo_skill_icon"><img src="https://cdn.ff14jobguide.ru/data/icons/710256a9319251859b53dd3804078cc8e35c2333.png" width="76" height="76" alt="" /></div>
-										<p>Nightmare Scythe</p>
-									</div>
-									<div class="job_combo_root_skill_last"></div>
-									<div class="job_combo_root_effect">
-										<p>Атакует нескольких противников, накапливая при этом шкалу Soul Gauge.</p>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
+					<div class="job_content_wrapper" id="anchor_pve_combo" data-combo="/DB/Combo/Reaper.json"></div>
 					<!-- Content Wrapper -->
-					<div class="job_content_wrapper">
-						<h2 class="job_title" id="anchor_hud">Шкала профессии</h2>
-						<h3 class="job_hud_title">Soul Gauge и Shroud Gauge</h3>
-						<table class="job_hud_layout--pve">
-							<tbody>
-								<tr>
-									<th>
-										<img src="/Assets/images/promo/3V8AfleV8GMMIXT1z9VqICwHms.png" width="400" height="200" alt="" />
-									</th>
-								</tr>
-							</tbody>
-						</table>
-						<p class="job_hud_text">
-							После изучения пассивного навыка
-							<span class="txt_red">Soul Gauge</span>
-							, на экране появится шкала
-							<span class="txt_red">Soul Gauge</span>
-							, показывающая количество накопленных
-							<span class="txt_red">Souls</span>
-							.
-							<br />
-							Souls накапливаются при использовании определенных боевых навыков и при победе над противниками, попавшими под действие эффекта
-							<span class="txt_red">Death's Design</span>
-							из умения
-							<span class="txt_red">Shadow of Death</span>
-							. Souls можно использовать для умений
-							<span class="txt_red">Blood Stalk</span>
-							,
-							<span class="txt_red">Grim Swathe</span>
-							(изучается на 55 уровне) и
-							<span class="txt_red">Gluttony</span>
-							(изучается на 76 уровне).
-							<br />
-							<br />
-							После изучения пассивного умения
-							<span class="txt_red">Shroud Gauge</span>
-							, на экране появится индикатор
-							<span class="txt_red">Shroud Gauge</span>
-							, показывающий количество накопленных персонажем
-							<span class="txt_red">Shrouds</span>
-							.
-							<br />
-							Shrouds накапливаются при использовании определенных боевых навыков и могут быть использованы для выполнения умения
-							<span class="txt_red">Enshroud</span>
-							.
-						</p>
-						<h3 class="job_hud_title">Death Gauge</h3>
-						<div class="job_hud_layout--mb32 clearfix">
-							<img src="/Assets/images/promo/TFAlyOL0A-u5wbH4xSIZCyp7TE.png" width="290" height="200" alt="" class="job_hud_image" />
-							<p class="job_hud_text">
-								После изучения пассивного умения
-								<span class="txt_red">Shroud Gauge</span>
-								, продолжительность умения
-								<span class="txt_red">Enshrouded</span>
-								и стаки
-								<span class="txt_red">Lemure Shroud</span>
-								будут отображаться на экране.
-								<br />
-								Стаки
-								<span class="txt_red">Lemure Shroud</span>
-								можно использовать для нескольких умений, таких как
-								<span class="txt_red">Void Reaping</span>
-								и
-								<span class="txt_red">Communio</span>
-								(изучаются на 90 уровне).
-							</p>
-						</div>
-						<p class="job_hud_text">
-							После изучения пассивного умения
-							<span class="txt_red">Enhanced Shroud</span>
-							, при использовании стаков
-							<span class="txt_red">Lemure Shroud</span>
-							будет получены стаки
-							<span class="txt_red">Void Shroud</span>
-							. Их можно использовать для выполнения нескольких умений, таких как
-							<span class="txt_red">Lemure's Slice</span>
-							и
-							<span class="txt_red">Lemure's Scythe</span>
-							.
-						</p>
-						<table class="job_hud_layout--pve">
-							<tbody>
-								<tr>
-									<th>
-										<img src="/Assets/images/promo/xsQrvAjPWZTRg7mvwTrwK5DFXA.png" width="590" height="200" alt="" />
-									</th>
-								</tr>
-							</tbody>
-						</table>
-						<div class="job_hud_layout--pve_simple">
-							<h3 class="job_hud_title">Упрощенный режим</h3>
-							<table class="job_hud_layout--pve">
-								<tbody>
-									<tr>
-										<th colspan="2">
-											<p class="job_hud_layout--pve_simple_title">Soul Gauge и Shroud Gauge</p>
-										</th>
-									</tr>
-									<tr>
-										<td>
-											<img src="/Assets/images/promo/R6RpBZA_mtsNL_CsSw_ekt-qrM.png" width="290" height="100" />
-										</td>
-										<td></td>
-									</tr>
-									<tr>
-										<th colspan="2">
-											<p class="job_hud_layout--pve_simple_title">Death Gauge</p>
-										</th>
-									</tr>
-									<tr>
-										<td>
-											<img src="/Assets/images/promo/xzi1yleg6LE8pNblc_Qjwyj19M.png" width="290" height="100" />
-										</td>
-										<td>
-											<img src="/Assets/images/promo/tkpNcxUMgkVhofvLRjYnY7e0EM.png" width="290" height="100" />
-											<p class="job_hud_layout--pve_simple_caption">Void Shroud</p>
-										</td>
-									</tr>
-								</tbody>
-							</table>
-						</div>
-					</div>
+					<div class="job_content_wrapper" id="anchor_hud" data-hud="/DB/HUD/Reaper.json"></div>
 					<!-- END -->
 				</div>
 				<!-- PVP -->
@@ -698,7 +530,9 @@
 		</div>
 		<!--- Script --->
 		<script type="text/javascript" src="/Assets/js/main.js"></script>
-		<script type="text/javascript" src="/Assets/js/CoreDB.js?v3"></script>
+		<script type="text/javascript" src="/Assets/js/CoreDB.js?v6"></script>
+		<script type="text/javascript" src="/Assets/js/CoreCombo.js?v3"></script>
+		<script type="text/javascript" src="/Assets/js/CoreHUD.js?v2"></script>
 		<script src="https://lds-img.finalfantasyxiv.com/pc/global/js/eorzeadb/loader.js?v3"></script>
 	</body>
 </html>

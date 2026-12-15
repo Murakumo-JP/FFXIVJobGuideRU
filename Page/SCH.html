@@ -46,12 +46,7 @@
 				<div class="job_menu">
 					<div class="nav_floating_icon fixed"></div>
 					<div class="nav_floating_list fixed">
-						<div class="nav_floating_list_wrapper">
-							<!-- PVE -->
-							<div class="job_menu_healer js-tab-content active" data-tab="pve"></div>
-							<!-- PVP -->
-							<div class="job_menu_healer js-tab-content" data-tab="pvp"></div>
-						</div>
+						<div class="nav_floating_list_wrapper"></div>
 					</div>
 				</div>
 				<div class="job_header_inner">
@@ -486,97 +481,7 @@
 						</table>
 					</div>
 					<!-- Content Wrapper -->
-					<div class="job_content_wrapper">
-						<h2 class="job_title" id="anchor_hud">Шкала профессии</h2>
-						<h3 class="job_hud_title">Aetherflow Gauge</h3>
-						<div class="job_hud_layout--mb32 clearfix">
-							<img src="/Assets/images/promo/k7_yNXLMnM28HGbJ8EcFEW9RvQ.png" width="290" height="200" alt="" class="job_hud_image" />
-							<p class="job_hud_text">
-								После изучения умения
-								<span class="txt_red">Aetherflow</span>
-								, шкала
-								<span class="txt_red">Aetherflow Gauge</span>
-								отобразится на экране, показывая накопленные стаки Aetherflow.
-								<br />
-								<br />
-								Aetherflow может быть использовано для выполнения таких умений как
-								<span class="txt_red">Lustrate</span>
-								(изучается на 45 уровне) и
-								<span class="txt_red">Excogitation</span>
-								(изучается на 62 уровне).
-							</p>
-						</div>
-						<h3 class="job_hud_title">Faerie Gauge</h3>
-						<div class="job_hud_layout--mb32 clearfix">
-							<img src="/Assets/images/promo/l6m0_C1JWNm35jkGXPlZFg_2ac.png" width="290" height="200" alt="" class="job_hud_image" />
-							<p class="job_hud_text">
-								После изучения умения
-								<span class="txt_red">Aetherpact</span>
-								, шкала
-								<span class="txt_red">Faerie Gauge</span>
-								отобразится на экране, показывая собранный эфир феи (
-								<span class="txt_red">fae aether</span>
-								).
-								<br />
-								Fae aether собирается, когда персонаж использует Aetherflow для выполнения определенных умений, таких как
-								<span class="txt_red">Lustrate</span>
-								или
-								<span class="txt_red">Excogitation</span>
-								во время боя, когда фея призвана. Накопленный эфир феи (fae aether) можно использовать для выполнения Aetherpact.
-							</p>
-						</div>
-						<p class="job_hud_text">
-							После изучения умения
-							<span class="txt_red">Summon Seraph</span>
-							, можно на время призвать Seraph, которая будет сражаться на стороне персонажа вместо Eos. Шкала Faerie Gauge будет показывать сколько времени осталось до того момента, когда она вернется.
-						</p>
-						<table class="job_hud_layout--pve">
-							<tbody>
-								<tr>
-									<th>
-										<img src="/Assets/images/promo/fIhufwDeYN4u9xBz398HYAwopI.png" width="590" height="200" alt="" />
-									</th>
-								</tr>
-							</tbody>
-						</table>
-
-						<div class="job_hud_layout--pve_simple">
-							<h3 class="job_hud_title">Упрощенный режим</h3>
-							<table class="job_hud_layout--pve column03">
-								<tbody>
-									<tr>
-										<th colspan="3">
-											<p class="job_hud_layout--pve_simple_title">Aetherflow Gauge</p>
-										</th>
-									</tr>
-									<tr>
-										<td colspan="3">
-											<img src="/Assets/images/promo/8cDdskUxw8R9h_lfXwBkQUcVLE.png" width="290" height="100" />
-										</td>
-									</tr>
-									<tr>
-										<th colspan="3">
-											<p class="job_hud_layout--pve_simple_title">Faerie Gauge</p>
-										</th>
-									</tr>
-									<tr>
-										<td>
-											<img src="/Assets/images/promo/QIKfALFt1hgwM9w-HozJDJCbG8.png" width="290" height="100" />
-											<p class="job_hud_layout--pve_simple_caption">Normal</p>
-										</td>
-										<td>
-											<img src="/Assets/images/promo/sDLYtoH20Nat6vcyuocDs_oyFc.png" width="290" height="100" />
-											<p class="job_hud_layout--pve_simple_caption">Продолжительность Aetherpact</p>
-										</td>
-										<td>
-											<img src="/Assets/images/promo/CpjoFFNzW7pBEgzNzsry4idnfA.png" width="290" height="100" />
-											<p class="job_hud_layout--pve_simple_caption">Продолжительность Seraph</p>
-										</td>
-									</tr>
-								</tbody>
-							</table>
-						</div>
-					</div>
+					<div class="job_content_wrapper" id="anchor_hud" data-hud="/DB/HUD/Scholar.json"></div>
 					<!-- END -->
 				</div>
 				<!-- PVP -->
@@ -798,7 +703,8 @@
 		</div>
 		<!--- Script --->
 		<script type="text/javascript" src="/Assets/js/main.js"></script>
-		<script type="text/javascript" src="/Assets/js/CoreDB.js?v3"></script>
+		<script type="text/javascript" src="/Assets/js/CoreDB.js?v6"></script>
+		<script type="text/javascript" src="/Assets/js/CoreHUD.js?v2"></script>
 		<script src="https://lds-img.finalfantasyxiv.com/pc/global/js/eorzeadb/loader.js?v3"></script>
 	</body>
 </html>

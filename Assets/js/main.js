@@ -278,7 +278,10 @@ function initMenuSearch() {
 	const loadSearchData = () => {
 		if (!searchDataPromise) {
 			searchDataPromise = fetch(`${JSON_URLS.SEARCH}?v=${Date.now()}`)
-				.then((res) => res.json())
+				.then((res) => {
+					if (!res.ok) throw new Error(`HTTP ${res.status}`);
+					return res.json();
+				})
 				.then((data) => {
 					flatSkillsData = data.flatMap((job) =>
 						job.skills.map((skill) => ({
@@ -289,13 +292,16 @@ function initMenuSearch() {
 						}))
 					);
 				})
-				.catch((err) => console.error("Ошибка загрузки поиска", err));
+				.catch((err) => {
+					searchDataPromise = null;
+					console.error("Ошибка загрузки поиска", err);
+				});
 		}
 		return searchDataPromise;
 	};
 
 	const createItemHTML = (skill) => {
-		const encodedSkill = safeBtoa(skill["db-skill"]);
+		const encodedSkill = encodeURIComponent(safeBtoa(skill["db-skill"]));
 		const pageUrl = `/Page/${skill.jobPage}?skill=${encodedSkill}`;
 		const fullUrl = location.origin + pageUrl;
 
@@ -335,10 +341,17 @@ function initMenuSearch() {
 		const inputEl = document.querySelector(inputSelector);
 		const listEl = document.querySelector(resultSelector);
 		if (inputEl && listEl) {
-			inputEl.addEventListener("focus", loadSearchData, {once: true});
+			inputEl.addEventListener("focus", loadSearchData);
 			inputEl.addEventListener(
 				"input",
-				debounce(() => doSearch(inputEl, listEl), 300)
+				debounce(async () => {
+					await loadSearchData();
+					if (searchDataPromise) doSearch(inputEl, listEl);
+					else {
+						listEl.innerHTML = "<li>Не удалось загрузить поиск. Повторите ввод.</li>";
+						listEl.style.display = "block";
+					}
+				}, 300)
 			);
 		}
 	};

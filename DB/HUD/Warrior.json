@@ -1,0 +1,47 @@
+{
+	"title": "Шкала профессии",
+	"sections": [
+		{
+			"title": "Beast Gauge",
+			"blocks": [
+				{
+					"type": "text",
+					"content": "После изучения умения [Defiance], на экране появится символ указывающий на то что персонаж находится под его эффектом. Defiance увеличивает уровень угрозы персонажа полученный с помощью других умений."
+				},
+				{
+					"type": "image",
+					"src": "MHqKEsbF1agx5wFLFrlrjb40XM.png",
+					"width": 590,
+					"height": 128
+				},
+				{
+					"type": "text",
+					"content": "После изучение пассивного умения [The Beast Within], символ использования Defiance изменится, чтобы отображать на экране [Beast Gauge].\n\nBeast Gauge показывает уровень ярости воина и её ресурс используется для умений [Inner Beast] (изучается на 35 уровне) и [Steel Cyclone] (изучается на 45 уровне)."
+				},
+				{
+					"type": "image",
+					"src": "8mnBmkrAJdhB7ZPLG812UiFhxk.png",
+					"width": 290,
+					"height": 200
+				}
+			]
+		},
+		{
+			"title": "Упрощенный режим",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "image",
+					"src": "3GHiS3XIjitdQYTykl4K02V_Kw.png",
+					"width": 290,
+					"height": 100,
+					"caption": "Defiance (активно)"
+				},
+				{
+					"type": "text",
+					"content": "Упрощенный режим не работает до получения пассивного умения [The Beast Within] на 35 уровне."
+				}
+			]
+		}
+	]
+}

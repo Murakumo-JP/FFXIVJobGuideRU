@@ -1,0 +1,161 @@
+{
+	"title": "Шкала профессии",
+	"sections": [
+		{
+			"title": "Elemental Gauge",
+			"blocks": [
+				{
+					"type": "image",
+					"src": "IRhCVegOONL1dan2-K0dlMTkec.png",
+					"width": 590,
+					"height": 128,
+					"header": false
+				},
+				{
+					"type": "text",
+					"content": "Шкала [Elemental Gauge] отображается, когда персонаж находится под эффектом [Astral Fire] (после выполнения заклинания стихии [Fire] ) или [Umbral Ice] (после выполнения заклинания стихии [Blizzard] ). Под эффектом [Astral Fire], все заклинания стихии [Fire] будут наносить повышенный урон, но при этом и стоить будут дороже. Под эффектом [Umbral Ice], все заклинания [Blizzard] не требуют затрат MP и значительно увеличивается скорость ее восстановления при нанесении урона по цели. Если накоплено максимальное число стаков для [Astral Fire] или [Umbral Ice], то заклинания противоположной стихии не будут требовать затрат MP, но при этом будет наносить меньший урон."
+				},
+				{
+					"type": "imageText",
+					"src": "hCIqO9ftbx7OL7ewRNTl2UJNro.png",
+					"width": 290,
+					"height": 200,
+					"content": "[Enochian] будет даваться, когда персонаж находится под действием [Astral Fire] или [Umbral Ice], и в правом нижнем углу Elemental Gauge будет светится, указывая на то, что его эффект активен. [Enochian] величивает количество наносимого магического урона, а также открывает такие мощные заклинания, как [Blizzard IV]. Эффект [Enochian] спадет, как только [Astral Fire] или [Umbral Ice] закончатся.",
+					"spacing": 32
+				},
+				{
+					"type": "imageText",
+					"src": "PYRszmENkeR8mYEqMrWIvr6IYg.png",
+					"width": 290,
+					"height": 200,
+					"content": "Выполнение [Freeze] или [Blizzard IV] накладывает 3 [Umbral Hearts], которые отобразятся в виде \"стрел\" в нижнем левом углу шкалы Elemental Gauge. [Umbral Heart] потребляются каждый раз при использовании заклинаний стихии [Fire], отменяя повышение стоимости в MP, накладываемое [Astral Fire].",
+					"spacing": 32
+				},
+				{
+					"type": "imageText",
+					"src": "zuIAVHJ0EMUGtM-HvnWvMOoAak.png",
+					"width": 290,
+					"height": 200,
+					"content": "Полоса [Enochian] будет заполняться каждые 30 секунд, в течение которых поддерживается этот статус. Когда кристалл в нижней части шкалы [Elemental Gauge] светится розовым, на персонажа действует эффект [Polyglot], который позволяет произносить заклинания [Foul] и [Xenoglossy] (изучаются на 80 уровне), расходуя кристалл.",
+					"spacing": 32
+				},
+				{
+					"type": "imageText",
+					"src": "zPgyitGlHT_2WlkEGUZg5t578g.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения пассивного умения [Enhanced Polyglot], персонаж сможет собирать два стака Polyglot.",
+					"spacing": 32
+				},
+				{
+					"type": "imageText",
+					"src": "WZPIWKF_IJXrcpLnB8V05N2RGI.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения пассивного умения [Aspect Mastery V], на экране появится [Paradox Gauge]. Если под действием эффекта Astral Fire или Umbral Ice и при наличии максимального количества Umbral Hearts стихия переключится на противоположную, левая часть Paradox Gauge загорится. После этого возможно использовать [Paradox].",
+					"spacing": 32
+				},
+				{
+					"type": "imageText",
+					"src": "CccH9NAO4sucYt95IyKtig7E0E.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения пассивного умения [Enhanced Polyglot II], персонаж сможет собирать три стака Polyglot.",
+					"spacing": 32
+				}
+			]
+		},
+		{
+			"title": "Astral Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "uCzz6QkHC-WfuKNYA7Hgvj9CUs.png",
+					"width": 290,
+					"height": 200,
+					"content": "Пока персонаж находится под действием эффекта [Astral Fire], заклинания [Fire IV] или [Flare] дают стаки [Astral Soul]. При максимальном количестве стаков можно использовать [Flare Star].",
+					"spacing": 32
+				}
+			]
+		},
+		{
+			"title": "Simple Mode",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "gallery",
+					"layout": "dancer",
+					"rows": [
+						[
+							{
+								"header": true,
+								"span": 2,
+								"title": "Elemental Gauge"
+							}
+						],
+						[
+							{
+								"src": "JM7N8puHgvUt4miL3hhDjk8yqk.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Umbral Ice"
+							},
+							{
+								"src": "ygolMSCsSXEmFF95lCtgjj9aNI.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Astral Fire"
+							}
+						],
+						[
+							{
+								"src": "0riF-ce2GgxQVsor0Rti-sLrjo.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Enochian"
+							},
+							{
+								"src": "yIvov8rIUIJf2p8uebrv7Te2rI.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Umbral Hearts"
+							}
+						],
+						[
+							{
+								"src": "D-YoUvDYD2YW9pnjSB_jzaOUfI.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Polyglot"
+							},
+							{
+								"src": "71X0HNy3ZbcufmXqpeHq1bCXl8.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Paradox Gauge"
+							}
+						],
+						[
+							{
+								"header": true,
+								"title": "Astral Gauge"
+							},
+							{
+								"header": true
+							}
+						],
+						[
+							{
+								"src": "mF_-QzUuG17sYgTUTx15HMFu5g.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Astral Soul"
+							},
+							null
+						]
+					]
+				}
+			]
+		}
+	]
+}

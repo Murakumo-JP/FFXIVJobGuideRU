@@ -1,0 +1,68 @@
+{
+	"title": "Шкала профессии",
+	"sections": [
+		{
+			"title": "Heat Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "B4A-X0YSgIRWihWVXad4NyG5bc.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения умения [Hypercharge], шкала [Heat Gauge] появится на экране.\n\nИспользование определенных боевых навыков будет генерировать тепло. Когда персонаж накопит достаточно тепла, можно будет использовать Hypercharge, перегревая огнестрел. Это позволит использовать боевые навыки, такие как [Heat Blast] (изучается на 35 уровне) и [Auto Crossbow] (изучается на 52 уровне).",
+					"spacing": 32
+				},
+				{
+					"type": "text",
+					"content": "После изучения умения [Rook Autoturret], шкала [Battery Gauge] появится на экране.\n\nШкала Battery Gauge наполняется при использовании определенных умений и позволяет размещать [Rook Autoturret], которая будет атаковать выбранную цель. Также это позволит вызвать [Automaton Queen] (изучается на 80 уровне) для сражения на стороне персонажа."
+				},
+				{
+					"type": "image",
+					"src": "5GX8Xg6XXo8SUM4UAEAJ71p06E.png",
+					"width": 590,
+					"height": 200,
+					"header": false
+				}
+			]
+		},
+		{
+			"title": "Упрощенный режим",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "gallery",
+					"rows": [
+						[
+							{
+								"src": "AGuBbV-4m_DHBea6i-tX0Y2qjE.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Heat Gauge"
+							},
+							{
+								"src": "CywmPRbCiJMjYNjdBlu1e-1FXA.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Battery Gauge"
+							}
+						],
+						[
+							{
+								"src": "SSYB8YzSAd0VfUMwSZqbNGGRWY.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Overheated"
+							},
+							{
+								"src": "jX-6pBLvkFZaJgnGcte1HBe8jM.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Automaton Queen"
+							}
+						]
+					]
+				}
+			]
+		}
+	]
+}

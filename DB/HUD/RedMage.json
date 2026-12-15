@@ -1,0 +1,86 @@
+{
+	"title": "Job Gauge",
+	"sections": [
+		{
+			"title": "Balance Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "pjhPD-Z5eXWSK3QHe04rpIgBAk.png",
+					"width": 290,
+					"height": 200,
+					"content": "Красные маги уникальны тем, что у них есть шкала [Balance Gauge], которая показывает накопленную [White Mana] и [Black Mana].\nЭти два вида маны можно получить, используя определенные заклинания. После получения достаточного количества каждого из них, [Riposte] изменится на [Enchanted Riposte], [Zwerchhau] изменится на [Enchanted Zwerchhau] и [Redoublement] изменится на [Enchanted Redoublement].\nНекоторые умения и эффекты также будут усилены.",
+					"spacing": 16
+				},
+				{
+					"type": "text",
+					"content": "Если разрыв между накоплением Black и White Mana станет слишком большим, кристалл в верхней части индикатора изменит цвет и накопить меньшую станет сложнее."
+				},
+				{
+					"type": "image",
+					"src": "RM9T6woSmCSzmdVFMNVprlig0A.png",
+					"width": 590,
+					"height": 128
+				},
+				{
+					"type": "imageText",
+					"src": "fUEa014CEUvPmc5QMaoHc1bYpY.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения пассивного умения [Mana Stack], на экране появится [Mana Stack Gauge].\nМаксимальное количество Mana Stack можно накопить при помощи [Enchanted Riposte], [Enchanted Zwerchhau], [Enchanted Redoublement] и [Enchanted Moulinet], а затем использовать для выполнения определенных умений, таких как [Verflare] и [Verholy] (изучаются на 70 уровне).\nMana stacks расходуются при использовании любой магии.",
+					"spacing": 32
+				}
+			]
+		},
+		{
+			"title": "Упрощенный режим",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "gallery",
+					"rows": [
+						[
+							{
+								"header": true,
+								"span": 2,
+								"title": "Balance Gauge"
+							}
+						],
+						[
+							{
+								"src": "LYw7y3UmJdvvP5pCNrJsInQ310.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Balanced"
+							},
+							null
+						],
+						[
+							{
+								"src": "8vYXZr6pW0-GSSS1S46ACBHvH0.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Favoring White Mana"
+							},
+							{
+								"src": "fn8oMH0o1FIihGcNPBNsY9gX1s.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Favoring Black Mana"
+							}
+						],
+						[
+							{
+								"src": "JZh3ryKOhJYRkOn-JxyZJK_ycI.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Mana Stacks"
+							},
+							null
+						]
+					]
+				}
+			]
+		}
+	]
+}

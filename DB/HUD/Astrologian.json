@@ -1,0 +1,63 @@
+{
+	"title": "Шкала профессии",
+	"sections": [
+		{
+			"title": "Arcana Gauge",
+			"blocks": [
+				{
+					"type": "image",
+					"src": "3z8WY3AOZfrbOQZKGvgl3nidgI.png",
+					"width": 590,
+					"height": 128
+				},
+				{
+					"type": "text",
+					"content": "При использовании умений [Astral Draw] или [Umbral Draw] персонаж заменяет умения [Play I], [Play II] и [Play III] на соответствующий арканум, который будет показываться на шкале [Arcana Gauge]."
+				},
+				{
+					"type": "image",
+					"src": "dmSiiTz9fm7BUXYfL7ZKLRmckU.png",
+					"width": 590,
+					"height": 128
+				},
+				{
+					"type": "text",
+					"content": "После изучения умения [Minor Arcana], при использовании [Astral Draw] или [Umbral Draw] на шкале [Arcana Gauge] появится новая карта. При использовании умения [Astral Draw] Minor Arcana будет заменен на [Lord of Crowns], а [Umbral Draw] на [Lady of Crowns]."
+				}
+			]
+		},
+		{
+			"title": "Упрощенный режим",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "gallery",
+					"layout": "astrologian",
+					"rows": [
+						[
+							{
+								"header": true,
+								"span": 2,
+								"title": "Arcana Gauge"
+							}
+						],
+						[
+							{
+								"src": "92-aRKuilav6nsKXjKhfV7oPro.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Astral Draw"
+							},
+							{
+								"src": "_QqSRtr2-53c4k1LfXaEZNEM7M.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Umbral Draw"
+							}
+						]
+					]
+				}
+			]
+		}
+	]
+}
