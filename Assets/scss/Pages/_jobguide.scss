@@ -1,0 +1,233 @@
+@use "../Base/image" as *;
+
+.jobguide {
+	&_header_inner {
+		width: 960px;
+		height: 360px;
+		margin: 0 auto;
+		display: grid;
+		grid-template-rows: 1fr 1fr 1fr;
+		align-items: center;
+		.link_info {
+			grid-row: 3;
+			justify-content: center;
+		}
+		h1 {
+			width: 960px;
+			height: 244px;
+			grid-row: 2;
+		}
+	}
+	&_name {
+		line-height: 30px;
+		width: 200px;
+		height: 30px;
+		grid-row: 1;
+	}
+}
+
+// Job Guide
+.jobguide {
+	width: 100%;
+	display: table;
+	background: var(--color-set-3);
+	font-family: "Noto Sans", sans-serif;
+	font-size: 12px;
+
+	&_catch {
+		background: maroon;
+		padding: 3px 0;
+
+		p {
+			width: 960px;
+			margin: 0 auto;
+			text-align: center;
+			font-size: 20px;
+			font-weight: 700;
+			color: #fff;
+		}
+
+		&_index {
+			background: #e8ce9e;
+			padding: 1px 0;
+		}
+	}
+
+	&_content {
+		width: 800px;
+		padding: 16px 0 16px;
+		margin: 0 auto;
+	}
+
+	&_text {
+		margin-bottom: 32px;
+		font-size: 14px;
+		color: #585858;
+	}
+
+	&_flex {
+		margin-bottom: 30px;
+		display: flex;
+		flex-wrap: nowrap;
+		justify-content: space-between;
+	}
+
+	&_tank,
+	&_healer,
+	&__dps {
+		width: 390px;
+		overflow: hidden;
+		border-radius: 10px;
+		background: #f3f3f3;
+
+		h2 {
+			border-top-left-radius: 6px;
+			border-top-right-radius: 6px;
+			position: relative;
+			padding: 2px;
+			font-size: 16px;
+			color: #fff;
+			font-weight: 900;
+			line-height: 32px;
+
+			img {
+				width: 32px;
+				height: 32px;
+				display: block;
+				float: left;
+				margin-right: 2px;
+			}
+		}
+	}
+
+	&_tank {
+		background: url($jobguide-tank) bottom right no-repeat #f3f3f3;
+		box-shadow: 0 0 5px 0 var(--tank-color);
+
+		h2 {
+			background: var(--tank-color);
+		}
+	}
+
+	&_healer {
+		background: url($jobguide-healer) bottom right no-repeat #f3f3f3;
+		box-shadow: 0 0 5px 0 var(--healer-color);
+
+		h2 {
+			background: var(--healer-color);
+		}
+	}
+
+	&__dps {
+		width: 800px;
+		background: url($jobguide-dps) 72px bottom no-repeat #f3f3f3;
+		box-shadow: 0 0 5px 0 var(--dps-color);
+		border-radius: 10px;
+		float: none;
+		overflow: hidden;
+		margin-bottom: 32px;
+
+		h2 {
+			background: var(--dps-color);
+		}
+	}
+
+	&_dps {
+		width: 390px;
+		box-sizing: border-box;
+		float: left;
+		margin-right: 20px;
+
+		&:nth-last-child(1) {
+			margin-right: 0;
+		}
+
+		h3 {
+			margin-left: 16px;
+			border-bottom: 1px solid #ccc;
+			font-size: 16px;
+			font-weight: 900;
+			color: #585858;
+			padding-bottom: 4px;
+			line-height: 32px;
+			padding-top: 16px;
+
+			img {
+				width: 32px;
+				height: 32px;
+				display: block;
+				float: left;
+				margin-right: 2px;
+			}
+		}
+	}
+
+	&_tank_list,
+	&_healer_list,
+	&_dps_list {
+		border-bottom-left-radius: 6px;
+		border-bottom-right-radius: 6px;
+		overflow: hidden;
+		padding-bottom: 12px;
+
+		ul li a {
+			display: block;
+			padding: 4px 16px;
+			line-height: 48px;
+			font-size: 14px;
+			font-weight: 900;
+			background: rgba(153, 170, 255, 0);
+			position: relative;
+			transition: all 0.3s;
+
+			img {
+				width: 48px;
+				height: 48px;
+				border: 0;
+				vertical-align: bottom;
+				margin-right: 8px;
+			}
+		}
+
+		p {
+			padding: 5px 16px 10px;
+			font-size: 14px;
+			color: #585858;
+		}
+	}
+
+	&_tank_list {
+		ul li a {
+			color: var(--tank-color);
+
+			&:hover {
+				background: rgba(153, 170, 255, 0.2);
+			}
+		}
+	}
+
+	&_healer_list {
+		ul li a {
+			color: var(--healer-color);
+
+			&:hover {
+				background: rgba(134, 191, 115, 0.2);
+			}
+		}
+	}
+
+	&_dps_list {
+		ul li a {
+			color: var(--dps-color);
+
+			&:hover {
+				background: rgba(229, 161, 161, 0.2);
+			}
+		}
+	}
+}
+
+.job_name_menu:hover,
+.jobguide_sub_menu li:hover {
+	background: #e5e3d3;
+}

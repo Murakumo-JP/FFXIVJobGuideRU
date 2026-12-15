@@ -1,0 +1,74 @@
+{
+	"title": "Job Gauge",
+	"sections": [
+		{
+			"title": "Eukrasia Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "cwDLGuV2OTu9fWFWOsR_peQPrA.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения умения [Eukrasia] на экране появится шкала [Eukrasia Gauge]. Eukrasia усиливает [Dosis], [Diagnosis] и [Prognosis], изменяя эффекты умений.",
+					"spacing": 32
+				}
+			]
+		},
+		{
+			"title": "Addersgall Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "fJs27-b_PnSTdVzTLh7qS0zvfA.png",
+					"width": 290,
+					"height": 200,
+					"content": "Изучив пассивное умение Addersgall, можно увидеть Addersgall Gauge, которая отображает количество зарядов Addersgall, которое было накоплено.\nAddersgall накапливаются со временем. Накопленные заряды можно использовать для выполнения нескольких умений, например [Druochole] и [Kerachole] (изучается на 50 уровне).",
+					"spacing": 32
+				},
+				{
+					"type": "imageText",
+					"src": "Dj5guxNBiGuHgfgp0kX69Oxkng.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения пассивного умения Addersting, оно станет отображаться на шкале Addersgall Gauge.\nAddersting накапливается, когда магический барьер, наложенный на любого сопартийца с помощью [Eukrasian Diagnosis] или магический барьер, наложенный на персонажа с помощью [Eukrasian Prognosis], исчезает после нанесения урона.\nНакопленное количество можно использовать для выполнения нескольких умений, таких как [Toxikon] и [Toxikon II] (изучается на 82 уровне).",
+					"spacing": 32
+				}
+			]
+		},
+		{
+			"title": "Упрощенный режим",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "gallery",
+					"layout": "sage",
+					"rows": [
+						[
+							{
+								"header": true,
+								"title": "Eukrasia Gauge"
+							},
+							{
+								"header": true,
+								"title": "Addersgall Gauge"
+							}
+						],
+						[
+							{
+								"src": "-2KIQ-gbsrO0JGJsOX8eC062Qo.png",
+								"width": 290,
+								"height": 100
+							},
+							{
+								"src": "8bh_auJPB8txbwwwN-8FnTHreg.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Addersgall and Addersting"
+							}
+						]
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,81 @@
+{
+	"title": "Шкала профессии",
+	"sections": [
+		{
+			"title": "Sen Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "Dl78Y5mzpsVtOgv-4sgId6PQ40.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения умения [Gekko], шкала [Sen Gauge] появится на экране.\n\nПри использовании определенных комбо умений накапливается до трех [Sen]: [Setsu] (вверху), [Getsu] (слева), and [Ka] (справа). [Sen] Sen необходимы для подготовки [Iaijutsu], количество собранных [Sen] определяют какой умение может быть использовано: одно для [Higanbana], два для [Tenka Goken] и три для [Midare Setsugekka.]",
+					"spacing": 32
+				}
+			]
+		},
+		{
+			"title": "Kenki Gauge",
+			"blocks": [
+				{
+					"type": "text",
+					"content": "После изучения пассивного умения [Kenki Mastery], шкала [Kenki Gauge] появится на экране, показывая количество собранной [Kenki].\nмедленно пополняется при использовании боевых навыков или при успешном использовании [Third Eye] и необходима для использования специальных умений таких как [Hissatsu: Shinten] (необходим уровень 52), [Hissatsu: Gyoten] (необходим уровень 54) и [Hissatsu: Guren] (необходим уровень 70)."
+				},
+				{
+					"type": "image",
+					"src": "rptt4Mk75PBh46cm1q1vJ3ePLg.png",
+					"width": 400,
+					"height": 200
+				}
+			]
+		},
+		{
+			"title": "Meditation Gauge",
+			"blocks": [
+				{
+					"type": "text",
+					"content": "После изучения умения [Shoha], на экране появится индикатор [Meditation Gauge], показывающий количество стаков [Meditation] накопленных во время боя.\nСтаки накапливаются при использовании [Iaijutsu], [Meditate] или [Ogi Namikiri] (приобретаются на 90 уровне), и расходуются после использования [Shoha] (приобретается на 80 уровне), когда будет накоплено три стака."
+				},
+				{
+					"type": "image",
+					"src": "yFiAv8XFU-4LYxEsIoLtfECEnk.png",
+					"width": 400,
+					"height": 200
+				}
+			]
+		},
+		{
+			"title": "Упрощенный режим",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "gallery",
+					"rows": [
+						[
+							{
+								"header": true,
+								"title": "Sen Gauge"
+							},
+							{
+								"header": true,
+								"title": "Kenki Gauge и Meditation Gauge"
+							}
+						],
+						[
+							{
+								"src": "J3AavRpo8P39uToG2RVsA1UU04.png",
+								"width": 290,
+								"height": 100
+							},
+							{
+								"src": "3YapYT4nugoVjZLcHZZ5baIp8U.png",
+								"width": 290,
+								"height": 100
+							}
+						]
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,69 @@
+{
+	"title": "Шкала профессии",
+	"sections": [
+		{
+			"title": "Dragon Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "T2yaxEHbVnDGfaX5N2wsmxFmgM.png",
+					"width": 290,
+					"height": 200,
+					"content": "Этот таймер показывает продолжительность [Blood of the Dragon], которое увеличивает наносимый урон. Использование [Geirskogul] накладывает [Blood of the Dragon].",
+					"spacing": 16
+				},
+				{
+					"type": "imageText",
+					"src": "-im224XA8oWWSknUM7c4je-E1I.png",
+					"width": 290,
+					"height": 200,
+					"content": "Этот таймер показывает продолжительность [Life of the Dragon], которое увеличивает наносимый урон. Использование [Geirskogul] накладывает [Life of the Dragon], и позволяет выполнять более мощные умения, такие как [Nastrond] и [Stardiver] (изучаются на 80 уровне).",
+					"spacing": 16
+				},
+				{
+					"type": "imageText",
+					"src": "5PRCK8_YSpn6Pj6WeIeicnurUs.png",
+					"width": 290,
+					"height": 200,
+					"content": "Использование [Raiden Thrust] или [Draconian Fury] будет усиливать [Firstmind's Focus], вплоть до 2 усилений. При максимальном усилении персонаж может использовать умение [Wyrmwind Thrust].",
+					"spacing": 32
+				}
+			]
+		},
+		{
+			"title": "Simple Mode",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "gallery",
+					"layout": "column03",
+					"rows": [
+						[
+							{
+								"src": "r_EMLbj61FGx5sEAaDiFvcFFF4.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Blood of the Dragon"
+							},
+							{
+								"src": "r50M7FweJEDdmOIEc_WgCleyJ0.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Life of the Dragon"
+							}
+						],
+						[
+							{
+								"src": "QbVrhBMBq-VUi7fkPZO3U7BWQU.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Firstminds' Focus"
+							},
+							null
+						]
+					]
+				}
+			]
+		}
+	]
+}

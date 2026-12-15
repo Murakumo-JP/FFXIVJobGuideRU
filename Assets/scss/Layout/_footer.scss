@@ -1,0 +1,39 @@
+// Footer
+.footer_info {
+	background-color: var(--color-set-1);
+	color: var(--color-set-3);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-family: "Noto Sans";
+	font-size: 13px;
+	padding: 10px;
+	span {
+		padding-bottom: 5px;
+		a {
+			color: var(--link);
+		}
+	}
+}
+
+.footer_git {
+	background: #333333;
+	display: inline-block;
+	height: 30px;
+	border-radius: 4px;
+	padding: 0 10px 0 10px;
+	font-size: 15px;
+	color: #cccccc;
+	text-align: center;
+	line-height: 30px;
+	overflow: hidden;
+	vertical-align: bottom;
+	font-weight: bold;
+
+	img {
+		width: 25px;
+		height: 30px;
+		border: 0;
+		vertical-align: bottom;
+	}
+}

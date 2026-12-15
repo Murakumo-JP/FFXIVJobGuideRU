@@ -1,0 +1,13 @@
+@use "../Base/variables" as *;
+
+.job_tbody[data-type="PvPRoleActions"] tr > td.jobclass {
+	display: none;
+}
+
+@media (width > $mobile-max) {
+	.classification,
+	.cost,
+	.recast {
+		text-align: center !important;
+	}
+}

@@ -1,0 +1,51 @@
+{
+	"title": "Комбо",
+	"description": "Использование умений в определенной последовательности увеличивает наносимый урон и дает различные комбо бонусы.",
+	"sequenceLabel": "Последовательность комбо",
+	"effectLabel": "Эффект",
+	"combos": [
+		{
+			"layout": "samurai_01",
+			"steps": [
+				{"skill": "PVE Skill 29", "previous": "PVE Skill 01", "inline": true},
+				{"skill": "PVE Skill 02"},
+				{"skill": "PVE Skill 07"}
+			],
+			"effect": "Увеличивает наносимый урон, а также активирует Getsu и восполняет Kenki Gauge."
+		},
+		{
+			"layout": "samurai_02",
+			"steps": [
+				null,
+				{"skill": "PVE Skill 05"},
+				{"skill": "PVE Skill 10"}
+			],
+			"effect": "Уменьшает время применения и восстановления боевых навыков, дополнительно активирует Ka и восполняет Kenki Gauge."
+		},
+		{
+			"layout": "samurai_03",
+			"steps": [
+				null,
+				{"skill": "PVE Skill 12"}
+			],
+			"effect": "Значительно восполняет шкалу Kenki Gauge и активирует Setsu."
+		},
+		{
+			"layout": "samurai_04",
+			"steps": [
+				{"skill": "PVE Skill 26", "previous": "PVE Skill 06"},
+				{"skill": "PVE Skill 09"}
+			],
+			"effect": "Наносит урон по нескольким противникам и увеличивает наносимый урон, а также активирует Getsu и восполняет шкалу Kenki Gauge."
+		},
+		{
+			"layout": "samurai_05",
+			"steps": [
+				null,
+				{"skill": "PVE Skill 11"}
+			],
+			"effect": "Наносит урон по нескольким противникам и уменьшает время применения и восстановления боевых навыков, дополнительно активирует Ka и восполняет Kenki Gauge."
+		}
+	],
+	"note": "* Умения, указанные в скобках, используются перед изучением определенных пассивных умений."
+}

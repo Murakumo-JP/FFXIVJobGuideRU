@@ -1,0 +1,95 @@
+{
+	"title": "Шкала профессии",
+	"sections": [
+		{
+			"title": "Aetherflow Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "k7_yNXLMnM28HGbJ8EcFEW9RvQ.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения умения [Aetherflow], шкала [Aetherflow Gauge] отобразится на экране, показывая накопленные стаки Aetherflow.\n\nAetherflow может быть использовано для выполнения таких умений как [Lustrate] (изучается на 45 уровне) и [Excogitation] (изучается на 62 уровне).",
+					"spacing": 32
+				}
+			]
+		},
+		{
+			"title": "Faerie Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "l6m0_C1JWNm35jkGXPlZFg_2ac.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения умения [Aetherpact], шкала [Faerie Gauge] отобразится на экране, показывая собранный эфир феи ( [fae aether] ).\nFae aether собирается, когда персонаж использует Aetherflow для выполнения определенных умений, таких как [Lustrate] или [Excogitation] во время боя, когда фея призвана. Накопленный эфир феи (fae aether) можно использовать для выполнения Aetherpact.",
+					"spacing": 32
+				},
+				{
+					"type": "text",
+					"content": "После изучения умения [Summon Seraph], можно на время призвать Seraph, которая будет сражаться на стороне персонажа вместо Eos. Шкала Faerie Gauge будет показывать сколько времени осталось до того момента, когда она вернется."
+				},
+				{
+					"type": "image",
+					"src": "fIhufwDeYN4u9xBz398HYAwopI.png",
+					"width": 590,
+					"height": 200
+				}
+			]
+		},
+		{
+			"title": "Упрощенный режим",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "gallery",
+					"layout": "column03",
+					"rows": [
+						[
+							{
+								"header": true,
+								"span": 3,
+								"title": "Aetherflow Gauge"
+							}
+						],
+						[
+							{
+								"span": 3,
+								"src": "8cDdskUxw8R9h_lfXwBkQUcVLE.png",
+								"width": 290,
+								"height": 100
+							}
+						],
+						[
+							{
+								"header": true,
+								"span": 3,
+								"title": "Faerie Gauge"
+							}
+						],
+						[
+							{
+								"src": "QIKfALFt1hgwM9w-HozJDJCbG8.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Normal"
+							},
+							{
+								"src": "sDLYtoH20Nat6vcyuocDs_oyFc.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Продолжительность Aetherpact"
+							},
+							{
+								"src": "CpjoFFNzW7pBEgzNzsry4idnfA.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Продолжительность Seraph"
+							}
+						]
+					]
+				}
+			]
+		}
+	]
+}

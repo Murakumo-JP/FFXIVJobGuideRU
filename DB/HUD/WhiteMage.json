@@ -1,0 +1,55 @@
+{
+	"title": "Шкала профессии",
+	"sections": [
+		{
+			"title": "Healing Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "jwptpuW59YM3f5xFHPYR08qMCg.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения пассивного умения [Secret of the Lily], шкала лечения будет отображена на экране чтобы показать сколько [Lilies] накопил персонаж. Lilies появляются после определенного времени проведенного в бою. Затем они могут быть использованы на выполнения умений таких как [Afflatus Solace] (изучается на 52 уровне) и [Afflatus Rapture] (изучается на 76 уровне).",
+					"spacing": 32,
+					"layout": true
+				},
+				{
+					"type": "imageText",
+					"src": "XGVUBM4Mjd3eJ5fNjiPfrBw60g.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения пассивного умения [Transcendent Afflatus], потребление Lilies также будет напитывать [Blood Lily]. Blood Lily полностью расцветет после использования трех обычных Lilies, что позволит использовать [Afflatus Misery].",
+					"spacing": 32,
+					"layout": true
+				}
+			]
+		},
+		{
+			"title": "Упрощенный режим",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "gallery",
+					"rows": [
+						[
+							{
+								"header": true,
+								"src": "hy1QFG6dHUKdL1IYJWzaHa8Gmg.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Lilies"
+							},
+							{
+								"header": true,
+								"src": "k2Ag8uoD-I5rtzbhx3YVpWcv_A.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Blood Lily"
+							}
+						]
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,89 @@
+{
+	"title": "Шкала профессии",
+	"sections": [
+		{
+			"title": "Soul Gauge и Shroud Gauge",
+			"blocks": [
+				{
+					"type": "image",
+					"src": "3V8AfleV8GMMIXT1z9VqICwHms.png",
+					"width": 400,
+					"height": 200
+				},
+				{
+					"type": "text",
+					"content": "После изучения пассивного навыка [Soul Gauge], на экране появится шкала [Soul Gauge], показывающая количество накопленных [Souls].\nSouls накапливаются при использовании определенных боевых навыков и при победе над противниками, попавшими под действие эффекта [Death's Design] из умения [Shadow of Death]. Souls можно использовать для умений [Blood Stalk], [Grim Swathe] (изучается на 55 уровне) и [Gluttony] (изучается на 76 уровне).\n\nПосле изучения пассивного умения [Shroud Gauge], на экране появится индикатор [Shroud Gauge], показывающий количество накопленных персонажем [Shrouds].\nShrouds накапливаются при использовании определенных боевых навыков и могут быть использованы для выполнения умения [Enshroud]."
+				}
+			]
+		},
+		{
+			"title": "Death Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "TFAlyOL0A-u5wbH4xSIZCyp7TE.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения пассивного умения [Shroud Gauge], продолжительность умения [Enshrouded] и стаки [Lemure Shroud] будут отображаться на экране.\nСтаки [Lemure Shroud] можно использовать для нескольких умений, таких как [Void Reaping] и [Communio] (изучаются на 90 уровне).",
+					"spacing": 32
+				},
+				{
+					"type": "text",
+					"content": "После изучения пассивного умения [Enhanced Shroud], при использовании стаков [Lemure Shroud] будет получены стаки [Void Shroud]. Их можно использовать для выполнения нескольких умений, таких как [Lemure's Slice] и [Lemure's Scythe]."
+				},
+				{
+					"type": "image",
+					"src": "xsQrvAjPWZTRg7mvwTrwK5DFXA.png",
+					"width": 590,
+					"height": 200
+				}
+			]
+		},
+		{
+			"title": "Упрощенный режим",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "gallery",
+					"rows": [
+						[
+							{
+								"header": true,
+								"span": 2,
+								"title": "Soul Gauge и Shroud Gauge"
+							}
+						],
+						[
+							{
+								"src": "R6RpBZA_mtsNL_CsSw_ekt-qrM.png",
+								"width": 290,
+								"height": 100
+							},
+							null
+						],
+						[
+							{
+								"header": true,
+								"span": 2,
+								"title": "Death Gauge"
+							}
+						],
+						[
+							{
+								"src": "xzi1yleg6LE8pNblc_Qjwyj19M.png",
+								"width": 290,
+								"height": 100
+							},
+							{
+								"src": "tkpNcxUMgkVhofvLRjYnY7e0EM.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Void Shroud"
+							}
+						]
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,54 @@
+{
+	"title": "Комбо",
+	"description": "Использование умений в определенной последовательности увеличивает наносимый урон и дает различные комбо бонусы.",
+	"sequenceLabel": "Последовательность комбо",
+	"effectLabel": "Эффект",
+	"combos": [
+		{
+			"layout": "root_dancer",
+			"rows": [
+				{
+					"layout": "dancer_01",
+					"sequences": [
+						[
+							{"skill": "PVE Skill 01"},
+							{"skill": "PVE Skill 02"}
+						]
+					],
+					"effect": "Комбо для одиночной цели."
+				},
+				{
+					"layout": "dancer_02",
+					"sequences": [
+						[
+							{"skill": "PVE Skill 06"},
+							{"skill": "PVE Skill 10"}
+						],
+						[
+							{"skill": "PVE Skill 09"},
+							{"skill": "PVE Skill 11"}
+						]
+					],
+					"chances": [
+						"50%",
+						"50%"
+					],
+					"effect": [
+						"С вероятность 50% накладывает Flourishing Symmetry после использования Cascade или Windmill. Flourishing Symmetry позволяет использовать Reverse Cascade и Rising Windmill. С вероятность 50% накладывает Fourfold Feather после использования Reverse Cascade или Rising Windmill.",
+						"С вероятностью 50% накладывает Flourishing Flow после использования Fountain или Bladeshower. Flourishing Flow позволяет выполнить Fountainfall и Bloodshower. С вероятность 50% накладывает Fourfold Feather после использования Fountainfall или Bloodshower."
+					]
+				},
+				{
+					"layout": "dancer_01",
+					"sequences": [
+						[
+							{"skill": "PVE Skill 03"},
+							{"skill": "PVE Skill 07"}
+						]
+					],
+					"effect": "Поражает сразу нескольких противников."
+				}
+			]
+		}
+	]
+}

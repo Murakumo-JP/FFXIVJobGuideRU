@@ -1,0 +1,132 @@
+{
+	"title": "Шкала профессии",
+	"sections": [
+		{
+			"title": "Blood Gauge",
+			"blocks": [
+				{
+					"type": "text",
+					"content": "После изучения умения [Grit], на экране появится символ указывающий на то что персонаж находится под его эффектом. Grit увеличивает уровень угрозы персонажа, полученный с помощью других умений."
+				},
+				{
+					"type": "image",
+					"src": "PL53N1Q7xMAJ-TSUAI209q2vO0.png",
+					"width": 590,
+					"height": 128
+				},
+				{
+					"type": "text",
+					"content": "После изучение пассивного умения [Blackblood], символ использования Grit изменится, чтобы отображать на экране [Blood Gauge].\n\nBlood Gauge показывает уровень Blackblood темного рыцаря и её ресурс используется для умений [Bloodspiller] (изучается на 62 уровне) и [Quietus] (изучается на 64 уровне)."
+				},
+				{
+					"type": "image",
+					"src": "KTQC7uU17HK2gGtllianH7c6Bc.png",
+					"width": 400,
+					"height": 200
+				}
+			]
+		},
+		{
+			"title": "Darkside Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "7T3XMjgG1CnY1FX6fbl-oJre-Y.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения умения [Flood of Darkness], будет отображена дополнительная шкала, показывающая продолжительность [Darkside].\n\nDarkside увеличивает наносимый урон и его продолжительность может быть продлена использованием умений [Flood of Darkness] и [Edge of Darkness] (изучаются на 40 уровне).",
+					"spacing": 16,
+					"layout": true
+				},
+				{
+					"type": "imageText",
+					"src": "KzVLdZ6ZwSLQI9QaviWW9LxKMY.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения умения [The Blackest Night], индикатор показывающий эффект [Dark Arts] будет отображен на шкале Darkside Gauge. Dark Arts накладывается, когда барьер, созданный Blackest Night, поглотит максимум урона. Это позволяет использовать Flood of Darkness или Edge of Darkness без затрат MP.",
+					"spacing": 32,
+					"layout": true
+				},
+				{
+					"type": "text",
+					"content": "После изучения умения [Living Shadow], можно призвать тень, воплощающую темную сторону, которая будет сражаться рядом с персонажем. Индикатор продолжительности призыва будет отображен рядом с Darkside Gauge."
+				},
+				{
+					"type": "image",
+					"src": "NgEqCbuT7YZMRjk_I1eEgtCwnQ.png",
+					"width": 590,
+					"height": 200
+				}
+			]
+		},
+		{
+			"title": "Упрощенный режим",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "gallery",
+					"layout": "column03",
+					"rows": [
+						[
+							{
+								"header": true,
+								"span": 3,
+								"title": "Blood Gauge"
+							}
+						],
+						[
+							{
+								"style": "colmun03",
+								"src": "ZTxDPwYsAOcfzldXX4RVxyNqgk.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Grit (активно)"
+							},
+							null,
+							null
+						],
+						[
+							{
+								"span": 3,
+								"text": "Упрощенный режим не работает до получения пассивного умения [Blackblood] на 62 уровне."
+							}
+						],
+						[
+							{
+								"header": true,
+								"span": 3,
+								"title": "Darkside Gauge"
+							}
+						],
+						[
+							{
+								"header": true,
+								"style": "colmun03",
+								"src": "YCaMlmcbrU9yvR1tkGJt8oeGXY.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Darkside"
+							},
+							{
+								"header": true,
+								"style": "colmun03",
+								"src": "-pgKJM6Jo5Fj3rBNii6rDs7c_4.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Dark Arts"
+							},
+							{
+								"header": true,
+								"style": "colmun03",
+								"src": "gPlNnaC0j-myapUWtdyLR97jig.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Living Shadow"
+							}
+						]
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,50 @@
+{
+	"title": "Шкала профессии",
+	"sections": [
+		{
+			"title": "Oath Gauge",
+			"blocks": [
+				{
+					"type": "text",
+					"content": "После изучения умения [Iron Will], на экране появится символ указывающий на то, что персонаж находится под его эффектом. Iron Will увеличивает уровень угрозы персонажа, полученный с помощью других умений."
+				},
+				{
+					"type": "image",
+					"src": "7CubTw07gyzi5TXmVHjzejYGmw.png",
+					"width": 590,
+					"height": 128,
+					"alt": "Индикатор Iron Will"
+				},
+				{
+					"type": "text",
+					"content": "После изучения пассивного умения [Oath Mastery], символ использования Iron Will изменится, чтобы отображать на экране [Oath Gauge].\n\nШкала будет заполняться посредством применения авто атак и может использоваться для нескольких умений: [Sheltron] (изучается на 35 уровне), [Cover] (изучается на 45 уровне) и [Intervention] (изучается на 62 уровне)."
+				},
+				{
+					"type": "image",
+					"src": "W9JnpVtHtXJtcYOmFSMqiUA-d0.png",
+					"width": 290,
+					"height": 200,
+					"alt": "Шкала Oath Gauge после изучения Oath Mastery"
+				}
+			]
+		},
+		{
+			"title": "Упрощенный режим",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "image",
+					"src": "hL5wqhPwALYOoBR_wDEf5wu1vY.png",
+					"width": 290,
+					"height": 100,
+					"alt": "Oath Gauge в упрощённом режиме",
+					"caption": "Iron Will (активно)"
+				},
+				{
+					"type": "text",
+					"content": "Упрощенный режим не работает до получения пассивного умения [Oath Mastery] на 35 уровне."
+				}
+			]
+		}
+	]
+}

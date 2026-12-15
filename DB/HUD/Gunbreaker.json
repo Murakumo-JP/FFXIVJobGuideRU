@@ -1,0 +1,46 @@
+{
+	"title": "Шкала профессии",
+	"sections": [
+		{
+			"title": "Powder Gauge",
+			"blocks": [
+				{
+					"type": "text",
+					"content": "После изучения умения [Royal Guard], на экране появится символ указывающий на то, что персонаж находится под его эффектом. Royal Guard увеличивает уровень угрозы персонажа, полученный с помощью других умений."
+				},
+				{
+					"type": "image",
+					"src": "KRsqKnc7ujlwQuYYrd8ZM6GxFo.png",
+					"width": 590,
+					"height": 128
+				},
+				{
+					"type": "imageText",
+					"src": "YXsPIfV3tZYR0SmZ5jBfVq07dk.png",
+					"width": 290,
+					"height": 200,
+					"content": "\n\nПосле изучения пассивного умения [Cartridge Charge], индикатор использования Royal Guard будет дополнен шкалой [Powder Gauge].\n\nШкала Powder Gauge отображает количество Cartridges в ганблейде персонажа, которые пополняются при использовании комбо умений [Solid Barrel] и [Demon Slaughter] (изучается на 40 уровне). Cartridges могут быть использованы для [Burst Strike] (изучается на 30 уровне) и [Gnashing Fang] (изучается на 60 уровне).",
+					"spacing": 32,
+					"layout": true
+				}
+			]
+		},
+		{
+			"title": "Упрощенный режим",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "image",
+					"src": "fztNh8k74_dg41itWzSnoWv9HI.png",
+					"width": 290,
+					"height": 100,
+					"caption": "Royal Guard (активно)"
+				},
+				{
+					"type": "text",
+					"content": "Упрощенный режим не работает до получения пассивного умения [Cartridge Charge] на 30 уровне."
+				}
+			]
+		}
+	]
+}

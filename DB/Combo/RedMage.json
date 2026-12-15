@@ -1,0 +1,26 @@
+{
+	"title": "Комбо",
+	"description": "Использование умений в определенной последовательности увеличивает наносимый урон и дает различные комбо бонусы.",
+	"sequenceLabel": "Последовательность комбо",
+	"effectLabel": "Эффект",
+	"combos": [
+		{
+			"layout": "redmage_01",
+			"steps": [
+				{"skill": "PVE Skill 01", "alternate": "PVE Skill 37"},
+				{"skill": "PVE Skill 11", "alternate": "PVE Skill 38"},
+				{"skill": "PVE Skill 15", "alternate": "PVE Skill 39"}
+			],
+			"effect": "Умения улучшаются до более мощных версий при определенном запасе Black Mana and White Mana. Улучшенные версии накладывают Mana Stack."
+		},
+		{
+			"layout": "redmage_01",
+			"steps": [
+				{"skill": "PVE Skill 40"},
+				{"skill": "PVE Skill 41"},
+				{"skill": "PVE Skill 42"}
+			],
+			"effect": "Умения улучшаются до более мощных версий при определенном запасе Black Mana and White Mana. Улучшенные версии накладывают Mana Stack."
+		}
+	]
+}

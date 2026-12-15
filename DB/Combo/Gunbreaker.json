@@ -1,0 +1,66 @@
+{
+	"title": "Комбо",
+	"description": "Использование умений в определенной последовательности увеличивает наносимый урон и дает различные комбо бонусы.",
+	"sequenceLabel": "Последовательность комбо",
+	"effectLabel": "Эффект",
+	"combos": [
+		{
+			"layout": "gunbreaker_01",
+			"steps": [
+				{"skill": "PVE Skill 01"},
+				{"skill": "PVE Skill 03"},
+				{"skill": "PVE Skill 10"}
+			],
+			"effect": "Восстанавливает HP, а также накладывает на персонажа барьер, поглощающий урон, и добавляет Cartridge на шкалу Powder Gauge."
+		},
+		{
+			"layout": "gunbreaker_02",
+			"steps": [
+				{"skill": "PVE Skill 05"},
+				{"skill": "PVE Skill 13"}
+			],
+			"effect": "Наносит урон по нескольким противникам и добавляет Cartridge на шкалу Powder Gauge."
+		},
+		{
+			"layout": "root_gunbreaker",
+			"rows": [
+				{
+					"layout": "gunbreaker_03",
+					"steps": [
+						{"skill": "PVE Skill 18"},
+						{"skill": "PVE Skill 19"},
+						{"skill": "PVE Skill 20"}
+					],
+					"effect": ""
+				},
+				{
+					"layout": "gunbreaker_04",
+					"steps": [
+						null,
+						null,
+						null
+					]
+				},
+				{
+					"layout": "gunbreaker_05",
+					"steps": [
+						{"skill": "PVE Skill 25"},
+						{"skill": "PVE Skill 26"},
+						{"skill": "PVE Skill 27"}
+					],
+					"effect": ""
+				}
+			],
+			"effect": "Использует Cartridge для нанесения повышенного урона. После изучения умения Continuation, дополнительные умения могут быть использованы в этом комбо."
+		},
+		{
+			"layout": "gunbreaker_01",
+			"steps": [
+				{"skill": "PVE Skill 36"},
+				{"skill": "PVE Skill 37"},
+				{"skill": "PVE Skill 38"}
+			],
+			"effect": "Комбо с высоким уроном, поражающее сразу нескольких противников. Доступно после использования Bloodfest."
+		}
+	]
+}

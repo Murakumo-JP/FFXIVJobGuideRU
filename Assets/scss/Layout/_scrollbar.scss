@@ -1,0 +1,14 @@
+// Scrollbar
+::-webkit-scrollbar {
+	width: 15px;
+	height: 10px;
+	background-color: #1b1b1b;
+	border: 4px solid #1b1b1b;
+}
+
+::-webkit-scrollbar-thumb {
+	border: 4px solid transparent;
+	background-clip: padding-box;
+	background-color: var(--text-color);
+	border-radius: 15px;
+}

@@ -1,0 +1,104 @@
+// Job HUD
+.job_hud {
+	&_title {
+		font-size: 16px;
+		font-weight: 700;
+		margin: 0 10px 16px;
+	}
+
+	&_text {
+		margin: 0 10px 16px 10px;
+		font-size: 14px;
+		color: #585858;
+
+		.txt_red {
+			font-size: 14px;
+			font-weight: 400;
+			color: #b2122d !important;
+		}
+	}
+
+	&_layout {
+		&--pve,
+		&--pvp {
+			text-align: center;
+			margin: 0 auto 32px;
+
+			th {
+				padding: 0 20px;
+				font-weight: 400;
+			}
+
+			td {
+				padding: 6px 20px 16px;
+				font-size: 14px;
+				color: #585858;
+				vertical-align: top;
+			}
+
+			&.column03 {
+				th {
+					padding: 0 10px;
+				}
+
+				td {
+					padding: 6px 10px 16px;
+				}
+			}
+		}
+
+		&--pve_simple,
+		&--pvp_simple {
+			padding-top: 32px;
+			border-top: 1px solid #999;
+
+			&_caption {
+				font-size: 12px;
+				color: #585858;
+				text-align: center;
+				padding-top: 0;
+			}
+
+			&_title {
+				font-size: 14px;
+				color: #585858;
+				font-weight: 700;
+				text-align: left;
+				margin-bottom: 5px;
+			}
+
+			&_text {
+				margin-bottom: 16px;
+				font-size: 14px;
+				color: #585858;
+				text-align: left;
+			}
+
+			img {
+				display: block;
+				margin: 0 0 8px 0;
+			}
+		}
+
+		&--mb16,
+		&--mb32 {
+			display: flex;
+			align-items: center;
+			height: 1%;
+		}
+
+		&--mb16 {
+			margin: 0 0 16px 10px;
+		}
+
+		&--mb32 {
+			margin: 0 0 32px 10px;
+		}
+	}
+
+	&_image {
+		float: left;
+		margin-right: 20px;
+		display: block;
+	}
+}

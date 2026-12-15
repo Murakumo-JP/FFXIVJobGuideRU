@@ -1,0 +1,34 @@
+{
+	"title": "Комбо",
+	"description": "Использование умений в определенной последовательности увеличивает наносимый урон и дает различные комбо бонусы.",
+	"sequenceLabel": "Последовательность комбо",
+	"effectLabel": "Эффект",
+	"combos": [
+		{
+			"layout": "warrior_01",
+			"steps": [
+				{"skill": "PVE Skill 01"},
+				{"skill": "PVE Skill 02"},
+				{"skill": "PVE Skill 08"}
+			],
+			"effect": "Восстанавливает HP и восполняет Beast Gauge."
+		},
+		{
+			"layout": "warrior_02",
+			"steps": [
+				null,
+				null,
+				{"skill": "PVE Skill 15"}
+			],
+			"effect": "Увеличивает наносимый урон и восполняет Beast Gauge."
+		},
+		{
+			"layout": "warrior_03",
+			"steps": [
+				{"skill": "PVE Skill 04"},
+				{"skill": "PVE Skill 12"}
+			],
+			"effect": "Атака по нескольким противникам также увеличивает наносимый урон и восполняет Beast Gauge."
+		}
+	]
+}

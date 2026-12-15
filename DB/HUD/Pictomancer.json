@@ -1,0 +1,150 @@
+{
+	"title": "Job Gauge",
+	"sections": [
+		{
+			"title": "Canvases",
+			"blocks": [
+				{
+					"type": "image",
+					"src": "XMeNEhDtpM3UQaG0F9r0z8oKFg.png",
+					"width": 400,
+					"height": 200,
+					"header": false
+				},
+				{
+					"type": "text",
+					"content": "Пиктомансер предпочитает кисть посоху, рисуя свои фантазии на холсте и воплощая их в жизнь с помощью магии. Используя the [Creature Canvas], the [Weapon Canvas] и the [Landscape Canvas], можно добиться самых разных эффектов."
+				}
+			]
+		},
+		{
+			"title": "Creature Canvas",
+			"blocks": [
+				{
+					"type": "image",
+					"src": "CpqIT00nFL6BkyLCjvelzxmM1k.png",
+					"width": 590,
+					"height": 200,
+					"header": false
+				},
+				{
+					"type": "text",
+					"content": "[Creature Motifs] нарисованые на [Creature Canvas] могут быть воплощены в жизнь с помощью [Living Muse], одновременно давая изображение воплощенного мотива. [Depiction of Pom] и [Depiction of Wings] создает [Moogle Portrait], позволяющий использовать [Mog of the Ages]."
+				},
+				{
+					"type": "image",
+					"src": "YMQFQpy5A9ob3VKtCMcF6460Fg.png",
+					"width": 590,
+					"height": 200,
+					"header": false
+				},
+				{
+					"type": "text",
+					"content": "Последовательное использование [Creature Motif] и [Living Muse], чтобы собрать [Depiction of Pom], [Depiction of Wings], [Depiction of Claw] и [Depiction of Fangs], создает [Madeen Portrait], позволяя использовать [Retribution of the Madeen]."
+				}
+			]
+		},
+		{
+			"title": "Weapon Canvas / Landscape Canvas",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "2pdasCH6FiLvqjc84EN0zhkdGA.png",
+					"width": 290,
+					"height": 200,
+					"content": "[Weapon Motifs] нарисованые на [Weapon Canvas] могут быть воплощены в жизнь с помощью [Steel Muse]. Если на холсте нарисован молот ( [hammer] ), можно использовать [Striking Muse], что позволит выполнить [Hammer Stamp].\n\n[Landscape Motifs] нарисованы на [Landscape Canvas] и могут быть воплощены в жизнь с помощью [Scenic Muse]. Если на полотне нарисовано звездное небо ( [starry sky] ), можно использовать [Starry Muse], увеличивающую урон, наносимый персонажем и сопартийцами.",
+					"spacing": 32,
+					"style": "text_right"
+				}
+			]
+		},
+		{
+			"title": "Palette Gauge",
+			"blocks": [
+				{
+					"type": "image",
+					"src": "WbC0bZlJPLkuGOhM7v0na3VH9M.png",
+					"width": 590,
+					"height": 200,
+					"header": false
+				},
+				{
+					"type": "text",
+					"content": "[Palette Gauge] и [White Paint] накапливаются при выполнении определенных эфирных (aetherhue) заклинаний. Когда палитра достаточно насыщена эфиром, можно израсходовать часть шкалы [Palette Gauge], чтобы использовать [Subtractive Palette], которое временно изменит свойства эфирных заклинаний, значительно усилив их. Кроме того, [White Paint] может быть потрачена на использование заклинания [Holy in White].\n\nПосле получения пасивного умения 90 уровня [Enhanced Palette] использование [Subtractive Palette] даст [Monochrome Tones], которые преобразуют одну каплю [White Paint] в [Black Paint], позволяя использовать [Comet in Black].\n\nШкала Palette Gauge: накапливается при использовании [Water in Blue] или [Water II in Blue].\nWhite Paint: получается при использовании [Water in Blue], [Thunder in Magenta], [Water II in Blue] или [Thunder II in Magenta].\nBlack Paint: получается из стаков [White Paint] под действием эффекта [Monochrome Tones]."
+				}
+			]
+		},
+		{
+			"title": "Упрощенный режим",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "gallery",
+					"layout": "pictomancer",
+					"rows": [
+						[
+							{
+								"header": true,
+								"span": 2,
+								"title": "Canvases"
+							}
+						],
+						[
+							{
+								"src": "085rAbsIuPNr0QOMpbPr1Yod1o.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Creature Canvas / Weapon Canvas / Landscape Canvas"
+							},
+							null
+						],
+						[
+							{
+								"src": "Et_8vQj-eqJyJWR47DhlKI0u0w.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Moogle Portrait"
+							},
+							{
+								"src": "_yUQ1TJWB7J00FV3WwDAsyGdSM.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Madeen Portrait"
+							}
+						],
+						[
+							{
+								"header": true,
+								"span": 2,
+								"title": "Palette Gauge"
+							}
+						],
+						[
+							{
+								"src": "6dRUltVuy55iy6u02Fk_vHX58I.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Normal"
+							},
+							null
+						],
+						[
+							{
+								"src": "9CNiT9qrs11R05OnnCC63ncadM.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Subtractive Palette"
+							},
+							{
+								"src": "KXPuoaVRqWOQO5Ysr9nCeE0tlA.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Subtractive Palette (Black Paint)"
+							}
+						]
+					]
+				}
+			]
+		}
+	]
+}

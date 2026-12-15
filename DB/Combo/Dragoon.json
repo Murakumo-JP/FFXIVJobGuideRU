@@ -1,0 +1,46 @@
+{
+	"title": "Комбо",
+	"description": "Использование умений в определенной последовательности увеличивает наносимый урон и дает различные комбо бонусы.",
+	"sequenceLabel": "Последовательность комбо",
+	"effectLabel": "Эффект",
+	"combos": [
+		{
+			"layout": "dragoon_04",
+			"start": [
+				{"skill": "PVE Skill 01"},
+				{"skill": "PVE Skill 24", "caption": "* Draconian Fire Active", "breakBeforeCaption": true}
+			],
+			"branches": [
+				{
+					"steps": [
+						{"skill": "PVE Skill 31", "previous": "PVE Skill 02"},
+						{"skill": "PVE Skill 27", "previous": "PVE Skill 06"},
+						{"skill": "PVE Skill 15"}
+					],
+					"effect": "При достижении 86 уровня Full Thrust улучшается до Heavens' Thrust, а при достижении 96 уровня Vorpal Thrust улучшается до Lance Barrage, что еще больше увеличивает урон от комбо.\n* True Thrust улучшается до Raiden Thrust под действием эффекта Draconian Fire."
+				},
+				{
+					"steps": [
+						{"skill": "PVE Skill 32", "previous": "PVE Skill 05"},
+						{"skill": "PVE Skill 28", "previous": "PVE Skill 12"},
+						{"skill": "PVE Skill 16"}
+					],
+					"effect": "Базовое комбо, увеличивающее наносимый урон. При достижении 86 уровня Chaos Thrust улучшается до Chaotic Spring, а при достижении 96 уровня Disembowel улучшается до Spiral Blow, что еще больше увеличивает урон комбо.\n* True Thrust улучшается до Raiden Thrust под действием эффекта Draconian Fire."
+				}
+			],
+			"end": [
+				{"skill": "PVE Skill 19"}
+			]
+		},
+		{
+			"layout": "dragoon_03",
+			"steps": [
+				{"skill": "PVE Skill 10"},
+				{"skill": "PVE Skill 18"},
+				{"skill": "PVE Skill 22"}
+			],
+			"effect": "Поражает сразу нескольких противников, увеличивая наносимый урон. Накладывает эффект Draconian Fire."
+		}
+	],
+	"note": "* В скобках указано умение до изучения соответствующего пассивного умения."
+}

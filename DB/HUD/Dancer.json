@@ -1,0 +1,109 @@
+{
+	"title": "Job Gauge",
+	"sections": [
+		{
+			"title": "Step Gauge",
+			"blocks": [
+				{
+					"type": "text",
+					"content": "После изучения умения [Standard Step], шкала [Step Gauge] появится на экране. Исполнение Standard Step изменит внешний вид шкалы Step Gauge и заставит персонажа начать танцевать. Следите за значками и используйте шаги в правильном порядке, заканчивая умением [Standard Finish], которое увеличит урон персонажа, а так же урон сопартийца, на которого наложен эффект [Dance Partner]."
+				},
+				{
+					"type": "image",
+					"src": "Q4vOFy_wj5wt0tTLBizOGv18-4.png",
+					"width": 590,
+					"height": 128,
+					"header": false
+				},
+				{
+					"type": "text",
+					"content": "Исполнение [Technical Step] покажет 4 значка на Step Gauge. Использование умения в правильном порядке с исполнением в конце [Technical Finish] увеличит наносимый урон персонажем и ближайшими сопартийцами."
+				},
+				{
+					"type": "image",
+					"src": "4_1nE8BxxU9H_i-cDDU3kS3JEk.png",
+					"width": 290,
+					"height": 200,
+					"header": false
+				}
+			]
+		},
+		{
+			"title": "Fourfold Feathers и Esprit Gauge",
+			"blocks": [
+				{
+					"type": "imageText",
+					"src": "HnN6uQHAhVtKNTgyj4H_TPUdkE.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения пассивного умения [Fourfold Fantasy], персонаж получите возможность собирать [Fourfold Feathers] после использования некоторых боевых навыков, такие как [Reverse Cascade] и [Rising Windmill]. Fourfold Feathers могут использоваться для умений [Fan Dance] (изучается на 30 уровне) и [Fan Dance II] (изучается на 50 уровне).",
+					"spacing": 16
+				},
+				{
+					"type": "imageText",
+					"src": "Cl3YLbG3k-oLWtVg1vI9YscKd8.png",
+					"width": 290,
+					"height": 200,
+					"content": "После изучения пассивного умения [Esprit], шкала [Esprit Gauge] появится на экране.\n\nЭффект Esprit будет накладываться на персонажа и партнера по танцу после исполнения [Standard Finish] или на всю группу после исполнения [Technical Finish]. Когда персонажи под эффектом будут использовать боевые навыки и заклинания, это пополнит шкалу Esprit Gauge. Ресурс шкалы может расходоваться на боевой навык [Saber Dance].",
+					"spacing": 32
+				}
+			]
+		},
+		{
+			"title": "Упрощенный режим",
+			"simple": true,
+			"blocks": [
+				{
+					"type": "gallery",
+					"layout": "dancer",
+					"rows": [
+						[
+							{
+								"header": true,
+								"span": 2,
+								"title": "Step Gauge"
+							}
+						],
+						[
+							{
+								"src": "lR2_mZ1Lv3XS_HcgdbrDk69dE8.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Standard Step"
+							},
+							{
+								"src": "6VDBotMC28RxUFCs3ZQXztVOzQ.png",
+								"width": 290,
+								"height": 100,
+								"caption": "Technical Step"
+							}
+						],
+						[
+							{
+								"header": true,
+								"title": "Fourfold Feathers"
+							},
+							{
+								"header": true,
+								"title": "Fourfold Feathers и Esprit Gauge"
+							}
+						],
+						[
+							{
+								"src": "6L150FIk2Y99ZNjMkWBBrkLnVs.png",
+								"width": 290,
+								"height": 100,
+								"caption": ""
+							},
+							{
+								"src": "oOv709RAUY_-YOXddZOUu5npSo.png",
+								"width": 290,
+								"height": 100
+							}
+						]
+					]
+				}
+			]
+		}
+	]
+}

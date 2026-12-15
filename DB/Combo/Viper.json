@@ -1,0 +1,112 @@
+{
+	"title": "Combos",
+	"description": "Использование умений в определенной последовательности увеличивает наносимый урон и дает различные комбо бонусы.",
+	"sequenceLabel": "Последовательность комбо",
+	"effectLabel": "Эффект",
+	"combos": [
+		{
+			"layout": "viper",
+			"rows": [
+				{
+					"layout": "viper_inner_01",
+					"steps": [
+						{"skill": "PVE Skill 01"},
+						{"skill": "PVE Skill 02"},
+						{"skill": "PVE Skill 07"}
+					]
+				},
+				{
+					"layout": "viper_inner_02",
+					"steps": [
+						null,
+						null,
+						{"skill": "PVE Skill 08"}
+					]
+				},
+				{
+					"layout": "viper_inner_01",
+					"steps": [
+						{"skill": "PVE Skill 03"},
+						{"skill": "PVE Skill 05"},
+						{"skill": "PVE Skill 09"}
+					]
+				},
+				{
+					"layout": "viper_inner_04",
+					"steps": [
+						null,
+						null,
+						{"skill": "PVE Skill 10"}
+					]
+				}
+			],
+			"effect": "Применение комбо на одну цель увеличивая шкалу Serpent Offerings Gauge. Сопутствующие эффекты этих комбо умений включают в себя Noxious Gnash, увеличивающий получаемый целью урон; Hunter's Instinct, увеличивающий наносимый урон; и Swiftscaled, уменьшающий задержку между авто атаками. Завершение третьего шага этих комбо позволяет использовать Death Rattle, независимо от используемого комбо пути."
+		},
+		{
+			"layout": "viper",
+			"rows": [
+				{
+					"layout": "viper_inner_01",
+					"steps": [
+						{"skill": "PVE Skill 06"},
+						{"skill": "PVE Skill 13"},
+						{"skill": "PVE Skill 15"}
+					]
+				},
+				{
+					"layout": "viper_inner_05",
+					"steps": [
+						{"skill": "PVE Skill 11"},
+						{"skill": "PVE Skill 14"},
+						{"skill": "PVE Skill 16"}
+					]
+				}
+			],
+			"effect": "Поражает нескольких противников, увеличивая шкалу Serpent Offerings Gauge. Сопутствующие эффекты этих комбо умений включают в себя Noxious Gnash, увеличивающий получаемый целью урон; Hunter's Instinct, увеличивающий наносимый урон; и Swiftscaled, уменьшающий задержку между авто атаками. Завершение третьего шага этих комбо позволяет использовать Last Lash, независимо от используемого комбо пути."
+		},
+		{
+			"layout": "viper",
+			"rows": [
+				{
+					"layout": "viper_inner_06",
+					"steps": [
+						{"skill": "PVE Skill 20"},
+						{"skill": "PVE Skill 21"},
+						{"skill": "PVE Skill 22"}
+					]
+				},
+				{
+					"layout": "viper_inner_07",
+					"steps": [
+						null,
+						{"skill": "PVE Skill 22"},
+						{"skill": "PVE Skill 21"}
+					]
+				}
+			],
+			"effect": "Комбо в одну цель, дающее стак Rattling Coil и увеличивающее шкалу Serpent Offerings Gauge. Сопутствующие эффекты этих комбо умений включают в себя Noxious Gnash, увеличивающий получаемый целью урон; Hunter's Instinct, увеличивающий наносимый урон; и Swiftscaled, уменьшающий задержку между авто атаками. За Hunter's Coil и Swiftskin's Coil может последовать Twinfang Bite или Twinblood Bite."
+		},
+		{
+			"layout": "viper",
+			"rows": [
+				{
+					"layout": "viper_inner_06",
+					"steps": [
+						{"skill": "PVE Skill 23"},
+						{"skill": "PVE Skill 24"},
+						{"skill": "PVE Skill 25"}
+					]
+				},
+				{
+					"layout": "viper_inner_07",
+					"steps": [
+						null,
+						{"skill": "PVE Skill 25"},
+						{"skill": "PVE Skill 24"}
+					]
+				}
+			],
+			"effect": "Поражает нескольких противников и дает стак Rattling Coil, а также увеличивает шкалу Serpent Offerings Gauge. Сопутствующие эффекты этих комбо умений включают в себя Noxious Gnash, увеличивающий получаемый целью урон; Hunter's Instinct, увеличивающий наносимый персонажем урон; и Swiftscaled, уменьшающий задержку между авто атаками. За Hunter's Den и Swiftskin's Den может последовать Twinfang Thresh или Twinblood Thresh."
+		}
+	]
+}
