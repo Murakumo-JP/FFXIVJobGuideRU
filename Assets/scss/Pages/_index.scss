@@ -1,5 +1,5 @@
-@use "image" as *;
-@use "variables" as *;
+@use "../Base/image" as *;
+@use "../Base/variables" as *;
 
 .main_content {
 	width: auto;
@@ -26,7 +26,7 @@
 	}
 
 	&_alignment {
-		width: min-content;
+		width: 522px;
 		height: 500px;
 		display: grid;
 		grid-template-rows: 200px 250px 50px;
@@ -55,7 +55,6 @@
 		padding: 10px;
 		box-sizing: border-box;
 		position: relative;
-		width: 522px;
 		p {
 			font-size: 14px;
 			color: #f5f5f5;

@@ -1,0 +1,42 @@
+// Search Component
+.search {
+	background: var(--tank-color);
+	margin: 5px;
+	border-radius: 5px;
+	color: white;
+	font-size: 12px;
+
+	a {
+		line-height: 32px;
+		padding: 0 10px;
+	}
+
+	#searchInput {
+		width: 270px;
+		border: 0;
+		background: var(--tank-AltColor);
+		height: 25px;
+		color: white;
+		border-radius: 10px;
+		padding: 0 15px;
+	}
+}
+
+.job_bst_color {
+	.search {
+		background: var(--bst_color-color);
+		#searchInput {
+			background: var(--bst_color-AltColor);
+		}
+	}
+}
+
+input {
+	&::-moz-placeholder {
+		color: white;
+	}
+
+	&::placeholder {
+		color: white;
+	}
+}

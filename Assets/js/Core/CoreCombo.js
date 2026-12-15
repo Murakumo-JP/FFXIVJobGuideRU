@@ -1,6 +1,6 @@
 async function loadCombos(container, registry) {
 	try {
-		const data = await loadJSON(`${dbUrl(CONFIG.DB.COMBO, container.dataset.combo)}?v=${CONFIG.VERSION.DB}&format=2`);
+		const data = await loadJSON(`${JOB.files.combo}?v=${CONFIG.VERSION.DB}&format=2`);
 		const content = document.createDocumentFragment();
 		content.append(comboElement("h2", "job_title", data.title), comboElement("p", "job_combo_text", data.description));
 

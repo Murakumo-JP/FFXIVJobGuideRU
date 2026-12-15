@@ -1,10 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
+	if (!JOB?.files.hud) return;
 	for (const container of document.querySelectorAll("[data-hud]")) loadHUD(container);
 });
 
 async function loadHUD(container) {
 	try {
-		const data = await loadJSON(`${dbUrl(CONFIG.DB.HUD, container.dataset.hud)}?v=${CONFIG.VERSION.DB}`);
+		const data = await loadJSON(`${JOB.files.hud}?v=${CONFIG.VERSION.DB}`);
 		const content = document.createDocumentFragment();
 		content.append(hudElement("h2", "job_title", data.title));
 

@@ -1,0 +1,43 @@
+@use "../Base/image" as *;
+
+// Utility Classes
+.clearfix {
+	&:after {
+		content: ".";
+		display: block;
+		visibility: hidden;
+		height: 0.1px;
+		font-size: 0.1em;
+		line-height: 0;
+		clear: both;
+	}
+}
+
+img {
+	border: 0;
+	vertical-align: bottom;
+}
+
+.skill_update td {
+	background: #f0e4c5;
+}
+
+.skill_new td {
+	background: #f0dddd;
+}
+
+.menu_update {
+	&:after {
+		content: "";
+		background: url($skill-update) no-repeat 0 0 !important;
+		top: -4px !important;
+	}
+}
+
+.menu_new {
+	&:after {
+		content: "";
+		background: url($skill-new) no-repeat 0 0 !important;
+		top: -4px !important;
+	}
+}

@@ -9,10 +9,11 @@ const CONFIG = {
 	},
 	DB: {
 		ROOT: "/DB",
-		MENU: "Menu.json",
-		SKILL_MENU: "SkillMenu.json",
+		SKILLS: "Skills",
+		MENU: "Menu/Menu.json",
+		SKILL_MENU: "Menu/SkillMenu.json",
 		CHANGELOG: "changelog.json",
-		ROLE_ACTIONS: "RoleActions.json",
+		ROLE_ACTIONS: "Skills/RoleActions.json",
 		COMBO: "Combo",
 		HUD: "HUD",
 	},
@@ -49,3 +50,6 @@ function getIconUrl(iconPath) {
 	if (iconPath.startsWith("/") || /^https?:\/\//i.test(iconPath)) return iconPath;
 	return cdnUrl(CONFIG.CDN.ICONS, iconPath);
 }
+
+// Общие настройки и функции доступны классическим скриптам Core и DEVTools.
+Object.assign(globalThis, {CONFIG, dbUrl, cdnUrl, getIconUrl});

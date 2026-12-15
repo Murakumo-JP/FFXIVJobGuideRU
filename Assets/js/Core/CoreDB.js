@@ -1,52 +1,3 @@
-const ROLE_ACTIONS = dbUrl(CONFIG.DB.ROLE_ACTIONS);
-const CRAFT_FILES = [dbUrl("Craft.json")];
-const GATHERING_FILES = [dbUrl("Gathering.json")];
-
-const JOB_DB_FILES = {
-	PLD: [dbUrl("Tank/Paladin.json"), ROLE_ACTIONS],
-	WAR: [dbUrl("Tank/Warrior.json"), ROLE_ACTIONS],
-	DRK: [dbUrl("Tank/DarkKnight.json"), ROLE_ACTIONS],
-	GNB: [dbUrl("Tank/Gunbreaker.json"), ROLE_ACTIONS],
-
-	WHM: [dbUrl("Healer/WhiteMage.json"), ROLE_ACTIONS],
-	SCH: [dbUrl("Healer/Scholar.json"), ROLE_ACTIONS],
-	AST: [dbUrl("Healer/Astrologian.json"), ROLE_ACTIONS],
-	SGE: [dbUrl("Healer/Sage.json"), ROLE_ACTIONS],
-
-	MNK: [dbUrl("MeleeDPS/Monk.json"), ROLE_ACTIONS],
-	DRG: [dbUrl("MeleeDPS/Dragoon.json"), ROLE_ACTIONS],
-	NIN: [dbUrl("MeleeDPS/Ninja.json"), ROLE_ACTIONS],
-	SAM: [dbUrl("MeleeDPS/Samurai.json"), ROLE_ACTIONS],
-	RPR: [dbUrl("MeleeDPS/Reaper.json"), ROLE_ACTIONS],
-	VPR: [dbUrl("MeleeDPS/Viper.json"), ROLE_ACTIONS],
-
-	BRD: [dbUrl("PhysicalDPS/Bard.json"), ROLE_ACTIONS],
-	MCH: [dbUrl("PhysicalDPS/Machinist.json"), ROLE_ACTIONS],
-	DNC: [dbUrl("PhysicalDPS/Dancer.json"), ROLE_ACTIONS],
-
-	BLM: [dbUrl("MagicalDPS/BlackMage.json"), ROLE_ACTIONS],
-	SMN: [dbUrl("MagicalDPS/Summoner.json"), ROLE_ACTIONS],
-	RDM: [dbUrl("MagicalDPS/RedMage.json"), ROLE_ACTIONS],
-	PCT: [dbUrl("MagicalDPS/Pictomancer.json"), ROLE_ACTIONS],
-
-	BLU: [dbUrl("LimitedJob/BlueMage.json"), ROLE_ACTIONS],
-	BST: [dbUrl("LimitedJob/Beastmaster.json")],
-
-	ALC: CRAFT_FILES,
-	ARM: CRAFT_FILES,
-	BSM: CRAFT_FILES,
-	CRP: CRAFT_FILES,
-	CUL: CRAFT_FILES,
-	GSM: CRAFT_FILES,
-	LTW: CRAFT_FILES,
-	WVR: CRAFT_FILES,
-
-	BTN: GATHERING_FILES,
-	MIN: GATHERING_FILES,
-
-	FSH: [dbUrl("Fisher.json")],
-};
-
 const SKILL_RENDERERS = {
 	"db-skill": renderSkill,
 	"db-skill-passive": renderSkill,
@@ -132,7 +83,7 @@ async function initJobPage(files, job) {
 	const db = await loadDatabase(files, CONFIG.VERSION.DB);
 	const registry = renderRows(db);
 	const combo = document.querySelector("[data-combo]");
-	if (combo && typeof loadCombos === "function") loadCombos(combo, registry);
+	if (combo && JOB.files.combo && typeof loadCombos === "function") loadCombos(combo, registry);
 
 	for (const el of document.querySelectorAll("[db-value]")) {
 		const value = getDatabaseValue(el.getAttribute("db-value"), db);
@@ -153,8 +104,9 @@ async function initJobPage(files, job) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-	const job = document.body.id;
-	if (JOB_DB_FILES[job]) initJobPage(JOB_DB_FILES[job], job);
+	if (!JOB) return;
+	const {skills, roleActions} = JOB.files;
+	initJobPage(roleActions ? [skills, roleActions] : [skills], JOB.code);
 });
 
 function renderCost(cost) {

@@ -1,5 +1,5 @@
-@use "image" as *;
-@use "variables" as *;
+@use "../Base/image" as *;
+@use "../Base/variables" as *;
 
 .job_combo {
 	&_text {

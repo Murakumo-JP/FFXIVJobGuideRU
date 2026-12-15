@@ -1,3 +1,5 @@
+import "../main.js";
+
 document.addEventListener("DOMContentLoaded", () => {
 	const mainContent = document.querySelector(".main_content");
 	if (!mainContent) return;

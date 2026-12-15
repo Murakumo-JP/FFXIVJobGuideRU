@@ -1,5 +1,5 @@
-@use "variables" as *;
-@use "mixins" as *;
+@use "../Base/variables" as *;
+@use "../Base/mixins" as *;
 
 $menu-height: 48px;
 $menu-width: 540px;

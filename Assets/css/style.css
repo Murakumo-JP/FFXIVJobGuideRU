@@ -225,9 +225,7 @@
   position: relative;
 }
 .main_header_alignment {
-  width: -webkit-min-content;
-  width: -moz-min-content;
-  width: min-content;
+  width: 522px;
   height: 500px;
   display: grid;
   grid-template-rows: 200px 250px 50px;
@@ -259,7 +257,6 @@
   -webkit-box-sizing: border-box;
           box-sizing: border-box;
   position: relative;
-  width: 522px;
 }
 .main_header_text p {
   font-size: 14px;

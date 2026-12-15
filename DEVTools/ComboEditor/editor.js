@@ -1,7 +1,7 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-const jobs = ["PLD", "WAR", "DRK", "GNB", "MNK", "DRG", "NIN", "SAM", "RPR", "VPR", "MCH", "DNC", "RDM"];
+const jobs = Object.keys(JOBS).filter(code => JOBS[code].combo);
 const drafts = new Map();
 let state;
 let chooseSkill;
@@ -364,7 +364,7 @@ function draw() {
 		field(fields, "Правая колонка", data, "effectLabel");
 	}
 	field(fields, "Примечание", data, "note", true);
-	$("filename").textContent = dbUrl(CONFIG.DB.COMBO, state.file);
+	$("filename").textContent = getJob(state.job).files.combo;
 	refresh();
 }
 
@@ -378,7 +378,7 @@ function preview() {
 		}
 	}
 	const target = $("preview");
-	target.className = JOB_DB_FILES[state.job][0].includes("/Tank/") ? "job_tank" : "job_dps";
+	target.className = JOBS[state.job].role === "Tank" ? "job_tank" : "job_dps";
 	target.replaceChildren(comboElement("h2", "job_title", data.title), comboElement("p", "job_combo_text", data.description));
 	if (data.forms) {
 		target.append(comboElement("h3", "job_hud_title", data.subtitle), renderForms(data, registry));
@@ -417,10 +417,11 @@ function refresh() {
 }
 
 async function loadJob(job) {
-	const file = JOB_DB_FILES[job][0].split("/").pop();
+	const {name, files} = getJob(job);
+	const file = name + ".json";
 	const [db, original, html] = await Promise.all([
-		loadJSON(JOB_DB_FILES[job][0]),
-		loadJSON(dbUrl(CONFIG.DB.COMBO, file)),
+		loadJSON(files.skills),
+		loadJSON(files.combo),
 		fetch("/Page/" + job + ".html").then(response => {
 			if (!response.ok) throw new Error("HTTP " + response.status);
 			return response.text();
@@ -478,7 +479,7 @@ function showJSON(show) {
 
 function initEditor() {
 	for (const job of jobs) {
-		const name = JOB_DB_FILES[job][0].split("/").pop().replace(".json", "").replace(/([a-z])([A-Z])/g, "$1 $2");
+		const name = JOBS[job].name.replace(/([a-z])([A-Z])/g, "$1 $2");
 		$("job").append(new Option(job + " · " + name, job));
 	}
 	$("job").onchange = switchJob;

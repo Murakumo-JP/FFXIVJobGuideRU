@@ -1,0 +1,97 @@
+@use "../Base/image" as *;
+
+// Navigation Floating
+.nav_floating {
+	&_icon {
+		display: block;
+		background: url($svg-dots-vertical) no-repeat 0 0;
+		border-radius: 50%;
+		width: 32px;
+		height: 32px;
+		float: right;
+		cursor: pointer;
+		margin-left: 4px;
+		line-height: 1;
+		transition: all 0.4s;
+		z-index: 15;
+
+		&.fixed {
+			position: fixed;
+			top: 70px;
+			right: 25px;
+		}
+	}
+
+	&_list {
+		background: #e5e3d3;
+		width: auto;
+		max-width: 560px;
+		border-radius: 4px;
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+		padding: 16px 0 16px 16px;
+		box-sizing: border-box;
+		position: relative;
+		z-index: 11;
+		display: none;
+		float: right;
+
+		&.fixed {
+			position: fixed;
+			top: 70px;
+			right: 65px;
+		}
+
+		ul {
+			width: 240px;
+			margin-bottom: 16px;
+
+			li {
+				width: 48px;
+				height: 48px;
+				float: left;
+				position: relative;
+			}
+		}
+
+		&_wrapper {
+			overflow: overlay;
+			position: relative;
+			height: 100%;
+			max-height: 750px;
+			padding-right: 16px;
+
+			&::-webkit-scrollbar {
+				width: 6px;
+				height: 10px;
+				background-color: transparent;
+				border: transparent;
+			}
+
+			&::-webkit-scrollbar-thum {
+				border: 2px solid transparent;
+				background-clip: padding-box;
+				background-color: var(--color-set-1);
+			}
+		}
+	}
+}
+
+// JS Tab Content
+.js-tab-content {
+	visibility: hidden;
+	opacity: 0;
+	display: none;
+
+	&.active {
+		visibility: visible;
+		opacity: 1;
+		display: block;
+	}
+}
+
+.eorzeadb_link {
+	display: inline-block;
+	font-size: 14px;
+	color: #fff;
+	font-weight: 700;
+}

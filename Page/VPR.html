@@ -306,9 +306,9 @@
 						</table>
 					</div>
 					<!-- Content Wrapper -->
-					<div class="job_content_wrapper" id="anchor_pve_combo" data-combo="Viper.json"></div>
+					<div class="job_content_wrapper" id="anchor_pve_combo" data-combo></div>
 					<!-- Content Wrapper -->
-					<div class="job_content_wrapper" id="anchor_hud" data-hud="Viper.json"></div>
+					<div class="job_content_wrapper" id="anchor_hud" data-hud></div>
 					<!-- END -->
 				</div>
 				<!-- PVP -->
@@ -543,11 +543,11 @@
 			<img class="icon" src="/Assets/images/svg/search.svg" />
 		</div>
 		<!--- Script --->
-		<script type="text/javascript" src="/Assets/js/config.js"></script>
-		<script type="text/javascript" src="/Assets/js/main.js?v2"></script>
-		<script type="text/javascript" src="/Assets/js/CoreDB.js?v7"></script>
-		<script type="text/javascript" src="/Assets/js/CoreCombo.js?v4"></script>
-		<script type="text/javascript" src="/Assets/js/CoreHUD.js?v3"></script>
+		<script type="module" src="/Assets/js/main.js"></script>
+		<script defer src="/Assets/js/Core/CoreJob.js"></script>
+		<script defer src="/Assets/js/Core/CoreDB.js"></script>
+		<script defer src="/Assets/js/Core/CoreCombo.js"></script>
+		<script defer src="/Assets/js/Core/CoreHUD.js"></script>
 		<script src="https://lds-img.finalfantasyxiv.com/pc/global/js/eorzeadb/loader.js?v3"></script>
 	</body>
 </html>

@@ -1,0 +1,23 @@
+// Back to Top Button
+.nome_app_top {
+	display: none;
+	bottom: 20px;
+	right: 20px;
+	position: fixed;
+	z-index: 99;
+	transition: bottom 0.1s ease-out;
+}
+
+.app_top {
+	display: block;
+	width: 30px;
+	cursor: pointer;
+	background-color: #333333;
+	box-shadow: 1px 1px 5px #333333;
+	padding: 10px;
+	border-radius: 50%;
+	transition: all 0.4s;
+	&:hover {
+		background-color: #575757;
+	}
+}

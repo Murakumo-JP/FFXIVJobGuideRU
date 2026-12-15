@@ -1,0 +1,98 @@
+@use "../Base/variables" as *;
+@use "../Base/mixins" as *;
+
+// Job Backgrounds
+@include job-haider;
+
+table {
+	border-collapse: collapse;
+}
+
+.radius,
+.range {
+	text-align: center;
+}
+
+.ra_melee_dps .cost,
+.ra_tank .cost {
+	display: none;
+}
+
+// Job Color Classes
+@include job-color-class(tank, $tank-color, $tank-AltColor);
+@include job-color-class(healer, $healer-color, $healer-AltColor);
+@include job-color-class(dps, $dps-color, $dps-AltColor);
+@include job-color-class(bst_color, $bst-color, $bst-AltColor);
+
+// Craft & Gathering Color Classes
+.job_craft {
+	.guide-title,
+	.guide-about_title:after {
+		background: var(--craft-color);
+	}
+
+	.guide-thead p {
+		background: var(--craft-AltColor);
+	}
+
+	.guide-sub_title,
+	.guide-about_title,
+	.guide-about_lead,
+	.jobguide_menu_list > li > span,
+	.jobguide_sub_menu li a {
+		color: var(--craft-color);
+	}
+
+	.nav_floating_icon:hover {
+		background-color: var(--craft-AltColor);
+	}
+
+	~ .nome_app_top .app_top {
+		background: var(--craft-color);
+		box-shadow: 1px 1px 5px var(--craft-color);
+
+		&:hover {
+			background-color: var(--craft-AltColor);
+		}
+	}
+
+	.guide-about_subtitle {
+		background: linear-gradient(to right, var(--craft-color) 0%, rgba(78, 50, 143, 0) 100%);
+	}
+}
+
+.job_gathering {
+	.guide-title,
+	.guide-about_title:after {
+		background: var(--gathering-color);
+	}
+
+	.guide-thead p {
+		background: var(--gathering-AltColor);
+	}
+
+	.guide-sub_title,
+	.guide-about_title,
+	.guide-about_lead,
+	.jobguide_menu_list > li > span,
+	.jobguide_sub_menu li a {
+		color: var(--gathering-color);
+	}
+
+	.nav_floating_icon:hover {
+		background-color: var(--gathering-AltColor);
+	}
+
+	~ .nome_app_top .app_top {
+		background: var(--gathering-color);
+		box-shadow: 1px 1px 5px var(--gathering-color);
+
+		&:hover {
+			background-color: var(--gathering-AltColor);
+		}
+	}
+
+	.guide-about_subtitle {
+		background: linear-gradient(to right, #8f7832 0%, rgba(143, 120, 50, 0) 100%);
+	}
+}
