@@ -1,39 +1,36 @@
-const DB_VERSION = "14.12.2026";
-const CDN_URL = "https://cdn.ff14jobguide.ru";
-
-const ROLE_ACTIONS = "/DB/RoleActions.json";
-const CRAFT_FILES = ["/DB/Craft.json"];
-const GATHERING_FILES = ["/DB/Gathering.json"];
+const ROLE_ACTIONS = dbUrl(CONFIG.DB.ROLE_ACTIONS);
+const CRAFT_FILES = [dbUrl("Craft.json")];
+const GATHERING_FILES = [dbUrl("Gathering.json")];
 
 const JOB_DB_FILES = {
-	PLD: ["/DB/Tank/Paladin.json", ROLE_ACTIONS],
-	WAR: ["/DB/Tank/Warrior.json", ROLE_ACTIONS],
-	DRK: ["/DB/Tank/DarkKnight.json", ROLE_ACTIONS],
-	GNB: ["/DB/Tank/Gunbreaker.json", ROLE_ACTIONS],
+	PLD: [dbUrl("Tank/Paladin.json"), ROLE_ACTIONS],
+	WAR: [dbUrl("Tank/Warrior.json"), ROLE_ACTIONS],
+	DRK: [dbUrl("Tank/DarkKnight.json"), ROLE_ACTIONS],
+	GNB: [dbUrl("Tank/Gunbreaker.json"), ROLE_ACTIONS],
 
-	WHM: ["/DB/Healer/WhiteMage.json", ROLE_ACTIONS],
-	SCH: ["/DB/Healer/Scholar.json", ROLE_ACTIONS],
-	AST: ["/DB/Healer/Astrologian.json", ROLE_ACTIONS],
-	SGE: ["/DB/Healer/Sage.json", ROLE_ACTIONS],
+	WHM: [dbUrl("Healer/WhiteMage.json"), ROLE_ACTIONS],
+	SCH: [dbUrl("Healer/Scholar.json"), ROLE_ACTIONS],
+	AST: [dbUrl("Healer/Astrologian.json"), ROLE_ACTIONS],
+	SGE: [dbUrl("Healer/Sage.json"), ROLE_ACTIONS],
 
-	MNK: ["/DB/MeleeDPS/Monk.json", ROLE_ACTIONS],
-	DRG: ["/DB/MeleeDPS/Dragoon.json", ROLE_ACTIONS],
-	NIN: ["/DB/MeleeDPS/Ninja.json", ROLE_ACTIONS],
-	SAM: ["/DB/MeleeDPS/Samurai.json", ROLE_ACTIONS],
-	RPR: ["/DB/MeleeDPS/Reaper.json", ROLE_ACTIONS],
-	VPR: ["/DB/MeleeDPS/Viper.json", ROLE_ACTIONS],
+	MNK: [dbUrl("MeleeDPS/Monk.json"), ROLE_ACTIONS],
+	DRG: [dbUrl("MeleeDPS/Dragoon.json"), ROLE_ACTIONS],
+	NIN: [dbUrl("MeleeDPS/Ninja.json"), ROLE_ACTIONS],
+	SAM: [dbUrl("MeleeDPS/Samurai.json"), ROLE_ACTIONS],
+	RPR: [dbUrl("MeleeDPS/Reaper.json"), ROLE_ACTIONS],
+	VPR: [dbUrl("MeleeDPS/Viper.json"), ROLE_ACTIONS],
 
-	BRD: ["/DB/PhysicalDPS/Bard.json", ROLE_ACTIONS],
-	MCH: ["/DB/PhysicalDPS/Machinist.json", ROLE_ACTIONS],
-	DNC: ["/DB/PhysicalDPS/Dancer.json", ROLE_ACTIONS],
+	BRD: [dbUrl("PhysicalDPS/Bard.json"), ROLE_ACTIONS],
+	MCH: [dbUrl("PhysicalDPS/Machinist.json"), ROLE_ACTIONS],
+	DNC: [dbUrl("PhysicalDPS/Dancer.json"), ROLE_ACTIONS],
 
-	BLM: ["/DB/MagicalDPS/BlackMage.json", ROLE_ACTIONS],
-	SMN: ["/DB/MagicalDPS/Summoner.json", ROLE_ACTIONS],
-	RDM: ["/DB/MagicalDPS/RedMage.json", ROLE_ACTIONS],
-	PCT: ["/DB/MagicalDPS/Pictomancer.json", ROLE_ACTIONS],
+	BLM: [dbUrl("MagicalDPS/BlackMage.json"), ROLE_ACTIONS],
+	SMN: [dbUrl("MagicalDPS/Summoner.json"), ROLE_ACTIONS],
+	RDM: [dbUrl("MagicalDPS/RedMage.json"), ROLE_ACTIONS],
+	PCT: [dbUrl("MagicalDPS/Pictomancer.json"), ROLE_ACTIONS],
 
-	BLU: ["/DB/LimitedJob/BlueMage.json", ROLE_ACTIONS],
-	BST: ["/DB/LimitedJob/Beastmaster.json"],
+	BLU: [dbUrl("LimitedJob/BlueMage.json"), ROLE_ACTIONS],
+	BST: [dbUrl("LimitedJob/Beastmaster.json")],
 
 	ALC: CRAFT_FILES,
 	ARM: CRAFT_FILES,
@@ -47,7 +44,7 @@ const JOB_DB_FILES = {
 	BTN: GATHERING_FILES,
 	MIN: GATHERING_FILES,
 
-	FSH: ["/DB/Fisher.json"],
+	FSH: [dbUrl("Fisher.json")],
 };
 
 const SKILL_RENDERERS = {
@@ -85,8 +82,9 @@ async function loadDatabase(files, version) {
 }
 
 async function loadUpdateFlags(job) {
+	if (!CONFIG.FEATURES.UPDATE_FLAGS) return {};
 	try {
-		const data = await loadJSON(`${CDN_URL}/data/UpdateFlags.json?v=${Date.now()}`);
+		const data = await loadJSON(`${cdnUrl(CONFIG.CDN.UPDATE_FLAGS)}?v=${Date.now()}`);
 		return data.flags?.[job] ?? {};
 	} catch (error) {
 		console.debug("Не удалось загрузить флаги обновлений", error);
@@ -127,11 +125,11 @@ function applyUpdates(registry, flags) {
 async function initJobPage(files, job) {
 	const flags = loadUpdateFlags(job);
 	const menu = document.querySelector(".nav_floating_list_wrapper");
-	const config = menu && loadJSON(`/DB/SkillMenu.json?v=${DB_VERSION}`).catch((error) => {
+	const config = menu && loadJSON(`${dbUrl(CONFIG.DB.SKILL_MENU)}?v=${CONFIG.VERSION.DB}`).catch((error) => {
 		console.error("Не удалось загрузить меню умений", error);
 		menu.textContent = "Меню умений недоступно. Умения можно посмотреть в таблице.";
 	});
-	const db = await loadDatabase(files, DB_VERSION);
+	const db = await loadDatabase(files, CONFIG.VERSION.DB);
 	const registry = renderRows(db);
 	const combo = document.querySelector("[data-combo]");
 	if (combo && typeof loadCombos === "function") loadCombos(combo, registry);
@@ -158,14 +156,6 @@ document.addEventListener("DOMContentLoaded", () => {
 	const job = document.body.id;
 	if (JOB_DB_FILES[job]) initJobPage(JOB_DB_FILES[job], job);
 });
-
-function getIconUrl(iconPath) {
-	if (!iconPath) return "";
-	if (iconPath.startsWith("/") || iconPath.startsWith("http")) {
-		return iconPath;
-	}
-	return `${CDN_URL}/data/icons/${iconPath}`;
-}
 
 function renderCost(cost) {
 	if (!cost) return "";
@@ -304,7 +294,7 @@ function handleUrlScroll(registry) {
 	const tab = entry.row.closest(".js-tab-content")?.dataset.tab;
 	if (tab) window.activateTab?.(tab);
 	requestAnimationFrame(() => {
-		const top = entry.row.getBoundingClientRect().top + window.scrollY - 48;
+		const top = entry.row.getBoundingClientRect().top + window.scrollY - CONFIG.UI.SCROLL_OFFSET;
 		window.scrollTo({top, behavior: "smooth"});
 	});
 }

@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 async function loadHUD(container) {
 	try {
-		const data = await loadJSON(`${container.dataset.hud}?v=${DB_VERSION}`);
+		const data = await loadJSON(`${dbUrl(CONFIG.DB.HUD, container.dataset.hud)}?v=${CONFIG.VERSION.DB}`);
 		const content = document.createDocumentFragment();
 		content.append(hudElement("h2", "job_title", data.title));
 

@@ -364,7 +364,7 @@ function draw() {
 		field(fields, "Правая колонка", data, "effectLabel");
 	}
 	field(fields, "Примечание", data, "note", true);
-	$("filename").textContent = "DB/Combo/" + state.file;
+	$("filename").textContent = dbUrl(CONFIG.DB.COMBO, state.file);
 	refresh();
 }
 
@@ -420,7 +420,7 @@ async function loadJob(job) {
 	const file = JOB_DB_FILES[job][0].split("/").pop();
 	const [db, original, html] = await Promise.all([
 		loadJSON(JOB_DB_FILES[job][0]),
-		loadJSON("/DB/Combo/" + file),
+		loadJSON(dbUrl(CONFIG.DB.COMBO, file)),
 		fetch("/Page/" + job + ".html").then(response => {
 			if (!response.ok) throw new Error("HTTP " + response.status);
 			return response.text();

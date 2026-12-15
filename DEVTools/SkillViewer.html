@@ -17,8 +17,9 @@
 			<h1>Icon Viewer</h1>
 			<div id="output"></div>
 		</div>
+		<script src="/Assets/js/config.js"></script>
 		<script>
-			const fileUrl = "https://cdn.ff14jobguide.ru/data/GlobalSearch.json";
+			const fileUrl = cdnUrl(CONFIG.CDN.SEARCH);
 			fetch(fileUrl)
 				.then((response) => response.json())
 				.then((data) => {
@@ -38,7 +39,7 @@
 							const skillDiv = document.createElement("div");
 							skillDiv.className = "skill";
 							skillDiv.innerHTML = `
-                            <img src="https://cdn.ff14jobguide.ru/data/icons/${skill.icon}" alt="${skill.skill}">
+                            <img src="${getIconUrl(skill.icon)}" alt="${skill.skill}">
                             <div>
                                 <strong>${skill.skill}</strong>
                                 <span>${skill.level}</span>

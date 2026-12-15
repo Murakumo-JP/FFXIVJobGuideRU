@@ -1,14 +1,3 @@
-const ENABLE_DEBUG = true;
-const ENABLE_WARNING = false;
-const CDN_BASE = "https://cdn.ff14jobguide.ru";
-const JSON_URLS = {
-	UPDATES: `/DB/Changelog.json`,
-	MENU: "/DB/Menu.json",
-	SEARCH: `${CDN_BASE}/data/GlobalSearch.json`,
-};
-
-//let jsonData = [];
-
 const lockScroll = () => document.body.classList.add("no-scroll");
 const unlockScroll = () => document.body.classList.remove("no-scroll");
 
@@ -43,6 +32,9 @@ function activateTab(id) {
 
 // Loader
 document.addEventListener("DOMContentLoaded", () => {
+	document.querySelectorAll("img[data-cdn-icon]").forEach((img) => {
+		img.src = getIconUrl(img.dataset.cdnIcon);
+	});
 	initPreloader();
 	initGlobal();
 	initMenuSearch();
@@ -50,11 +42,11 @@ document.addEventListener("DOMContentLoaded", () => {
 	initDEBUG();
 	initWARNING();
 	initGSMenu();
-	// Snowfall();
+	if (CONFIG.FEATURES.SNOWFALL) Snowfall();
 });
 // Mobile navigation shares the desktop lists, including dynamically loaded skills.
 function initMobileMenu(menu, skills) {
-	const mobile = window.matchMedia("(max-width: 1023px)");
+	const mobile = window.matchMedia(`(max-width: ${CONFIG.UI.MOBILE_BREAKPOINT}px)`);
 	const bar = document.createElement("div");
 	bar.className = "mobile-menu";
 	const panels = new Map();
@@ -128,7 +120,7 @@ function initGlobal() {
 		}
 	});
 
-	fetch(`${JSON_URLS.UPDATES}?v=${Date.now()}`)
+	fetch(`${dbUrl(CONFIG.DB.CHANGELOG)}?v=${Date.now()}`)
 		.then((response) => response.json())
 		.then((data) => {
 			const latestPatch = data.at(-1);
@@ -151,7 +143,7 @@ function initGlobal() {
 	if (footerInfo) {
 		footerInfo.innerHTML = `
 			<span>FINAL FANTASY XIV © 2010–${year} SQUARE ENIX CO., LTD. All Rights Reserved.</span>
-			<span>FFXIV JobGuide RU © 2024–${year} · <a href="https://github.com/Murakumo-JP/FFXIVJobGuideRU/blob/main/LICENSE">MIT License and CC BY-NC-SA 4.0</a></span>
+			<span>${CONFIG.SITE.NAME} © 2024–${year} · <a href="https://github.com/Murakumo-JP/FFXIVJobGuideRU/blob/main/LICENSE">MIT License and CC BY-NC-SA 4.0</a></span>
 			<span>
 				All images on the site are the property of SQUARE ENIX© and are used under the
 				<a href="https://support.na.square-enix.com/rule.php?id=5382&tag=authc">Materials Usage License.</a>
@@ -205,7 +197,7 @@ function initGlobal() {
 		initMobileMenu(menuContainer, navFloatingList);
 		const menuType = menuContainer.dataset.menuType;
 		if (menuType === "MenuDoWDoM" || menuType === "MenuDoHDoL") {
-			fetch(JSON_URLS.MENU)
+			fetch(dbUrl(CONFIG.DB.MENU))
 				.then((res) => res.json())
 				.then((menuData) => {
 					let menuArray = menuData[menuType];
@@ -244,7 +236,7 @@ function initPreloader() {
 			}
 			const hash = location.hash.substring(1);
 			if (hash) activateTab(hash);
-		}, 1200);
+		}, CONFIG.UI.PRELOADER_DELAY);
 	}
 
 	if (document.readyState === "complete") {
@@ -272,12 +264,17 @@ function initMenuSearch() {
 		});
 	}
 	// Global Search
+	if (!CONFIG.FEATURES.GLOBAL_SEARCH) {
+		document.getElementById("search")?.closest(".search-container")?.remove();
+		document.getElementById("floatingSearchBtn")?.remove();
+		return;
+	}
 	let flatSkillsData = [];
 	let searchDataPromise = null;
 
 	const loadSearchData = () => {
 		if (!searchDataPromise) {
-			searchDataPromise = fetch(`${JSON_URLS.SEARCH}?v=${Date.now()}`)
+			searchDataPromise = fetch(`${cdnUrl(CONFIG.CDN.SEARCH)}?v=${Date.now()}`)
 				.then((res) => {
 					if (!res.ok) throw new Error(`HTTP ${res.status}`);
 					return res.json();
@@ -303,13 +300,13 @@ function initMenuSearch() {
 	const createItemHTML = (skill) => {
 		const encodedSkill = encodeURIComponent(safeBtoa(skill["db-skill"]));
 		const pageUrl = `/Page/${skill.jobPage}?skill=${encodedSkill}`;
-		const fullUrl = location.origin + pageUrl;
+		const fullUrl = new URL(pageUrl, CONFIG.SITE.URL).href;
 
 		return `
             <li>
 					<a class="copy-link" data-url="${fullUrl}"><img src="/Assets/images/svg/link.svg"></a>
 							<a href="${pageUrl}" db-skill="${skill["db-skill"]}">
-							<div class="icon_search"><img src="${CDN_BASE}/data/icons/${skill.icon}" alt="${skill.skill}" class="skill-icon"></div>
+							<div class="icon_search"><img src="${getIconUrl(skill.icon)}" alt="${skill.skill}" class="skill-icon"></div>
 							<div>${skill.skill} <span>[${skill.jobName}: ${skill.level}]</span></div>
 					</a>
             </li>
@@ -351,7 +348,7 @@ function initMenuSearch() {
 						listEl.innerHTML = "<li>Не удалось загрузить поиск. Повторите ввод.</li>";
 						listEl.style.display = "block";
 					}
-				}, 300)
+				}, CONFIG.UI.SEARCH_DELAY)
 			);
 		}
 	};
@@ -534,7 +531,7 @@ function initGSMenu() {
 }
 // DEBUG
 function initDEBUG() {
-	if (!ENABLE_DEBUG) return;
+	if (!CONFIG.FEATURES.DEBUG) return;
 
 	const fixSingleLink = (el) => {
 		const href = el.getAttribute("href");
@@ -573,7 +570,7 @@ function initDEBUG() {
 }
 // WARNING
 function initWARNING() {
-	if (!ENABLE_WARNING) return;
+	if (!CONFIG.FEATURES.WARNING) return;
 	const setCookie = (name, value, days) => {
 		const date = new Date();
 		date.setTime(date.getTime() + days * 86400000);
@@ -689,7 +686,7 @@ document.addEventListener("click", function (e) {
 
 	if (targetElement) {
 		e.preventDefault();
-		const targetPos = targetElement.getBoundingClientRect().top + window.scrollY - 48;
+		const targetPos = targetElement.getBoundingClientRect().top + window.scrollY - CONFIG.UI.SCROLL_OFFSET;
 		window.scrollTo({top: targetPos, behavior: "smooth"});
 	}
 });

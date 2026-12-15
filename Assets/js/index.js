@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	const mainContent = document.querySelector(".main_content");
 	if (!mainContent) return;
 
-	fetch("/DB/Changelog.json")
+	fetch(dbUrl(CONFIG.DB.CHANGELOG))
 		.then((response) => response.json())
 		.then((news) => {
 			const newsMaxCount = 4;
